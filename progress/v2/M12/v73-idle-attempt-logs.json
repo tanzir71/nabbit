@@ -1,0 +1,114 @@
+{
+  "recordedAtUtc": "2026-11-28T21:00:55.755514+00:00",
+  "preservation": "Exact original bytes in deterministic gzip (mtime 0, no filename); canonical UTF-8/LF text alongside; ANSI formatting removed only from canonical text. Files listed in v73-log-formatting.json additionally remove presentation-only trailing spaces/tabs and excess final blank lines; exact originals remain unchanged.",
+  "records": [
+    {
+      "source": "v73-lifecycle-b.log",
+      "exitCode": 0,
+      "role": "Release B: five actual native lifecycle checks pass, zero owned foreground events, graceful exit.",
+      "canonical": "progress/v2/M12/v73-idle-attempt-logs/v73-lifecycle-b.log",
+      "canonicalSha256": "72992deb2f5181e94c3c1b119779c79c5ab5d4d89496df35b5b40c01ba87761c",
+      "canonicalBytes": 361,
+      "originalSha256": "21f6f5b9b475129dd9f985834e343583cc8a5bf5f6f1f868d57d17b7f4521280",
+      "originalBytes": 367,
+      "originalGzip": "v73-lifecycle-b.log.original.gz",
+      "gzipSha256": "a21f5c2c4ffbf5a1df384f48f4f0ab9756b55d0350fe13176ba1edde2ec76795"
+    },
+    {
+      "source": "v73-idle-cold-a.log",
+      "exitCode": 0,
+      "role": "Release B cold native idle passes; retained separately from its failed warm trial.",
+      "canonical": "progress/v2/M12/v73-idle-attempt-logs/v73-idle-cold-a.log",
+      "canonicalSha256": "835134f0181d235731779d919b5fbad3a009c755e4c9df97d7336f4a0eb1181f",
+      "canonicalBytes": 243,
+      "originalSha256": "a6c0f8138fe2c3b9bb821d0aa954d54f2d3ee36820e4079035df2be3a41aed87",
+      "originalBytes": 246,
+      "originalGzip": "v73-idle-cold-a.log.original.gz",
+      "gzipSha256": "2382755e81bacf2774a68f50fa79613140530960cd877d973bb9e353b825239c"
+    },
+    {
+      "source": "v73-idle-warm-a.log",
+      "exitCode": 1,
+      "role": "Release B warm native idle fails unchanged CPU and selected-V0 memory budgets after actual HWND reclamation; no WebView2/console processes remain.",
+      "canonical": "progress/v2/M12/v73-idle-attempt-logs/v73-idle-warm-a.log",
+      "canonicalSha256": "48428aabb4dd9e4a3f6cf48ea83ffa37479918036fe7bd71e804155e5f07992a",
+      "canonicalBytes": 758,
+      "originalSha256": "63524a1db5883e291912670005448e7498f08507a9d3acce673990cd62cc2632",
+      "originalBytes": 768,
+      "originalGzip": "v73-idle-warm-a.log.original.gz",
+      "gzipSha256": "366eed9a9c340372a4a1f05dee95bb6c7815d16c90d8b697d98784a50cb1532a"
+    },
+    {
+      "source": "v73-memory-a.log",
+      "exitCode": 0,
+      "role": "Separate read-only module-residency/private-commit profile on an owned process; no page contents captured and no working-set trimming.",
+      "canonical": "progress/v2/M12/v73-idle-attempt-logs/v73-memory-a.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-memory-a.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-fmt-f.log",
+      "exitCode": 0,
+      "role": "First resource-lifetime formatting check.",
+      "canonical": "progress/v2/M12/v73-idle-attempt-logs/v73-fmt-f.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-fmt-f.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-clippy-f.log",
+      "exitCode": 1,
+      "role": "Preserved compile error: pinned Windows binding uses Option for the reserved CoFreeUnusedLibrariesEx argument; corrected to None.",
+      "canonical": "progress/v2/M12/v73-idle-attempt-logs/v73-clippy-f.log",
+      "canonicalSha256": "edda68f82276236da18d2a29cd73d9dd0724b28b7823a736195988e61fcd4ef4",
+      "canonicalBytes": 1351,
+      "originalSha256": "00123fc9a5f5bebec1c173299fb2f6055fdc7bad80fa5d69872edb4993b6efe4",
+      "originalBytes": 1376,
+      "originalGzip": "v73-clippy-f.log.original.gz",
+      "gzipSha256": "e673a3e0e02c1fbd2e6bb072eb5be4638576bcc41a859c45f1247bfd76420d5e"
+    },
+    {
+      "source": "v73-fmt-g.log",
+      "exitCode": 0,
+      "role": "Current resource-lifetime formatting check.",
+      "canonical": "progress/v2/M12/v73-idle-attempt-logs/v73-fmt-g.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-fmt-g.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-clippy-g.log",
+      "exitCode": 0,
+      "role": "Current strict default all-target lint for frozen F runtime inputs.",
+      "canonical": "progress/v2/M12/v73-idle-attempt-logs/v73-clippy-g.log",
+      "canonicalSha256": "db0c9d6e0a5d336e41f481e23b4b80c5c7f9871c0076420cc66dcc3516490715",
+      "canonicalBytes": 140,
+      "originalSha256": "21d91cd3f7a22eeae3ded9f36973d7a1cfcf6872862dea613b35f0e6169096b3",
+      "originalBytes": 142,
+      "originalGzip": "v73-clippy-g.log.original.gz",
+      "gzipSha256": "09221dcfc69b237b6d79d70ecacbf64eb2564ccb3391bd4c03e054a96367a86e"
+    },
+    {
+      "source": "v73-rust-tests-g.log",
+      "exitCode": 0,
+      "role": "437 tests, eight existing opt-in ignored, main/documentation tests pass. Includes pending recovery ownership, late close generation and apartment restart/queued-work guards.",
+      "canonical": "progress/v2/M12/v73-idle-attempt-logs/v73-rust-tests-g.log",
+      "canonicalSha256": "9351682c8c70cbceb010e789b0d0a93a44fa8b6a0a9e5dd344267b1df8daee35",
+      "canonicalBytes": 44685,
+      "originalSha256": "d6ebb96d3038205f03e247bf772fc6e4ca5b2b022d62677043bfdbcb1082fddd",
+      "originalBytes": 45151,
+      "originalGzip": "v73-rust-tests-g.log.original.gz",
+      "gzipSha256": "b67f4c0729774b0f425686f6be9123a72bd30e4591c5814696bb1a463938d3f4"
+    }
+  ]
+}

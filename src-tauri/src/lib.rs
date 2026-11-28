@@ -11,6 +11,7 @@ pub mod media;
 mod modes;
 mod notes;
 mod pins;
+mod popover;
 pub mod power;
 pub mod privacy;
 mod retention;
@@ -46,7 +47,7 @@ use std::{
     path::{Path, PathBuf},
     sync::{
         atomic::{AtomicBool, Ordering},
-        Arc,
+        Arc, OnceLock,
     },
     thread,
     time::Duration,
@@ -85,6 +86,19 @@ pub fn run() {
         }
         return;
     }
+    // Background I/O and IPC do not need a scheduler thread per logical CPU.
+    // Keep the runtime alive for the process, as required by Tauri's handle API;
+    // CPU-heavy work continues to use the separate blocking/tool workers.
+    static ASYNC_RUNTIME: OnceLock<tokio::runtime::Runtime> = OnceLock::new();
+    let runtime = ASYNC_RUNTIME.get_or_init(|| {
+        tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(2)
+            .thread_name("nabbit-async")
+            .enable_all()
+            .build()
+            .expect("could not start background runtime")
+    });
+    tauri::async_runtime::set(runtime.handle().clone());
     let context = tauri::generate_context!();
     #[cfg(windows)]
     let context = {
@@ -132,6 +146,7 @@ pub fn run() {
         ))
         .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
+            popover::tray_idle_ready,
             context::acceptance::context_fixture,
             context::commands::context_preferences,
             context::commands::save_context_preferences,
@@ -395,6 +410,7 @@ pub fn run() {
                 settings_write: Arc::default(),
             };
             app.manage(state.clone());
+            app.manage(popover::Service::start(app.handle().clone())?);
             app.manage(settings_window::Service::default());
             app.manage(shortcuts::Service::default());
             app.manage(modes::Service::start(
@@ -418,7 +434,11 @@ pub fn run() {
                     shutdown.clone(),
                 );
             }
-            retention::spawn_retention_gc(app.handle().clone(), db.clone(), shutdown.clone());
+            app.manage(retention::spawn_retention_gc(
+                app.handle().clone(),
+                db.clone(),
+                shutdown.clone(),
+            ));
             spawn_acceptance_automation(app.handle().clone(), state.clone());
             let settings = db.get_settings()?;
             #[cfg(windows)]
@@ -516,10 +536,11 @@ pub fn run() {
                     let _ = manager.set_hitrect(window.label(), None);
                 }
             }
-            if matches!(event, tauri::WindowEvent::CloseRequested { .. })
-                && window.label() == "main"
-            {
-                let _ = window.hide();
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if window.label() == "main" {
+                    api.prevent_close();
+                    let _ = window.app_handle().state::<popover::Service>().hide();
+                }
             }
         })
         .build(context)
@@ -531,6 +552,9 @@ pub fn run() {
                 ..
             } = &event
             {
+                if label == "main" {
+                    app.state::<popover::Service>().destroyed();
+                }
                 if let Some(timer) = app.try_state::<Arc<timer::Service>>() {
                     timer.window_closed(label.clone());
                 }
@@ -542,6 +566,28 @@ pub fn run() {
                 }
                 #[cfg(windows)]
                 files::drop::close(label);
+                #[cfg(windows)]
+                {
+                    // Run after Wry has dropped the destroyed window's COM
+                    // references. COM itself decides which cached servers are
+                    // unused; active native island interfaces remain alive.
+                    let cleanup = app.clone();
+                    tauri::async_runtime::spawn(async move {
+                        // Closing the controller also schedules asynchronous
+                        // COM teardown. Offer its freed caches once those UI
+                        // callbacks have drained; this is a one-shot task.
+                        tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+                        let current = cleanup.clone();
+                        let _ = cleanup.run_on_main_thread(move || {
+                            if current.webview_windows().is_empty() {
+                                unsafe {
+                                    windows::Win32::System::Com::CoFreeUnusedLibrariesEx(0, None);
+                                }
+                                shell::release_unused_heap_cache();
+                            }
+                        });
+                    });
+                }
             }
             if let tauri::RunEvent::ExitRequested { api, code, .. } = event {
                 if code.is_some()
@@ -556,14 +602,9 @@ pub fn run() {
                     tools::request_quit(app);
                     return;
                 }
-                #[cfg(windows)]
-                if island::production_session() && code.is_none() {
-                    api.prevent_exit();
-                    return;
-                }
-                #[cfg(all(windows, feature = "island-spike"))]
-                if island_spike::native_session() && code.is_none() {
-                    // Closing the last larger webview must leave the native pill/tray alive.
+                if code.is_none() {
+                    // Reclaiming the last WebView leaves the background tray
+                    // and native island services alive on every platform.
                     api.prevent_exit();
                     return;
                 }
@@ -590,6 +631,12 @@ pub fn run() {
                     state.engine.stop();
                     state.downloads.stop();
                     state.capture.stop();
+                }
+                if let Some(retention) = app.try_state::<retention::Worker>() {
+                    retention.stop();
+                }
+                if let Some(popover) = app.try_state::<popover::Service>() {
+                    popover.stop();
                 }
                 if let Some(tools) = app.try_state::<Arc<tools::Service>>() {
                     tools.stop();
@@ -782,26 +829,14 @@ fn write_acceptance_done(path: &Path, result: std::result::Result<String, String
 }
 
 pub fn show_popover(app: &AppHandle<Wry>) -> Result<()> {
-    #[cfg(windows)]
-    if app.get_webview_window("main").is_none() {
-        let app = app.clone();
-        // WebView2 creation must run outside tray/IPC event callbacks on Windows.
-        std::thread::Builder::new()
-            .name("nabbit-lazy-tray".into())
-            .spawn(move || {
-                if let Ok(window) = ensure_popover(&app) {
-                    let _ = reveal_popover(&window);
-                }
-            })?;
-        return Ok(());
-    }
-    let window = ensure_popover(app)?;
-    reveal_popover(&window)
+    app.state::<popover::Service>().open()
 }
 
 fn reveal_popover(window: &tauri::WebviewWindow) -> Result<()> {
     let _ = window.set_position(PhysicalPosition::new(100, 100));
-    window.show()?;
+    if !popover::acceptance_visibility(window, true)? {
+        window.show()?;
+    }
     if !island::acceptance_session() {
         window.set_focus()?;
     }
@@ -812,33 +847,11 @@ fn reveal_popover(window: &tauri::WebviewWindow) -> Result<()> {
 }
 
 fn ensure_popover(app: &AppHandle<Wry>) -> Result<tauri::WebviewWindow> {
-    if let Some(window) = app.get_webview_window("main") {
-        return Ok(window);
-    }
-    let config = app
-        .config()
-        .app
-        .windows
-        .iter()
-        .find(|window| window.label == "main")
-        .ok_or_else(|| crate::error::msg("Main window configuration is missing"))?;
-    // Construction can precede an explicit open (native idle / acceptance).
-    // Only reveal_popover requests focus after the user opens the tray.
-    Ok(tauri::WebviewWindowBuilder::from_config(app, config)?
-        .focused(false)
-        .focusable(!island::acceptance_session())
-        .build()?)
+    app.state::<popover::Service>().prepare()
 }
 
 fn toggle_popover(app: &AppHandle<Wry>) -> Result<()> {
-    if let Some(window) = app.get_webview_window("main") {
-        if window.is_visible()? {
-            window.hide()?;
-            notify_tack_visibility(app);
-            return Ok(());
-        }
-    }
-    show_popover(app)
+    app.state::<popover::Service>().toggle()
 }
 
 pub(crate) fn notify_tack_visibility(app: &AppHandle<Wry>) {

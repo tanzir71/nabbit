@@ -1,0 +1,126 @@
+{
+  "recordedAtUtc": "2026-11-28T21:34:37.235973+00:00",
+  "preservation": "Exact original bytes in deterministic gzip (mtime 0, no filename); canonical UTF-8/LF text alongside; ANSI formatting removed only from canonical text. Files listed in v73-log-formatting.json additionally remove presentation-only trailing spaces/tabs and excess final blank lines; exact originals remain unchanged.",
+  "records": [
+    {
+      "source": "v73-release-c.log",
+      "exitCode": 0,
+      "role": "Unsigned release C, resource lifetime changes before stable-input and unused-heap optimization.",
+      "canonical": "progress/v2/M12/v73-resource-logs/v73-release-c.log",
+      "canonicalSha256": "a64d0a1ba326fe5282bb8eb07753ba3ce3f37d3896bf1e37c2c7576dd63337e3",
+      "canonicalBytes": 7544,
+      "originalSha256": "d3d784f961b0e7411420dcd9775f092c41c9e21ac05a73c3950c0994c84b6c1a",
+      "originalBytes": 7658,
+      "originalGzip": "v73-release-c.log.original.gz",
+      "gzipSha256": "2b2fd76bb83cf0d8960daed9e8b154701b0d12c10de957d8a2c070b13d9e001d"
+    },
+    {
+      "source": "v73-lifecycle-c.log",
+      "exitCode": 0,
+      "role": "Release C passes five actual popover lifecycle checks, zero owned activations and graceful quit.",
+      "canonical": "progress/v2/M12/v73-resource-logs/v73-lifecycle-c.log",
+      "canonicalSha256": "72992deb2f5181e94c3c1b119779c79c5ab5d4d89496df35b5b40c01ba87761c",
+      "canonicalBytes": 361,
+      "originalSha256": "21f6f5b9b475129dd9f985834e343583cc8a5bf5f6f1f868d57d17b7f4521280",
+      "originalBytes": 367,
+      "originalGzip": "v73-lifecycle-c.log.original.gz",
+      "gzipSha256": "a21f5c2c4ffbf5a1df384f48f4f0ab9756b55d0350fe13176ba1edde2ec76795"
+    },
+    {
+      "source": "v73-idle-cold-b.log",
+      "exitCode": 0,
+      "role": "Release C cold idle passes both original CPU and strict native V0 memory gates.",
+      "canonical": "progress/v2/M12/v73-resource-logs/v73-idle-cold-b.log",
+      "canonicalSha256": "00f7ad6b507e877f8afdcf2f634933144325b603a1bdea92e4295fe22289e610",
+      "canonicalBytes": 243,
+      "originalSha256": "b1ef976985383faf2e77fe717c1163d535be2343da5c979f87923c06f94713f7",
+      "originalBytes": 246,
+      "originalGzip": "v73-idle-cold-b.log.original.gz",
+      "gzipSha256": "cc0f6cc6b983065a56663156232688ab9a3e9a54b01729b64c5cbedd80848b9e"
+    },
+    {
+      "source": "v73-idle-warm-b.log",
+      "exitCode": 1,
+      "role": "Release C warm idle fails CPU and selected native V0 memory gates; retained unchanged.",
+      "canonical": "progress/v2/M12/v73-resource-logs/v73-idle-warm-b.log",
+      "canonicalSha256": "c71afc25ef7c87164e12c75d266c36f3d4f30026be4d4cef2ed3199845edbe11",
+      "canonicalBytes": 758,
+      "originalSha256": "2b1edb15a0ec6fd9c783421bd9fdf64b43414b304ef6d47eb5523235ec6fa84c",
+      "originalBytes": 768,
+      "originalGzip": "v73-idle-warm-b.log.original.gz",
+      "gzipSha256": "5fd4b8a1edbacb9813c33d3b86f217e5c238ab2c77f2d3766c50ca94a96c973a"
+    },
+    {
+      "source": "v73-memory-b.log",
+      "exitCode": 0,
+      "role": "Release C owned-process cold/warm image and private memory attribution; JSON is the substantive output.",
+      "canonical": "progress/v2/M12/v73-resource-logs/v73-memory-b.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-memory-b.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-fmt-h.log",
+      "exitCode": 0,
+      "role": "Intermediate stable-input and heap-cache changes format check.",
+      "canonical": "progress/v2/M12/v73-resource-logs/v73-fmt-h.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-fmt-h.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-clippy-h.log",
+      "exitCode": 0,
+      "role": "Intermediate stable-input and heap-cache changes strict default-feature all-target Clippy.",
+      "canonical": "progress/v2/M12/v73-resource-logs/v73-clippy-h.log",
+      "canonicalSha256": "9d536ae82d9f7cb88785b47182134ab3f06aa1ab53e21b547b8ff649f36b3a65",
+      "canonicalBytes": 140,
+      "originalSha256": "8ae6e55814774c9d289860c1b916bc615f1af62174849e380c6c80e68099ccc7",
+      "originalBytes": 142,
+      "originalGzip": "v73-clippy-h.log.original.gz",
+      "gzipSha256": "31a3a2627b9231a70a97c1647006d50a8e2162e69eadd17501de0ed7051db712"
+    },
+    {
+      "source": "v73-fmt-i.log",
+      "exitCode": 0,
+      "role": "Frozen G final source formatting check.",
+      "canonical": "progress/v2/M12/v73-resource-logs/v73-fmt-i.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-fmt-i.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-clippy-i.log",
+      "exitCode": 0,
+      "role": "Frozen G final source strict default-feature all-target Clippy.",
+      "canonical": "progress/v2/M12/v73-resource-logs/v73-clippy-i.log",
+      "canonicalSha256": "72917f03266402d441f8cd2ec978f87553c5ca35c6fa14e782f6a84ea30a4190",
+      "canonicalBytes": 140,
+      "originalSha256": "33441a3adb71164eed32ad767ebcf74ed2653bc15a35d11c2f23fb2f7efd0677",
+      "originalBytes": 142,
+      "originalGzip": "v73-clippy-i.log.original.gz",
+      "gzipSha256": "052c33aeadf793ddbcf201e6cc03f6832e3f05ed7c105c510c2c0013ad2d3467"
+    },
+    {
+      "source": "v73-rust-tests-i.log",
+      "exitCode": 0,
+      "role": "Frozen G serial Rust tests: 441 passed, zero failed, eight existing ignored; main and doc tests pass. Authoritative handle 74172 returned terminal zero before release D began.",
+      "canonical": "progress/v2/M12/v73-resource-logs/v73-rust-tests-i.log",
+      "canonicalSha256": "f86792a2a1b4035c8adce4cc248a17989915bc6d0262f5b251c695d8945008ce",
+      "canonicalBytes": 45081,
+      "originalSha256": "e920fa8197c8f7958ade8b97dbf0b6455f49ba2bd01ba3867b1b7b6958085464",
+      "originalBytes": 45551,
+      "originalGzip": "v73-rust-tests-i.log.original.gz",
+      "gzipSha256": "f4a22e76f0fd829e8b5f9dfb5baa33c5ac2f389e5811911c69f1350a2e27faf3"
+    }
+  ]
+}

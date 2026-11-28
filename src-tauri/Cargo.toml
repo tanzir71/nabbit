@@ -76,6 +76,12 @@ windows = { version = "0.62.2", features = ["Data_Xml_Dom", "UI_Notifications", 
 [dev-dependencies]
 tiny_http = "0.12"
 
+# Reduce resident host code, including shared dependency instantiations.
+# This affects the Rust release host; downloaded native sidecars are unchanged.
+[profile.release]
+opt-level = "s"
+lto = "thin"
+
 [patch.crates-io]
 # Preserve upstream errors instead of panicking on unavailable Shell data objects.
 drag = { path = "vendor/drag" }

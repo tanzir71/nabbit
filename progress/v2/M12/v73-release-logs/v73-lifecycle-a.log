@@ -1,0 +1,26 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 0
+
+    at command (file:///D:/claude-upgrade-26/nabbit/scripts/verify-popover-idle-native.mjs:36:10)
+    at async record (file:///D:/claude-upgrade-26/nabbit/scripts/verify-popover-idle-native.mjs:87:18)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-popover-idle-native.mjs:111:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.2
+Exception: D:\claude-upgrade-26\nabbit\scripts\windows-popover-idle-smoke.ps1:54
+Line |
+  54 |  … Exit -ne 0){throw "Owned browser acceptance failed ($driverExit); log …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Owned browser acceptance failed (1); logs at
+     | D:\claude-upgrade-26\nabbit\.tools\popover-idle-1257df97-0c3b-4a8b-ac21-4e1dcc5adec3

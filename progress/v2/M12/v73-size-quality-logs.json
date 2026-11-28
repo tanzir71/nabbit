@@ -1,0 +1,78 @@
+{
+  "recordedAtUtc": "2026-11-28T22:01:52.418293+00:00",
+  "preservation": "Exact original bytes in deterministic gzip (mtime 0, no filename); canonical UTF-8/LF text alongside; ANSI formatting removed only from canonical text. Files listed in v73-log-formatting.json additionally remove presentation-only trailing spaces/tabs and excess final blank lines; exact originals remain unchanged.",
+  "records": [
+    {
+      "source": "v73-verify-c.log",
+      "exitCode": 0,
+      "role": "Frozen H frontend verification: icons/fonts/tokens, licence bans and fixtures, TypeScript, ESLint, 618 tests in 58 files, production build and 104561/120000 gzip island entry.",
+      "canonical": "progress/v2/M12/v73-size-quality-logs/v73-verify-c.log",
+      "canonicalSha256": "24e4f1c605d54a131692f77cfeb75c7998e18b70ce1dfa987a5a809d9f0d8623",
+      "canonicalBytes": 16841,
+      "originalSha256": "db972ce21c7b283c64d247a7779f023cc3dd43f662f2174fca913bdf9695ccd0",
+      "originalBytes": 17096,
+      "originalGzip": "v73-verify-c.log.original.gz",
+      "gzipSha256": "c0ca7e2628cc3c65e9a834333fada28188e3e969d7b9edd335136afd3d7e0356"
+    },
+    {
+      "source": "v73-fmt-j.log",
+      "exitCode": 0,
+      "role": "Frozen H final Cargo formatting check.",
+      "canonical": "progress/v2/M12/v73-size-quality-logs/v73-fmt-j.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-fmt-j.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-clippy-j.log",
+      "exitCode": 0,
+      "role": "Frozen H strict default-feature all-targets Clippy.",
+      "canonical": "progress/v2/M12/v73-size-quality-logs/v73-clippy-j.log",
+      "canonicalSha256": "579723bd0180b9d0de3cb1ef851b1a1359176fc7c60f82768bfb6fd66ba95c34",
+      "canonicalBytes": 140,
+      "originalSha256": "b91074bc544193cafb3a9707234e17d43c2f450339e0f9d12052215861e85514",
+      "originalBytes": 142,
+      "originalGzip": "v73-clippy-j.log.original.gz",
+      "gzipSha256": "beb317c34b7e7cb5b4098bc47faf9019d2fed46899fff2894ca21be898095c62"
+    },
+    {
+      "source": "v73-rust-tests-j.log",
+      "exitCode": 101,
+      "role": "Frozen H first repeated serial test run: 440 passed, one existing locked-source completion wait exceeded its unchanged 20-second deadline, eight existing ignored.",
+      "canonical": "progress/v2/M12/v73-size-quality-logs/v73-rust-tests-j.log",
+      "canonicalSha256": "90de68bb07fb012dde1e36bfbcf2850534fbce457e83ce897893ea808ec812cb",
+      "canonicalBytes": 45164,
+      "originalSha256": "a1935b8f7e20f9acf4ff3639636a3d8ea205d5e3220328d5ead3236bc7ec4f00",
+      "originalBytes": 45633,
+      "originalGzip": "v73-rust-tests-j.log.original.gz",
+      "gzipSha256": "e2ab469db1d77afefe10fa9eaed438031d3f1c459bd4ace03bde421216b72f21"
+    },
+    {
+      "source": "v73-rust-locked-source-k.log",
+      "exitCode": 0,
+      "role": "Exact isolated locked-source test passes unchanged in 5.71 seconds.",
+      "canonical": "progress/v2/M12/v73-size-quality-logs/v73-rust-locked-source-k.log",
+      "canonicalSha256": "43c139cbae330be337b3dae0abe2289388dbf3ef8260306bfb2106d00c0a23b5",
+      "canonicalBytes": 568,
+      "originalSha256": "ecbe1e58c60cda0378b004be78174fe0493d31125937cc903a31493e9bbf469f",
+      "originalBytes": 583,
+      "originalGzip": "v73-rust-locked-source-k.log.original.gz",
+      "gzipSha256": "5c56f65d949cbb92ced19217d01bee54b61d96933eb02ba807b68ea2bfd61724"
+    },
+    {
+      "source": "v73-rust-tests-k.log",
+      "exitCode": 0,
+      "role": "Frozen H full serial rerun: 441 passed, zero failed, eight existing ignored; main/doc tests pass; handle 75584 terminal zero before release E begins.",
+      "canonical": "progress/v2/M12/v73-size-quality-logs/v73-rust-tests-k.log",
+      "canonicalSha256": "8c83d78eeeac7fa2a1c0e87e6f810875fbb59a914c3f864305c3ce67efc057ef",
+      "canonicalBytes": 45014,
+      "originalSha256": "3751450f203e0a9994642644962677b3e1cc45c256263d5b02b72e8f342b4a36",
+      "originalBytes": 45483,
+      "originalGzip": "v73-rust-tests-k.log.original.gz",
+      "gzipSha256": "a88b709a647c8142f7d4cf5517dcbeade8fc343cebbe019b28021b7b23e5d186"
+    }
+  ]
+}

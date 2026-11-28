@@ -1,0 +1,138 @@
+{
+  "recordedAtUtc": "2026-11-28T23:12:48.589109+00:00",
+  "preservation": "Exact original bytes in deterministic gzip (mtime 0, no filename); canonical UTF-8/LF text alongside; ANSI, line-final spaces/tabs and excess final blank lines removed only from canonical presentation.",
+  "records": [
+    {
+      "source": "v73-secret-export-a.log",
+      "exitCode": 0,
+      "role": "Exact staged/whole-index export: 245 staged, 18652 total files, 779809191 bytes; 18407 immutable cached blobs reverified and 245 fetched from the index.",
+      "canonical": "progress/v2/M12/v73-final-logs/v73-secret-export-a.log",
+      "canonicalSha256": "c75be88de5ff9d348509dd2c52b9985d77f8f9e6afc6c581c152f69576779bfc",
+      "canonicalBytes": 173,
+      "originalSha256": "84db6d89fac6c2c01b13f7dc45cc56ac15276323b9b93eb77bb959223c48bfb1",
+      "originalBytes": 174,
+      "originalGzip": "v73-secret-export-a.log.original.gz",
+      "gzipSha256": "46e25f26c753af36d6bb3f37b5350dd5e49c82bf3740fe2b6b391035897dd6a8"
+    },
+    {
+      "source": "v73-gitleaks-version.log",
+      "exitCode": 0,
+      "role": "Installed scanner version 8.30.1.",
+      "canonical": "progress/v2/M12/v73-final-logs/v73-gitleaks-version.log",
+      "canonicalSha256": "c9fd9ccb6682c54b5fcb0363757b6c6873564e7c067f70b3b5581b611528b9f4",
+      "canonicalBytes": 7,
+      "originalSha256": "9818b2773d8851ce7a6c39a514b68fbf66cad6bf214d70a80bdf67ee0e94ad65",
+      "originalBytes": 8,
+      "originalGzip": "v73-gitleaks-version.log.original.gz",
+      "gzipSha256": "c53699db918f28c944935319bc569dfa1272f42466423fc5bab540dd676b5fe1"
+    },
+    {
+      "source": "v73-secrets-a-staged.log",
+      "exitCode": 0,
+      "role": "Initial exact staged Git blob scan, default rules, no file-size cap, no new waivers; no leaks.",
+      "canonical": "progress/v2/M12/v73-final-logs/v73-secrets-a-staged.log",
+      "canonicalSha256": "fa99528591b83ed75c149b44d0173227aed62c0d44aa3734ad7275fc81ee2c07",
+      "canonicalBytes": 79,
+      "originalSha256": "29bafc2604309cf239faaba848b9b5f9196fa0da82b4f6c7e9e544ae2e488cf2",
+      "originalBytes": 81,
+      "originalGzip": "v73-secrets-a-staged.log.original.gz",
+      "gzipSha256": "2fcd2b88b623c81e1b9562cc7eeca0a8919ecfb977c2a3897e3f428a2114e117"
+    },
+    {
+      "source": "v73-secrets-a-archives.log",
+      "exitCode": 0,
+      "role": "Initial complete Git index scan with archive depth one, default rules and no file-size cap; no leaks.",
+      "canonical": "progress/v2/M12/v73-final-logs/v73-secrets-a-archives.log",
+      "canonicalSha256": "2d7408d4c76b901f90992d45866c8c6451ed172f6d72d81bc71db0c4ee294bcc",
+      "canonicalBytes": 80,
+      "originalSha256": "d01db8a1d079995f2707c84d0212ddf6629f9f424aef9d4f071b1fd6725df79f",
+      "originalBytes": 82,
+      "originalGzip": "v73-secrets-a-archives.log.original.gz",
+      "gzipSha256": "0bd80b19e789d595dd2df899e80b0a89ab29e1d855c21f1f185b1d4d3a2b7c67"
+    },
+    {
+      "source": "v73-secrets-a-staged.json",
+      "exitCode": 0,
+      "role": "Exact empty initial staged findings report.",
+      "canonical": "progress/v2/M12/v73-final-logs/v73-secrets-a-staged.json",
+      "canonicalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "canonicalBytes": 3,
+      "originalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "originalBytes": 3,
+      "originalGzip": "v73-secrets-a-staged.json.original.gz",
+      "gzipSha256": "abc129be8d26e8d4afe9ce45f9d5a73c8ed9aa62810ca24ee789fe4581dc4a80"
+    },
+    {
+      "source": "v73-secrets-a-archives.json",
+      "exitCode": 0,
+      "role": "Exact empty initial whole-index findings report.",
+      "canonical": "progress/v2/M12/v73-final-logs/v73-secrets-a-archives.json",
+      "canonicalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "canonicalBytes": 3,
+      "originalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "originalBytes": 3,
+      "originalGzip": "v73-secrets-a-archives.json.original.gz",
+      "gzipSha256": "abc129be8d26e8d4afe9ce45f9d5a73c8ed9aa62810ca24ee789fe4581dc4a80"
+    },
+    {
+      "source": "v73-staged-diff-check.log",
+      "exitCode": 2,
+      "role": "First staged whitespace check found only canonical-log presentation whitespace; exact original gzip bytes remained unchanged and v73-log-formatting.json records the correction.",
+      "canonical": "progress/v2/M12/v73-final-logs/v73-staged-diff-check.log",
+      "canonicalSha256": "00df8bb4df6047770c1fba65259ea87523779121007485e30b8e8d7c54ac0a76",
+      "canonicalBytes": 764,
+      "originalSha256": "1847869787f7ae00fa0609c35861ad6dcb39c3501c60d23a722b4a8a81a7e235",
+      "originalBytes": 784,
+      "originalGzip": "v73-staged-diff-check.log.original.gz",
+      "gzipSha256": "45f1390a2f43224c56429b37eb632bda859f296bac0a9f536156a5b5bd6c7303"
+    },
+    {
+      "source": "v73-refresh-acceptance.log",
+      "exitCode": 1,
+      "role": "Precommit receipt refresh initially treated newly staged PNGs as modified prior PNGs. The helper was corrected to check the original 5820-path set; no source, PNG or runtime evidence changed.",
+      "canonical": "progress/v2/M12/v73-final-logs/v73-refresh-acceptance.log",
+      "canonicalSha256": "119a86322e6b8a8910c00abf99d4af74ba6a34b11cba007504c6057aacd3b8c6",
+      "canonicalBytes": 265,
+      "originalSha256": "06437e075df9a299f2f17bb41d47f30d7ea04f13a32b57d4d8e33150ad0d13cb",
+      "originalBytes": 270,
+      "originalGzip": "v73-refresh-acceptance.log.original.gz",
+      "gzipSha256": "efcb01f73556b68cce399b44df8aaff7cdb01a404de4440c7b1adeb05472aba6"
+    },
+    {
+      "source": "v73-refresh-acceptance-b.log",
+      "exitCode": 0,
+      "role": "Current receipt pins 248 source/evidence blobs and fully decodes all fourteen new PNGs; prior 5820 M12 PNGs unchanged.",
+      "canonical": "progress/v2/M12/v73-final-logs/v73-refresh-acceptance-b.log",
+      "canonicalSha256": "552c91975c3637b2c5e263f8d482c4271cb34d9a58bcf2f2d9def5ddd03d99ac",
+      "canonicalBytes": 136,
+      "originalSha256": "788e76eaf82a2964e0f547b5c1848d1413f1bbfd3fe3931f7ed6fed6c337ecf1",
+      "originalBytes": 137,
+      "originalGzip": "v73-refresh-acceptance-b.log.original.gz",
+      "gzipSha256": "5aeda67be6b3efc0ba6bd80cafed974516631f82e13f7294075a96c43440f708"
+    },
+    {
+      "source": "v73-restage-b.log",
+      "exitCode": 0,
+      "role": "All 248 receipt pins match the index; 245 staged task files, no unrelated staged paths.",
+      "canonical": "progress/v2/M12/v73-final-logs/v73-restage-b.log",
+      "canonicalSha256": "2733ebabe82395c143bb52edf23973681900b8945533b354afebf95c6eba5ec8",
+      "canonicalBytes": 2481,
+      "originalSha256": "9186cab06799b33b106222a30b1e4243d01ccda7b363bab111bfea36d35d680d",
+      "originalBytes": 2499,
+      "originalGzip": "v73-restage-b.log.original.gz",
+      "gzipSha256": "dce958a46b3b01944b00f5e5190e6feabf912629d53cea01131e4d01347e4f41"
+    },
+    {
+      "source": "v73-staged-diff-check-b.log",
+      "exitCode": 0,
+      "role": "Corrected complete staged whitespace check passes without exclusions.",
+      "canonical": "progress/v2/M12/v73-final-logs/v73-staged-diff-check-b.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-staged-diff-check-b.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    }
+  ]
+}

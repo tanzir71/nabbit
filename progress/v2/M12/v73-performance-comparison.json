@@ -1,0 +1,74 @@
+{
+  "recordedAtUtc": "2026-11-28T23:01:54.788616+00:00",
+  "passed": true,
+  "release": "v73-release-build-g.json",
+  "executableSha256": "0d785d5d91e26edb5260d6bdad9c24548671e2167d720721adfbb880c159a240",
+  "reference": "progress/v2/M1/v04-native-performance.json",
+  "maximumWorkingSetBytes": {
+    "mean": 45171533.344680846,
+    "peak": 45436518.4
+  },
+  "rawSamplesIndependentlyRecomputed": true,
+  "nativeLifecycleChecks": 5,
+  "realForegroundActivationsInPassingLifecycle": 0,
+  "measurements": [
+    {
+      "report": "v73-idle-cold-f.json",
+      "warm": false,
+      "elapsedSeconds": 60.4980444,
+      "cpuSeconds": 0.0,
+      "oneCoreCpuPercent": 0.0,
+      "oneCoreCpuPercentOneDecimal": 0.0,
+      "workingSetBytes": {
+        "mean": 34940050.28571428,
+        "peak": 34979840
+      },
+      "meanRatioToV0": 0.889521671136783,
+      "peakRatioToV0": 0.8853410740203193,
+      "observedNames": [
+        "nabbit.exe"
+      ],
+      "pass": true
+    },
+    {
+      "report": "v73-idle-warm-f.json",
+      "warm": true,
+      "elapsedSeconds": 60.6077618,
+      "cpuSeconds": 0.0,
+      "oneCoreCpuPercent": 0.0,
+      "oneCoreCpuPercentOneDecimal": 0.0,
+      "workingSetBytes": {
+        "mean": 45161378.90909091,
+        "peak": 45170688
+      },
+      "meanRatioToV0": 1.149741483185011,
+      "peakRatioToV0": 1.1432718225171055,
+      "observedNames": [
+        "nabbit.exe"
+      ],
+      "pass": true
+    },
+    {
+      "report": "v73-idle-warm-g.json",
+      "warm": true,
+      "elapsedSeconds": 60.3151135,
+      "cpuSeconds": 0.0,
+      "oneCoreCpuPercent": 0.0,
+      "oneCoreCpuPercentOneDecimal": 0.0,
+      "workingSetBytes": {
+        "mean": 45144291.55555555,
+        "peak": 45154304
+      },
+      "meanRatioToV0": 1.1493064645989535,
+      "peakRatioToV0": 1.1428571428571428,
+      "observedNames": [
+        "nabbit.exe"
+      ],
+      "pass": true
+    }
+  ],
+  "nativeRegression": "v73-native-regression-audit-g.json",
+  "releaseProfileHistory": "v73-release-profile-comparison.json",
+  "historicalFailuresRetained": true,
+  "historicalV0MotionDecisionUnchanged": true
+}

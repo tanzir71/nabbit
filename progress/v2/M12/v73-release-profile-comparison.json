@@ -1,0 +1,27 @@
+{
+  "recordedAtUtc": "2026-11-28T22:12:09.238108+00:00",
+  "before": "v73-release-profile-h.toml",
+  "beforeSha256": "58e432305372cecb4313048fe39e8a5a5fcecb8544648c7bbf0080982ee8474b",
+  "after": "src-tauri/Cargo.toml",
+  "afterSha256": "2413e73b064ee43ca46bb28be72b59a9cc7ff62dc9d17f7f0653fb85f5a6eec0",
+  "beforeProfiles": {
+    "release": {
+      "package": {
+        "nabbit": {
+          "opt-level": "s"
+        }
+      }
+    }
+  },
+  "afterProfiles": {
+    "release": {
+      "opt-level": "s",
+      "lto": "thin"
+    }
+  },
+  "allOtherTomlDataIdentical": true,
+  "defaultDevAndTestProfilesIdentical": true,
+  "sourceCodeAndDependencyInputsUnchanged": true,
+  "applicableDefaultQualityLogs": "v73-size-quality-logs.json",
+  "scope": "Only release profile changes. Default fmt/all-target Clippy/serial test source and configuration remain identical. Release-native regressions and cold/warm budgets must be remeasured on the new executable."
+}

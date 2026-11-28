@@ -3,7 +3,7 @@ use super::model::{idle_geometry, Placement};
 use crate::island_interaction::{Decision, Frame, Input, Interaction, Point, Rect};
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Copy, Default, Deserialize)]
+#[derive(Clone, Copy, Default, Deserialize, PartialEq)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Sample {
     pub x: f64,
@@ -55,6 +55,21 @@ pub struct HostInput {
     pub dirty: bool,
 }
 impl HostInput {
+    pub fn idle_cacheable(&self, placement: &Placement, sample: Sample) -> bool {
+        let point = logical(placement, sample);
+        let far = point.x < -120.0 || point.x > 840.0 || point.y < -120.0 || point.y > 580.0;
+        sample.valid()
+            && !sample.left_down
+            && far
+            && !self.web
+            && !self.dirty
+            && !self.left_down
+            && !self.model.ole_drag
+            && !self.decision.dragging
+            && !self.decision.interactive
+            && self.gate == Gate::Visible
+            && self.decision == self.applied
+    }
     pub fn new(placement: &Placement) -> Self {
         Self {
             left_down: false,
@@ -220,6 +235,44 @@ mod tests {
             render_scale: 1.725,
             shape: Shape::Notch,
         }
+    }
+    #[test]
+    fn idle_reuse_excludes_near_dirty_web_drag_and_gated_input() {
+        let p = placement();
+        let sample = Sample {
+            x: 9000.0,
+            y: 9000.0,
+            left_down: false,
+        };
+        let mut input = HostInput::new(&p);
+        input.step(&p, Some(sample));
+        input.applied = input.decision;
+        assert!(input.idle_cacheable(&p, sample));
+        let near = Sample {
+            x: -1800.0 + 360.0 * 1.725,
+            y: 60.0 + 12.0 * 1.725,
+            left_down: false,
+        };
+        assert!(!input.idle_cacheable(&p, near));
+        input.dirty = true;
+        assert!(!input.idle_cacheable(&p, sample));
+        input.dirty = false;
+        input.web = true;
+        assert!(!input.idle_cacheable(&p, sample));
+        input.web = false;
+        input.model.ole_drag = true;
+        assert!(!input.idle_cacheable(&p, sample));
+        input.model.ole_drag = false;
+        input.gate = Gate::Faded;
+        assert!(!input.idle_cacheable(&p, sample));
+        input.gate = Gate::Visible;
+        assert!(!input.idle_cacheable(
+            &p,
+            Sample {
+                left_down: true,
+                ..sample
+            }
+        ));
     }
     #[test]
     fn mixed_dpi_size_physical_edges_and_changed_rects() {

@@ -1,0 +1,90 @@
+{
+  "recordedAtUtc": "2026-11-28T20:28:49.816601+00:00",
+  "preservation": "Exact original bytes in deterministic gzip (mtime 0, no filename); canonical UTF-8/LF text alongside; ANSI formatting removed only from canonical text. Files listed in v73-log-formatting.json additionally remove presentation-only trailing spaces/tabs and excess final blank lines; exact originals remain unchanged.",
+  "records": [
+    {
+      "source": "v73-rust-tests-c.log",
+      "exitCode": 0,
+      "role": "Sequential pre-native-fix pass: 433 tests, eight existing opt-in ignored, main and documentation tests pass.",
+      "canonical": "progress/v2/M12/v73-release-logs/v73-rust-tests-c.log",
+      "canonicalSha256": "991cb177088bca8fab03cf0ffbcda7b58438cdd6eafa918302330bdf9185a690",
+      "canonicalBytes": 44334,
+      "originalSha256": "c3de482d4093e5ee3f8775546fa2ffe076bed990be0a579df6ce03922a971670",
+      "originalBytes": 44796,
+      "originalGzip": "v73-rust-tests-c.log.original.gz",
+      "gzipSha256": "a755fa67a4e6d24f7e176aa228108d7ddb1154c3b2d9b51ed2cb4676e3e5548f"
+    },
+    {
+      "source": "v73-release-a.log",
+      "exitCode": 0,
+      "role": "First unsigned GUI release, superseded after the native foreground guard caught activation.",
+      "canonical": "progress/v2/M12/v73-release-logs/v73-release-a.log",
+      "canonicalSha256": "f95eb6ee2500647f28fc0f227ed3bb65fa565aa408c85d10041dad437d0b5e67",
+      "canonicalBytes": 7543,
+      "originalSha256": "600b9b8e90a21644364cd0773ff8fa2f1945f2cbd9f462154fc7cd3571100d4b",
+      "originalBytes": 7657,
+      "originalGzip": "v73-release-a.log.original.gz",
+      "gzipSha256": "ef5c27ad9e4ec5cc950cb3a300fb0afcd966406cd01854ecb630d6043a8a2729"
+    },
+    {
+      "source": "v73-lifecycle-a.log",
+      "exitCode": 1,
+      "role": "Preserved native failure: one real owned foreground activation during concurrent acceptance opens; the owned app was stopped.",
+      "canonical": "progress/v2/M12/v73-release-logs/v73-lifecycle-a.log",
+      "canonicalSha256": "987bcb1df7d96e435bd9ba24fa8eff76efa902c31864bee3bec07cd25240c6b4",
+      "canonicalBytes": 990,
+      "originalSha256": "66d8c246686845c5f64825cee5baea69e352753824e3b01f223edd269f9fdaa6",
+      "originalBytes": 1016,
+      "originalGzip": "v73-lifecycle-a.log.original.gz",
+      "gzipSha256": "5d9269bb34f34a6ddf2a56569af79e9c0463f9e0ea00fc8937b1d4dbb75b0206"
+    },
+    {
+      "source": "v73-fmt-d.log",
+      "exitCode": 0,
+      "role": "Formatting after the acceptance-only native show/hide correction.",
+      "canonical": "progress/v2/M12/v73-release-logs/v73-fmt-d.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-fmt-d.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-clippy-d.log",
+      "exitCode": 0,
+      "role": "Current strict default all-target Clippy after the native correction.",
+      "canonical": "progress/v2/M12/v73-release-logs/v73-clippy-d.log",
+      "canonicalSha256": "781488e40660f9062f7363ea571be94faea368fb2f558e95ffa7f65c99e0e437",
+      "canonicalBytes": 140,
+      "originalSha256": "7aa7f2ef4836df6f8f6d70c5a5e669b5bf2d33901aa9f3c36e7b26fe630f4fc5",
+      "originalBytes": 142,
+      "originalGzip": "v73-clippy-d.log.original.gz",
+      "gzipSha256": "900d8c08d768ba279e9c0c90e459275ea5bb6824aeed702946ff33891a0b7aa2"
+    },
+    {
+      "source": "v73-rust-tests-d.log",
+      "exitCode": 0,
+      "role": "Current sequential native-correction pass: 433 tests, eight existing opt-in ignored, main and documentation tests pass; unchanged deadlines.",
+      "canonical": "progress/v2/M12/v73-release-logs/v73-rust-tests-d.log",
+      "canonicalSha256": "a6d2b27938f5cb366310e433655efd257881d6141f3eb2d595dd73249e4390d7",
+      "canonicalBytes": 44334,
+      "originalSha256": "773e2133a1e4309a489f8e0cb10b69f65bbcd5561a2d4d07772cc60ec7ae830a",
+      "originalBytes": 44796,
+      "originalGzip": "v73-rust-tests-d.log.original.gz",
+      "gzipSha256": "22519051e8e9ff093b8fd1eeb03c43a75f7031a782ba9c8bdcfb288a5afcc5ff"
+    },
+    {
+      "source": "v73-release-b.log",
+      "exitCode": 0,
+      "role": "Current unsigned production GUI executable; matching frozen E inputs and frontend manifest verified by the release receipt.",
+      "canonical": "progress/v2/M12/v73-release-logs/v73-release-b.log",
+      "canonicalSha256": "fd6348c8334b73770e2174a49db9ac845c9f680cba095c535fa62868a0166b98",
+      "canonicalBytes": 7543,
+      "originalSha256": "0a6615cee0fab27b57b829f22467a206d856497de60f408fbd1d5dcc3b29c812",
+      "originalBytes": 7657,
+      "originalGzip": "v73-release-b.log.original.gz",
+      "gzipSha256": "ce7430eb107c1cd49bff83edb8085272f3362fc743196d4fe9148a7f8328f25a"
+    }
+  ]
+}

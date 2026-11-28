@@ -1,0 +1,10 @@
+Warm idle: opening the owned tray through single-instance IPC.
+Warm idle: waiting for actual owned HWND destruction after sixty hidden seconds.
+Production idle: settling 20 seconds, CDP/tracing/command polling disabled.
+Production idle: sampling app and descendants for 60 seconds.
+Production idle: 0.025897% of one core (0.0% rounded); mean working set 45.840 MB; 0 WebView2 processes.
+Exception: D:\claude-upgrade-26\nabbit\scripts\windows-island-idle-acceptance.ps1:135
+Line |
+ 135 |  … BudgetPass){throw "Idle budget failed; evidence retained at $output"} …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Idle budget failed; evidence retained at D:\claude-upgrade-26\nabbit\progress\v2\M12\v73-idle-warm-c.json

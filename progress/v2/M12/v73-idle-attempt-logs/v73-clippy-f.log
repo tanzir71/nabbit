@@ -1,0 +1,25 @@
+    Checking nabbit v0.1.0 (D:\claude-upgrade-26\nabbit\src-tauri)
+error[E0308]: mismatched types
+   --> src\shell.rs:130:81
+    |
+130 |                         windows::Win32::System::Com::CoFreeUnusedLibrariesEx(0, 0);
+    |                         ----------------------------------------------------    ^ expected `Option<u32>`, found integer
+    |                         |
+    |                         arguments to this function are incorrect
+    |
+    = note: expected enum `std::option::Option<u32>`
+               found type `{integer}`
+note: function defined here
+   --> C:\Users\tanzir\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\System\Com\mod.rs:204:15
+    |
+204 | pub unsafe fn CoFreeUnusedLibrariesEx(dwunloaddelay: u32, dwreserved: Option<u32>) {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+help: try wrapping the expression in `Some`
+    |
+130 |                         windows::Win32::System::Com::CoFreeUnusedLibrariesEx(0, Some(0));
+    |                                                                                 +++++ +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `nabbit` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `nabbit` (lib test) due to 1 previous error

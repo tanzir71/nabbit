@@ -169,9 +169,5 @@ pub fn show_main_window(app: AppHandle) -> Result<()> {
 
 #[tauri::command]
 pub fn hide_main_window(app: AppHandle) -> Result<()> {
-    if let Some(window) = app.get_webview_window("main") {
-        let _ = window.hide();
-    }
-    crate::notify_tack_visibility(&app);
-    Ok(())
+    app.state::<crate::popover::Service>().hide()
 }

@@ -1,6 +1,6 @@
 # M12 — Hardening and wrap-up (in progress)
 
-M11 is published. V7.1 is complete within the automated scope; V7.2–V7.5 and M12 remain unchecked. No M12 push or release has occurred.
+M11 is published. V7.1–V7.3 are complete within the automated scope; V7.4, V7.5 and M12 remain unchecked. No M12 push or release has occurred. The [V7.3 acceptance receipt](v73-acceptance.json), [performance comparison](v73-performance-comparison.json) and [audit](v73-performance-audit.md) pin the passing release, native checks and all retained failed trials. Its cold and two fresh warm idle trials each use zero CPU seconds over at least sixty seconds and satisfy the original native V0 +15% mean/peak memory limits. Warm mean headroom is only 10–27 KB on this machine; this is not a broader-platform performance claim.
 
 The [edge-case audit](v71-edge-audit.md) records current findings and unresolved verification. It is a work log, not an acceptance receipt.
 

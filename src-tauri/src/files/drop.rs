@@ -367,21 +367,38 @@ pub fn install(window: &tauri::WebviewWindow) {
     });
 }
 pub fn close(owner: &str) {
-    if let Some(leases) = LEASES.get() {
-        if let Ok(mut leases) = leases.lock() {
-            if let Some(lease) = leases.remove(owner) {
-                lease.active.store(false, Ordering::Release);
-            }
-        }
-    }
+    let lease = LEASES
+        .get()
+        .and_then(|leases| leases.lock().ok())
+        .and_then(|mut leases| leases.remove(owner));
+    let Some(lease) = lease else {
+        return;
+    };
+    lease.active.store(false, Ordering::Release);
     let owner = owner.to_owned();
     tauri::async_runtime::spawn_blocking(move || {
         let _ = crate::shell::run(move || {
-            CONTROLLERS.with(|controllers| {
-                controllers.borrow_mut().remove(&owner);
-            });
+            remove_closed_controller(&owner, &lease);
             Ok(())
         });
+        // This predicate runs on the apartment while new submissions are
+        // excluded. Never retire an OLE target or a pending clipboard snapshot.
+        crate::shell::release_if_idle(|| {
+            CONTROLLERS.with(|controllers| controllers.borrow().is_empty())
+                && !crate::context::fallback::active()
+                && !crate::context::fallback::needs_recovery()
+        });
+    });
+}
+fn remove_closed_controller(owner: &str, lease: &Arc<Lease>) {
+    CONTROLLERS.with(|controllers| {
+        let mut controllers = controllers.borrow_mut();
+        if controllers
+            .get(owner)
+            .is_some_and(|controller| Arc::ptr_eq(&controller.lease, lease))
+        {
+            controllers.remove(owner);
+        }
     });
 }
 pub fn count(owner: &str) -> usize {
@@ -483,6 +500,38 @@ pub fn stop() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn late_close_cannot_remove_a_recreated_windows_controller() {
+        crate::shell::run(|| {
+            let old = Arc::new(Lease {
+                active: AtomicBool::new(false),
+                targets: AtomicUsize::new(0),
+            });
+            let current = Arc::new(Lease {
+                active: AtomicBool::new(true),
+                targets: AtomicUsize::new(0),
+            });
+            CONTROLLERS.with(|controllers| {
+                controllers.borrow_mut().insert(
+                    "generation-test".into(),
+                    Controller {
+                        root: 0,
+                        lease: current.clone(),
+                        targets: vec![],
+                        _listener: Arc::new(|_| {}),
+                    },
+                );
+            });
+            remove_closed_controller("generation-test", &old);
+            assert!(current.active.load(Ordering::Acquire));
+            CONTROLLERS
+                .with(|controllers| assert!(controllers.borrow().contains_key("generation-test")));
+            remove_closed_controller("generation-test", &current);
+            assert!(!current.active.load(Ordering::Acquire));
+            Ok(())
+        })
+        .unwrap();
+    }
     #[test]
     fn unsupported_owned_data_has_no_effect_but_reports_enter_over_leave_and_drop() {
         crate::shell::run(|| unsafe {

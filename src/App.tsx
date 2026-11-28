@@ -7,10 +7,12 @@ import { FirstRunNotice } from "./views/FirstRunNotice";
 import { Popover } from "./views/Popover";
 import { useTheme } from "./lib/useTheme";
 import { useSettingsEvents } from "./lib/useSettingsEvents";
+import { useTrayIdle } from "./lib/useTrayIdle";
 
 export default function App() {
   useEngineEvents();
   useSettingsEvents();
+  useTrayIdle();
   const loadInitialData = useAppStore((state) => state.loadInitialData);
   const refreshClipboard = useAppStore((state) => state.refreshClipboard);
   const refreshDownloads = useAppStore((state) => state.refreshDownloads);

@@ -65,6 +65,33 @@ pub fn read(
 pub fn active() -> bool {
     ACTIVE.load(Ordering::Acquire)
 }
+/// This is only a cached flag; checking it never accesses the clipboard.
+#[cfg(windows)]
+pub(crate) fn needs_recovery() -> bool {
+    PENDING.load(Ordering::Acquire)
+}
+
+#[cfg(all(test, windows))]
+mod apartment_tests {
+    use super::*;
+    #[test]
+    fn pending_recovery_pins_the_apartment_without_reading_the_clipboard() {
+        struct Restore(bool);
+        impl Drop for Restore {
+            fn drop(&mut self) {
+                PENDING.store(self.0, Ordering::Release);
+            }
+        }
+        let before = crate::shell::run(|| Ok(std::thread::current().id())).unwrap();
+        let restore = Restore(PENDING.swap(true, Ordering::AcqRel));
+        assert!(!crate::shell::release_if_idle(|| !needs_recovery()));
+        assert_eq!(
+            before,
+            crate::shell::run(|| Ok(std::thread::current().id())).unwrap()
+        );
+        drop(restore);
+    }
+}
 pub trait Port {
     type Snapshot;
     fn eligible(&mut self) -> bool;

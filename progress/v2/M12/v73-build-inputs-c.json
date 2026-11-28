@@ -1,0 +1,111 @@
+{
+  "recordedAtUtc": "2026-11-28T19:47:08.424867+00:00",
+  "parentCommit": "a3a8149f55ac034924e6f9625cc1e1e036b246fa",
+  "purpose": "Frozen V7.3 runtime/test inputs before final Rust checks, release compilation and native acceptance. Task bookkeeping is added only after acceptance.",
+  "frontendVerify": {
+    "log": "v73-verify-b.log",
+    "exitCode": 0,
+    "tests": 618,
+    "files": 58
+  },
+  "manifestSha256": "a9271c07f59c4d6df219ffea122f5502641688dd86f3e81586347bafdb6ac7bf",
+  "sources": [
+    {
+      "path": "scripts/windows-island-idle-acceptance.ps1",
+      "workingSha256": "e3a6b684501becf0e5a04d0cb925c4c8a23ddb355b789889513b9430f0c5c2a4",
+      "workingBytes": 13524,
+      "gitBlob": "e8024c8bc2ec89588f73e036a1941ca6da601f79"
+    },
+    {
+      "path": "scripts/windows-popover-idle-smoke.ps1",
+      "workingSha256": "9bdf48eaaf151f6f30ef45791da41dc595c47e9e3ad61b9512bf9e60f8e48492",
+      "workingBytes": 6288,
+      "gitBlob": "80257e1775e1f7381fb514a1b1bf6be9c44623af"
+    },
+    {
+      "path": "scripts/verify-popover-idle-native.mjs",
+      "workingSha256": "47eb467892f94ead97aaf230b2b555fff9dac70f662ca5d8b768b24d00699b27",
+      "workingBytes": 6291,
+      "gitBlob": "65e0cbedf7d5381a4da00fe4c76297694b65bec2"
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "workingSha256": "bad1213fad1b28981fcab2d72a7e13578963a3b00440abd9d9fe8c9526e1f5c9",
+      "workingBytes": 37605,
+      "gitBlob": "6837079242d637e35be12d32442d9ffa5126d6b7"
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "workingSha256": "a3bea49cd7d4d19014d43ba697f460b8808a5fe98bea461ea5073d6d9ba14426",
+      "workingBytes": 110,
+      "gitBlob": "b8c4c8be476c0182fcbff4c85d82ccb0de45188c"
+    },
+    {
+      "path": "src-tauri/src/commands/settings.rs",
+      "workingSha256": "6f3e70876bb75f546fc82a3a861668e52ddd24d2a799a21ac7fc54a192c6d8cb",
+      "workingBytes": 5442,
+      "gitBlob": "a21b8d70ddb8c2c4378b4fef3c46e6d10f1c19ba"
+    },
+    {
+      "path": "src-tauri/src/popover.rs",
+      "workingSha256": "b97f3acc374969b3cef6319d80be82a6b8ac417e1a8d2958240fb8b3ff23706e",
+      "workingBytes": 11072,
+      "gitBlob": "20a02b883ebb4ae6ee232c5f0fade9260cf832e4"
+    },
+    {
+      "path": "src/App.tsx",
+      "workingSha256": "66981b7d3f11a631b53a11b4d6bb272dd2f9328ab9fa437a64c01aec4c669671",
+      "workingBytes": 2708,
+      "gitBlob": "39e3a5324d07eda272b4060ae7ebfc3416f5cf78"
+    },
+    {
+      "path": "src/lib/trayIdle.ts",
+      "workingSha256": "2760b4d823492b96467d0487f6d4489c2a930445125004b924a2da0e523354e6",
+      "workingBytes": 1125,
+      "gitBlob": "424d1f788da1d2437803d7e01cbcfe1040e63438"
+    },
+    {
+      "path": "src/lib/trayIdle.test.ts",
+      "workingSha256": "9b316d34618a712638159286c4bd93358df0cb81e261189339c4821a5097b991",
+      "workingBytes": 1451,
+      "gitBlob": "e8559704d3bfb6b78327a8dc66ac363d70a2424d"
+    },
+    {
+      "path": "src/lib/useTrayIdle.ts",
+      "workingSha256": "d169dd1b4ab2c6841fcc6f605af3b9e508eeca2f2f5cb07629fb670636697c28",
+      "workingBytes": 1028,
+      "gitBlob": "2d0d52c432e3cf45c080b6786929f22683962fe4"
+    },
+    {
+      "path": "package.json",
+      "workingSha256": "972db69a1dcb069bbc4ddc75dcbfedd34b1e627cffd93e72fbc01096f1151e1d",
+      "workingBytes": 3033,
+      "gitBlob": "0b5ca7c2da82ca8fb811fcc430fff4227d07838b"
+    },
+    {
+      "path": "package-lock.json",
+      "workingSha256": "f4e99931b485a40fe865eda8a274d49f821b3553b993272c66fcedf2eddc95a3",
+      "workingBytes": 213169,
+      "gitBlob": "cac38a856e7bad1f99604f38d2aa01999b384ede"
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "workingSha256": "eb9dc2ca4f5b48f3427a3ea4cbc3ae51398e4dfc8be0042f13a778b1c96283cc",
+      "workingBytes": 4325,
+      "gitBlob": "f2cfc23b0cad75d652b41c8b95296563004d55d9"
+    },
+    {
+      "path": "src-tauri/Cargo.lock",
+      "workingSha256": "4e3dbfd1e7a2ca9f336b9546cbd1547261273dadfa36aee9acb2a030acf4e1c9",
+      "workingBytes": 199152,
+      "gitBlob": "f55710a62056e185b9abe3753ac48e76f069f1a5"
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "workingSha256": "2cd3161fa433ecd39eafe0dac4486c720952ec971009a041166b363934c141ec",
+      "workingBytes": 1509,
+      "gitBlob": "62d18198bc788e32dada71d67ee5acf04d1cb1bd"
+    }
+  ],
+  "supersedes": "v73-build-inputs-b.json (native harness now waits for asynchronous Tauri map removal; executable/frontend/Rust inputs unchanged)"
+}

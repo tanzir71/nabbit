@@ -1,0 +1,150 @@
+{
+  "recordedAtUtc": "2026-11-28T19:57:20.442986+00:00",
+  "preservation": "Exact original bytes in deterministic gzip (mtime 0, no filename); canonical UTF-8/LF text alongside; ANSI formatting removed only from canonical text. Files listed in v73-log-formatting.json additionally remove presentation-only trailing spaces/tabs and excess final blank lines; exact originals remain unchanged.",
+  "records": [
+    {
+      "source": "v73-idle-before-a.log",
+      "exitCode": 1,
+      "role": "Preserved startup failure: the collector used the pre-accessibility window title; corrected to owned PID plus native class.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-idle-before-a.log",
+      "canonicalSha256": "940f59e4f2dcb8900296d0fa86f36eb070e64ae36027441a839170e1029bad0a",
+      "canonicalBytes": 285,
+      "originalSha256": "74539d0ac059a851bcd2fc20e9e91508dbe0546e6df6375f4c3ca3d08578d59a",
+      "originalBytes": 290,
+      "originalGzip": "v73-idle-before-a.log.original.gz",
+      "gzipSha256": "127317f1801c423e0c1fb11856bcd3746452989eddee47bb37c13ed082870dfc"
+    },
+    {
+      "source": "v73-idle-before-b.log",
+      "exitCode": 1,
+      "role": "Unmodified V7.2 release baseline: CPU passed, selected-native V0 working-set allowance failed.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-idle-before-b.log",
+      "canonicalSha256": "421a77efb2125f70443bb73897db8ceb92a98ed598293fc36e736ed3cecde8fa",
+      "canonicalBytes": 616,
+      "originalSha256": "65f536352fce01a21ad633c4bb512a7bdbf72e2d9f31c25d4f995af8046a958d",
+      "originalBytes": 624,
+      "originalGzip": "v73-idle-before-b.log.original.gz",
+      "gzipSha256": "e480f86065fa7f064656353bb93ec2069294ad70451e0e2cd45304e9134b74d3"
+    },
+    {
+      "source": "v73-verify-a.log",
+      "exitCode": 1,
+      "role": "Initial frontend attempt: new native test driver needed an explicit process import; corrected before the passing rerun.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-verify-a.log",
+      "canonicalSha256": "08449ca4e04ea8a332680c139e147794aa8860556d5882b0bfbfcd3976e29a12",
+      "canonicalBytes": 1406,
+      "originalSha256": "1da67068f0b35496a93e83430a83a23dbd62242cf62cef38e50d045d21eb27f6",
+      "originalBytes": 1449,
+      "originalGzip": "v73-verify-a.log.original.gz",
+      "gzipSha256": "6db2f704a620f44c4121ac22f9ddbb91746cebc0589a276769fe240ffc6891a7"
+    },
+    {
+      "source": "v73-verify-b.log",
+      "exitCode": 0,
+      "role": "618 tests in 58 files, required frontend verification and production build passed. Later harness-only changes are separately linted and exercised natively.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-verify-b.log",
+      "canonicalSha256": "b684417408aed1877d41b5880c55bf5063bcc56fedd0ea00e918b2ff4304c656",
+      "canonicalBytes": 19396,
+      "originalSha256": "ec907f52e67293bfc78f239217ed036cb62fae5290b2a3f27ed902cd7c14dc3e",
+      "originalBytes": 19675,
+      "originalGzip": "v73-verify-b.log.original.gz",
+      "gzipSha256": "44d1ea0fd2e94d95b325ad8ec19eaff4ff675ebf2121d893a2d7df0f729e3c50"
+    },
+    {
+      "source": "v73-clippy-a.log",
+      "exitCode": 0,
+      "role": "Initial strict all-target lint, before the final lifecycle refinements.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-clippy-a.log",
+      "canonicalSha256": "5632dc511cdedfbf3d648e813670b5c8c8e1d797ef15173f42dbd243c2f14885",
+      "canonicalBytes": 140,
+      "originalSha256": "5b35a1674d1712c550100c6c144c687e0c9d35e3cb516f423ccdaba9d938bb06",
+      "originalBytes": 142,
+      "originalGzip": "v73-clippy-a.log.original.gz",
+      "gzipSha256": "3d651dcdc037ae16c1e7612100175e3f92d98bb263d9b0e7674b1f6fb5d94f77"
+    },
+    {
+      "source": "v73-clippy-b.log",
+      "exitCode": 0,
+      "role": "Final strict default all-target Rust lint; frozen executable/Rust inputs unchanged afterward.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-clippy-b.log",
+      "canonicalSha256": "44d96863320ca458163da633f2262d9062f7839900726a85d5487d601e9ac43e",
+      "canonicalBytes": 195,
+      "originalSha256": "2122e00c4d2027f5e66d14315ee335ac3fe5ac2df26ca2bcbbe43e7fe959ff5e",
+      "originalBytes": 198,
+      "originalGzip": "v73-clippy-b.log.original.gz",
+      "gzipSha256": "aff956c2f12d1fee1697635ecb7f6da0509edf1c83e888c76b405821c041dce3"
+    },
+    {
+      "source": "v73-fmt-a.log",
+      "exitCode": 0,
+      "role": "Initial Rust formatting check.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-fmt-a.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-fmt-a.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-fmt-b.log",
+      "exitCode": 0,
+      "role": "Intermediate Rust formatting check.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-fmt-b.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-fmt-b.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-fmt-c.log",
+      "exitCode": 0,
+      "role": "Final Rust formatting check; Rust sources unchanged afterward.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-fmt-c.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-fmt-c.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-driver-lint-c.log",
+      "exitCode": 0,
+      "role": "Final native driver lint after adding the asynchronous Tauri removal wait.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-driver-lint-c.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-driver-lint-c.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-rust-tests-a.log",
+      "exitCode": 1,
+      "role": "Pre-parity-fix test build: 431 passed, one existing tool completion wait exceeded 20 seconds, eight existing opt-in tests ignored. This attempt overlapped the next build; not final acceptance.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-rust-tests-a.log",
+      "canonicalSha256": "94b005ce1fa5fa8a33928e5e988975aded3400f719a220c9f7716ad504bd94c0",
+      "canonicalBytes": 44458,
+      "originalSha256": "2f597d3f2886c1bc024eb1cc47384b1ad7a196b79355b6b87abf3ec9440b5aa4",
+      "originalBytes": 44920,
+      "originalGzip": "v73-rust-tests-a.log.original.gz",
+      "gzipSha256": "9ff2585d8d64719009a6301774c09cbe2eb1dd13b186e1c13c96b38cba2cdade"
+    },
+    {
+      "source": "v73-rust-tests-b.log",
+      "exitCode": 1,
+      "role": "Preserved Windows LNK1104: attempted to replace the test executable while the preceding test process still held it. Both processes were observed terminal before starting sequential rerun C.",
+      "canonical": "progress/v2/M12/v73-initial-logs/v73-rust-tests-b.log",
+      "canonicalSha256": "24c017182a5603845bf8c59f175ca083f3e6523855009039379b19e3ab447b81",
+      "canonicalBytes": 16102,
+      "originalSha256": "6674660c26b3733201b6862c0a891faaee35f88d1494c09aac1d06c42ceec9c2",
+      "originalBytes": 16123,
+      "originalGzip": "v73-rust-tests-b.log.original.gz",
+      "gzipSha256": "799f9fc4df3b04433bc583c34542b2f1f933a93505d046220e226374646b66a1"
+    }
+  ]
+}

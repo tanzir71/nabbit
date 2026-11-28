@@ -1,0 +1,42 @@
+{
+  "recordedAtUtc": "2026-11-28T22:41:23.089039+00:00",
+  "preservation": "Exact original bytes in deterministic gzip (mtime 0, no filename); canonical UTF-8/LF text alongside; ANSI formatting removed only from canonical text. Files listed in v73-log-formatting.json additionally remove presentation-only trailing spaces/tabs and excess final blank lines; exact originals remain unchanged.",
+  "records": [
+    {
+      "source": "v73-fmt-m.log",
+      "exitCode": 0,
+      "role": "Frozen J final formatting check, including interruptible retention deadline and deferred unused COM/heap-cache offer.",
+      "canonical": "progress/v2/M12/v73-retention-quality-logs/v73-fmt-m.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v73-fmt-m.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v73-clippy-m.log",
+      "exitCode": 0,
+      "role": "Frozen J strict default-feature all-targets Clippy.",
+      "canonical": "progress/v2/M12/v73-retention-quality-logs/v73-clippy-m.log",
+      "canonicalSha256": "45a0566b4d1f31efeae7bdc681a28a939ff4f46a611fbfe300a0ba0faad25ce2",
+      "canonicalBytes": 140,
+      "originalSha256": "5cc7b1f3c7732770ad8614383ff3e3b0e4a807f640ae2730e0e611a9c799e25a",
+      "originalBytes": 142,
+      "originalGzip": "v73-clippy-m.log.original.gz",
+      "gzipSha256": "dbc14d84b4be165d26bd85d66b996f1c745f9584ec497f4d2c1e81ee8490cf5d"
+    },
+    {
+      "source": "v73-rust-tests-m.log",
+      "exitCode": 0,
+      "role": "Frozen J full serial Rust tests: 443 passed, zero failed, eight existing opt-in ignored; both new retention tests pass, main/doc tests green. Handle 61077 terminal zero before release G started.",
+      "canonical": "progress/v2/M12/v73-retention-quality-logs/v73-rust-tests-m.log",
+      "canonicalSha256": "0a58a00bc43eb8a8d52bdc7602561e59c563bd63bcee1f9e82840017e43417ee",
+      "canonicalBytes": 45259,
+      "originalSha256": "49304b7b9065e38fab2fc1c99f24000ca0c44b9b2f9c100ebead33012de3b031",
+      "originalBytes": 45731,
+      "originalGzip": "v73-rust-tests-m.log.original.gz",
+      "gzipSha256": "cb39ca57be4ba9bdd312c025e9a405d356df42e0f2c9d4d8ef825d7ba341ba38"
+    }
+  ]
+}

@@ -1018,6 +1018,37 @@ impl Manager {
         }
         delay
     }
+    pub fn idle_input_cacheable(&self, sample: Option<Sample>) -> bool {
+        let Some(sample) = sample.filter(|sample| sample.valid()) else {
+            return false;
+        };
+        let state = lock(&self.state);
+        !state.recovery.blocked()
+            && !state.hosts.is_empty()
+            && state.hosts.values().all(|host| {
+                state
+                    .inputs
+                    .get(&host.placement.label)
+                    .is_some_and(|input| input.idle_cacheable(&host.placement, sample))
+                    && state
+                        .scene_visibility
+                        .get(&host.placement.label)
+                        .is_some_and(|visibility| {
+                            visibility.base == Gate::Visible
+                                && visibility.mode == Gate::Visible
+                                && visibility.reason == super::visibility::Reason::None
+                        })
+            })
+            && state.surfaces.values().all(|surface| {
+                surface.state.compact()
+                    && !surface.web_allocated
+                    && !surface.opening
+                    && !surface.outgoing_drag
+                    && surface.pending.is_none()
+                    && surface.hover_at.is_none()
+                    && surface.close_at.is_none()
+            })
+    }
     pub fn sample_system(&self) {
         let fixture = lock(&self.state).foreground_fixture.clone();
         let foreground = fixture.unwrap_or_else(super::foreground::read);
