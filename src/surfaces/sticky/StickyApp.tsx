@@ -31,6 +31,7 @@ export function StickyApp() {
     footer = useRef<HTMLElement>(null),
     ready = useRef<string>(),
     itemFocus = useRef<string>(),
+    bodyFocus = useRef(false),
     configuring = useRef(false);
   const menuRoot = useRef<HTMLElement>(null),
     moreWrap = useRef<HTMLSpanElement>(null),
@@ -63,6 +64,10 @@ export function StickyApp() {
         itemFocus.current = undefined;
       }
     }
+    if (bodyFocus.current) {
+      bodyFocus.current = false;
+      content.current?.querySelector<HTMLTextAreaElement>(".sticky-body-input")?.focus();
+    }
   }, [c?.title, c?.body, c?.items, bodyVisible]);
   useEffect(() => {
     if (!s || ready.current === s.snapshot.binding.instance) return;
@@ -78,6 +83,7 @@ export function StickyApp() {
   }, [s]);
   useEffect(() => {
     if (!menu) return;
+    menuRoot.current?.querySelector<HTMLButtonElement>("button:enabled")?.focus();
     const outside = (event: Event) => {
       if (
         event.target instanceof Node &&
@@ -87,7 +93,11 @@ export function StickyApp() {
         setMenu(false);
     };
     document.addEventListener("pointerdown", outside);
-    return () => document.removeEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
   }, [menu]);
   const configure = async (
     change: Partial<Pick<StickyProfile, "pinned" | "opacity" | "monitor">>,
@@ -209,7 +219,9 @@ export function StickyApp() {
           <IconButton
             label="Sticky note options"
             size={28}
+            aria-haspopup="dialog"
             aria-expanded={menu}
+            aria-controls={menu ? "sticky-options" : undefined}
             disabled={!s}
             onClick={() => setMenu((v) => !v)}
           >
@@ -221,7 +233,13 @@ export function StickyApp() {
         </IconButton>
       </header>
       {menu && s && (
-        <section ref={menuRoot} className="sticky-menu" aria-label="Sticky note options">
+        <section
+          ref={menuRoot}
+          id="sticky-options"
+          className="sticky-menu"
+          role="dialog"
+          aria-label="Sticky note options"
+        >
           <Button
             variant="ghost"
             size="sm"
@@ -267,6 +285,7 @@ export function StickyApp() {
               size="sm"
               disabled={state.locked}
               onClick={() => {
+                bodyFocus.current = true;
                 setBodyVisible(true);
                 setMenu(false);
               }}

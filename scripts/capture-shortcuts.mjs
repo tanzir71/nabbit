@@ -1,3 +1,4 @@
+import { isMain } from "./screenshots/cli.mjs";
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import process from "node:process";
@@ -20,7 +21,7 @@ const rows = [
   ["toggleTray", "togglePopoverShortcut", "Ctrl+Shift+V"],
 ];
 const variants = ["conflict", "ready", "recording", "disabled", "error", "other"];
-const cases = variants.map((variant) => ({
+export const cases = variants.map((variant) => ({
   name: `shortcuts-${variant}`,
   suite: "surfaces",
   entry: "settings.html",
@@ -150,26 +151,28 @@ const cases = variants.map((variant) => ({
     return { variant, assets, axe: result };
   },
 }));
-try {
-  await captureSuite(
-    root,
-    {
-      milestone: "M11",
-      prefix,
-      suite: "surfaces",
-      repeatCheck: true,
-      deterministicCompositor: true,
-    },
-    cases,
-  );
-} finally {
-  await writeFile(
-    new URL(`../progress/v2/M11/${prefix}-axe.json`, import.meta.url),
-    JSON.stringify(
-      { scope: "Whole-document default axe; no exclusions or disabled rules", scans },
-      null,
-      2,
-    ) + "\n",
-    { flag: "wx" },
-  );
+if (isMain(import.meta.url)) {
+  try {
+    await captureSuite(
+      root,
+      {
+        milestone: "M11",
+        prefix,
+        suite: "surfaces",
+        repeatCheck: true,
+        deterministicCompositor: true,
+      },
+      cases,
+    );
+  } finally {
+    await writeFile(
+      new URL(`../progress/v2/M11/${prefix}-axe.json`, import.meta.url),
+      JSON.stringify(
+        { scope: "Whole-document default axe; no exclusions or disabled rules", scans },
+        null,
+        2,
+      ) + "\n",
+      { flag: "wx" },
+    );
+  }
 }

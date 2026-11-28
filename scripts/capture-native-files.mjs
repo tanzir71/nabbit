@@ -311,7 +311,7 @@ try {
     });
   });
   await page.getByRole("button", { name: /^Invoices / }).click();
-  const peek = page.getByRole("region", { name: "Invoices recent items", exact: true });
+  const peek = page.getByRole("dialog", { name: "Invoices recent items", exact: true });
   await peek.locator(".files-recent li").first().waitFor();
   assert.equal(await peek.locator(".files-recent li").count(), 6);
   await writeFile(resolve(invoices, "fresh-invoice.txt"), "Owned notify event\n");

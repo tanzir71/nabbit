@@ -1,0 +1,1462 @@
+{
+  "prefix": "v72-probe-h",
+  "taskComplete": false,
+  "fullMatrix": false,
+  "definedScenarios": 227,
+  "selectedScenarios": 1,
+  "buildManifestSha256": "948067c3a2c0fdf8cf9b23cfbb602d1e7861c689accd93ccd3b47325674a204a",
+  "results": [
+    {
+      "name": "sheet-trim",
+      "group": "download-sheet",
+      "theme": "light",
+      "scale": 1,
+      "motion": "reduce",
+      "issues": [
+        {
+          "kind": "missing-visible-focus-ring",
+          "active": {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > input:nth-of-type(2)",
+            "tag": "INPUT",
+            "role": null,
+            "type": "range",
+            "label": "Trim end handle",
+            "ariaHidden": false
+          },
+          "indicator": null
+        },
+        {
+          "kind": "missing-visible-focus-ring",
+          "active": {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > input:nth-of-type(1)",
+            "tag": "INPUT",
+            "role": null,
+            "type": "range",
+            "label": "Trim start handle",
+            "ariaHidden": false
+          },
+          "indicator": null
+        }
+      ],
+      "axe": {
+        "testEngine": {
+          "name": "axe-core",
+          "version": "4.14.1"
+        },
+        "testRunner": {
+          "name": "axe"
+        },
+        "testEnvironment": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "windowWidth": 460,
+          "windowHeight": 680,
+          "orientationAngle": 0,
+          "orientationType": "landscape-primary"
+        },
+        "timestamp": "2026-11-26T09:00:00.000Z",
+        "url": "http://127.0.0.1:51565/index.html?download-sheet",
+        "toolOptions": {
+          "resultTypes": [
+            "violations",
+            "incomplete"
+          ],
+          "reporter": "v1"
+        },
+        "inapplicable": [
+          {
+            "id": "accesskeys"
+          },
+          {
+            "id": "area-alt"
+          },
+          {
+            "id": "aria-braille-equivalent"
+          },
+          {
+            "id": "aria-command-name"
+          },
+          {
+            "id": "aria-input-field-name"
+          },
+          {
+            "id": "aria-meter-name"
+          },
+          {
+            "id": "aria-progressbar-name"
+          },
+          {
+            "id": "aria-required-children"
+          },
+          {
+            "id": "aria-required-parent"
+          },
+          {
+            "id": "aria-tab-name"
+          },
+          {
+            "id": "aria-text"
+          },
+          {
+            "id": "aria-toggle-field-name"
+          },
+          {
+            "id": "aria-tooltip-name"
+          },
+          {
+            "id": "aria-treeitem-name"
+          },
+          {
+            "id": "autocomplete-valid"
+          },
+          {
+            "id": "avoid-inline-spacing"
+          },
+          {
+            "id": "blink"
+          },
+          {
+            "id": "bypass"
+          },
+          {
+            "id": "definition-list"
+          },
+          {
+            "id": "dlitem"
+          },
+          {
+            "id": "empty-table-header"
+          },
+          {
+            "id": "frame-focusable-content"
+          },
+          {
+            "id": "frame-tested"
+          },
+          {
+            "id": "frame-title-unique"
+          },
+          {
+            "id": "frame-title"
+          },
+          {
+            "id": "html-xml-lang-mismatch"
+          },
+          {
+            "id": "image-alt"
+          },
+          {
+            "id": "image-redundant-alt"
+          },
+          {
+            "id": "input-button-name"
+          },
+          {
+            "id": "input-image-alt"
+          },
+          {
+            "id": "label-content-name-mismatch"
+          },
+          {
+            "id": "landmark-main-is-top-level"
+          },
+          {
+            "id": "landmark-no-duplicate-main"
+          },
+          {
+            "id": "link-in-text-block"
+          },
+          {
+            "id": "link-name"
+          },
+          {
+            "id": "list"
+          },
+          {
+            "id": "listitem"
+          },
+          {
+            "id": "marquee"
+          },
+          {
+            "id": "meta-refresh"
+          },
+          {
+            "id": "object-alt"
+          },
+          {
+            "id": "presentation-role-conflict"
+          },
+          {
+            "id": "role-img-alt"
+          },
+          {
+            "id": "scope-attr-valid"
+          },
+          {
+            "id": "scrollable-region-focusable"
+          },
+          {
+            "id": "select-name"
+          },
+          {
+            "id": "server-side-image-map"
+          },
+          {
+            "id": "skip-link"
+          },
+          {
+            "id": "svg-img-alt"
+          },
+          {
+            "id": "table-duplicate-name"
+          },
+          {
+            "id": "td-headers-attr"
+          },
+          {
+            "id": "th-has-data-cells"
+          },
+          {
+            "id": "valid-lang"
+          },
+          {
+            "id": "video-caption"
+          },
+          {
+            "id": "no-autoplay-audio"
+          }
+        ],
+        "passes": [
+          {
+            "id": "aria-allowed-attr",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "aria-allowed-role",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "aria-conditional-attr",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "aria-deprecated-role",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "aria-dialog-name",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "aria-hidden-body",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "aria-hidden-focus",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "aria-prohibited-attr",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "aria-required-attr",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "aria-roles",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "aria-valid-attr-value",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "aria-valid-attr",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "button-name",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "color-contrast",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "document-title",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "duplicate-id-aria",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "empty-heading",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "form-field-multiple-labels",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "heading-order",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "html-has-lang",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "html-lang-valid",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "label-title-only",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "label",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "landmark-banner-is-top-level",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "landmark-contentinfo-is-top-level",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "landmark-no-duplicate-banner",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "landmark-no-duplicate-contentinfo",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "landmark-one-main",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "landmark-unique",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "meta-viewport-large",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "meta-viewport",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "nested-interactive",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "page-has-heading-one",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "region",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "summary-name",
+            "impact": null,
+            "nodeCount": 1
+          },
+          {
+            "id": "tabindex",
+            "impact": null,
+            "nodeCount": 1
+          }
+        ],
+        "incomplete": [],
+        "violations": []
+      },
+      "keyboard": {
+        "direction": "forward",
+        "expected": [
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > header:nth-of-type(1) > button:nth-of-type(1)",
+            "tag": "BUTTON",
+            "role": null,
+            "type": "button",
+            "label": "Close download sheet",
+            "ariaHidden": false
+          },
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+            "tag": "BUTTON",
+            "role": null,
+            "type": null,
+            "label": "Preview on source site",
+            "ariaHidden": false
+          },
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > input:nth-of-type(1)",
+            "tag": "INPUT",
+            "role": null,
+            "type": "range",
+            "label": "Trim start handle",
+            "ariaHidden": false
+          },
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > input:nth-of-type(2)",
+            "tag": "INPUT",
+            "role": null,
+            "type": "range",
+            "label": "Trim end handle",
+            "ariaHidden": false
+          },
+          {
+            "selector": "#\\:r0\\:",
+            "tag": "INPUT",
+            "role": null,
+            "type": null,
+            "label": "Start",
+            "ariaHidden": false
+          },
+          {
+            "selector": "#\\:r1\\:",
+            "tag": "INPUT",
+            "role": null,
+            "type": null,
+            "label": "End",
+            "ariaHidden": false
+          },
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+            "tag": "BUTTON",
+            "role": null,
+            "type": "button",
+            "label": "Intro\n0:00",
+            "ariaHidden": false
+          },
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+            "tag": "BUTTON",
+            "role": null,
+            "type": "button",
+            "label": "Tray icon\n3:12",
+            "ariaHidden": false
+          },
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)",
+            "tag": "BUTTON",
+            "role": null,
+            "type": "button",
+            "label": "Popover\n5:40",
+            "ariaHidden": false
+          },
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(4)",
+            "tag": "BUTTON",
+            "role": null,
+            "type": "button",
+            "label": "Packaging\n7:58.5",
+            "ariaHidden": false
+          },
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(5)",
+            "tag": "BUTTON",
+            "role": null,
+            "type": "button",
+            "label": "Wrap-up\n11:20",
+            "ariaHidden": false
+          },
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+            "tag": "SUMMARY",
+            "role": null,
+            "type": null,
+            "label": "Advanced",
+            "ariaHidden": false
+          },
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > footer:nth-of-type(1) > button:nth-of-type(1)",
+            "tag": "BUTTON",
+            "role": null,
+            "type": "button",
+            "label": "Reset",
+            "ariaHidden": false
+          },
+          {
+            "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > footer:nth-of-type(1) > button:nth-of-type(2)",
+            "tag": "BUTTON",
+            "role": null,
+            "type": "button",
+            "label": "Download section",
+            "ariaHidden": false
+          }
+        ],
+        "visited": [
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > input:nth-of-type(2)",
+              "tag": "INPUT",
+              "role": null,
+              "type": "range",
+              "label": "Trim end handle",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": null,
+            "thumbAudit": {
+              "declarations": [
+                [
+                  "appearance",
+                  "none"
+                ],
+                [
+                  "width",
+                  "8px"
+                ],
+                [
+                  "height",
+                  "56px"
+                ],
+                [
+                  "border-top-width",
+                  "0px"
+                ],
+                [
+                  "border-right-width",
+                  "0px"
+                ],
+                [
+                  "border-bottom-width",
+                  "0px"
+                ],
+                [
+                  "border-left-width",
+                  "0px"
+                ],
+                [
+                  "border-top-style",
+                  "none"
+                ],
+                [
+                  "border-right-style",
+                  "none"
+                ],
+                [
+                  "border-bottom-style",
+                  "none"
+                ],
+                [
+                  "border-left-style",
+                  "none"
+                ],
+                [
+                  "border-top-color",
+                  "currentcolor"
+                ],
+                [
+                  "border-right-color",
+                  "currentcolor"
+                ],
+                [
+                  "border-bottom-color",
+                  "currentcolor"
+                ],
+                [
+                  "border-left-color",
+                  "currentcolor"
+                ],
+                [
+                  "border-image-source",
+                  "none"
+                ],
+                [
+                  "border-image-slice",
+                  "100%"
+                ],
+                [
+                  "border-image-width",
+                  "1"
+                ],
+                [
+                  "border-image-outset",
+                  "0"
+                ],
+                [
+                  "border-image-repeat",
+                  "stretch"
+                ],
+                [
+                  "background-image",
+                  ""
+                ],
+                [
+                  "background-position-x",
+                  ""
+                ],
+                [
+                  "background-position-y",
+                  ""
+                ],
+                [
+                  "background-size",
+                  ""
+                ],
+                [
+                  "background-repeat",
+                  ""
+                ],
+                [
+                  "background-attachment",
+                  ""
+                ],
+                [
+                  "background-origin",
+                  ""
+                ],
+                [
+                  "background-clip",
+                  ""
+                ],
+                [
+                  "background-color",
+                  ""
+                ],
+                [
+                  "border-top-left-radius",
+                  "4px"
+                ],
+                [
+                  "border-top-right-radius",
+                  "4px"
+                ],
+                [
+                  "border-bottom-right-radius",
+                  "4px"
+                ],
+                [
+                  "border-bottom-left-radius",
+                  "4px"
+                ],
+                [
+                  "cursor",
+                  "ew-resize"
+                ],
+                [
+                  "pointer-events",
+                  "auto"
+                ],
+                [
+                  "outline-width",
+                  ""
+                ],
+                [
+                  "outline-style",
+                  ""
+                ],
+                [
+                  "outline-color",
+                  ""
+                ],
+                [
+                  "outline-offset",
+                  "2px"
+                ]
+              ],
+              "appliedRules": [
+                ".sheet-range::-webkit-slider-thumb { appearance: none; width: 8px; height: 56px; border: 0px; background: var(--signal-base); border-radius: 4px; cursor: ew-resize; pointer-events: auto; }",
+                ".sheet-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--text-primary); outline-offset: 2px; }"
+              ],
+              "width": null
+            }
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "#\\:r0\\:",
+              "tag": "INPUT",
+              "role": null,
+              "type": null,
+              "label": "Start",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "#\\:r0\\:",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 17,
+                "y": 403,
+                "width": 120,
+                "height": 34,
+                "top": 403,
+                "right": 137,
+                "bottom": 437,
+                "left": 17
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "#\\:r1\\:",
+              "tag": "INPUT",
+              "role": null,
+              "type": null,
+              "label": "End",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "#\\:r1\\:",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 147,
+                "y": 403,
+                "width": 120,
+                "height": 34,
+                "top": 403,
+                "right": 267,
+                "bottom": 437,
+                "left": 147
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "Intro\n0:00",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 17,
+                "y": 475,
+                "width": 89.359375,
+                "height": 30,
+                "top": 475,
+                "right": 106.359375,
+                "bottom": 505,
+                "left": 17
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "Tray icon\n3:12",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 112.359375,
+                "y": 475,
+                "width": 113.125,
+                "height": 30,
+                "top": 475,
+                "right": 225.484375,
+                "bottom": 505,
+                "left": 112.359375
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "Popover\n5:40",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 231.484375,
+                "y": 475,
+                "width": 109,
+                "height": 30,
+                "top": 475,
+                "right": 340.484375,
+                "bottom": 505,
+                "left": 231.484375
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(4)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "Packaging\n7:58.5",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(4)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 17,
+                "y": 511,
+                "width": 139,
+                "height": 30,
+                "top": 511,
+                "right": 156,
+                "bottom": 541,
+                "left": 17
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(5)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "Wrap-up\n11:20",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(5)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 162,
+                "y": 511,
+                "width": 120.953125,
+                "height": 30,
+                "top": 511,
+                "right": 282.953125,
+                "bottom": 541,
+                "left": 162
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "tag": "SUMMARY",
+              "role": null,
+              "type": null,
+              "label": "Advanced",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 17,
+                "y": 605,
+                "width": 426,
+                "height": 16,
+                "top": 605,
+                "right": 443,
+                "bottom": 621,
+                "left": 17
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > footer:nth-of-type(1) > button:nth-of-type(1)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "Reset",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > footer:nth-of-type(1) > button:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 17,
+                "y": 637.5,
+                "width": 55.3125,
+                "height": 28,
+                "top": 637.5,
+                "right": 72.3125,
+                "bottom": 665.5,
+                "left": 17
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > footer:nth-of-type(1) > button:nth-of-type(2)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "Download section",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > footer:nth-of-type(1) > button:nth-of-type(2)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 292.203125,
+                "y": 635.5,
+                "width": 154.796875,
+                "height": 32,
+                "top": 635.5,
+                "right": 447,
+                "bottom": 667.5,
+                "left": 292.203125
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > header:nth-of-type(1) > button:nth-of-type(1)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "Close download sheet",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > header:nth-of-type(1) > button:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 417,
+                "y": 11,
+                "width": 32,
+                "height": 32,
+                "top": 11,
+                "right": 449,
+                "bottom": 43,
+                "left": 417
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": null,
+              "label": "Preview on source site",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(255, 255, 255)",
+              "style": "solid",
+              "box": {
+                "x": 208,
+                "y": 151,
+                "width": 44,
+                "height": 44,
+                "top": 151,
+                "right": 252,
+                "bottom": 195,
+                "left": 208
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": "range",
+              "label": "Trim start handle",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": null,
+            "thumbAudit": {
+              "declarations": [
+                [
+                  "appearance",
+                  "none"
+                ],
+                [
+                  "width",
+                  "8px"
+                ],
+                [
+                  "height",
+                  "56px"
+                ],
+                [
+                  "border-top-width",
+                  "0px"
+                ],
+                [
+                  "border-right-width",
+                  "0px"
+                ],
+                [
+                  "border-bottom-width",
+                  "0px"
+                ],
+                [
+                  "border-left-width",
+                  "0px"
+                ],
+                [
+                  "border-top-style",
+                  "none"
+                ],
+                [
+                  "border-right-style",
+                  "none"
+                ],
+                [
+                  "border-bottom-style",
+                  "none"
+                ],
+                [
+                  "border-left-style",
+                  "none"
+                ],
+                [
+                  "border-top-color",
+                  "currentcolor"
+                ],
+                [
+                  "border-right-color",
+                  "currentcolor"
+                ],
+                [
+                  "border-bottom-color",
+                  "currentcolor"
+                ],
+                [
+                  "border-left-color",
+                  "currentcolor"
+                ],
+                [
+                  "border-image-source",
+                  "none"
+                ],
+                [
+                  "border-image-slice",
+                  "100%"
+                ],
+                [
+                  "border-image-width",
+                  "1"
+                ],
+                [
+                  "border-image-outset",
+                  "0"
+                ],
+                [
+                  "border-image-repeat",
+                  "stretch"
+                ],
+                [
+                  "background-image",
+                  ""
+                ],
+                [
+                  "background-position-x",
+                  ""
+                ],
+                [
+                  "background-position-y",
+                  ""
+                ],
+                [
+                  "background-size",
+                  ""
+                ],
+                [
+                  "background-repeat",
+                  ""
+                ],
+                [
+                  "background-attachment",
+                  ""
+                ],
+                [
+                  "background-origin",
+                  ""
+                ],
+                [
+                  "background-clip",
+                  ""
+                ],
+                [
+                  "background-color",
+                  ""
+                ],
+                [
+                  "border-top-left-radius",
+                  "4px"
+                ],
+                [
+                  "border-top-right-radius",
+                  "4px"
+                ],
+                [
+                  "border-bottom-right-radius",
+                  "4px"
+                ],
+                [
+                  "border-bottom-left-radius",
+                  "4px"
+                ],
+                [
+                  "cursor",
+                  "ew-resize"
+                ],
+                [
+                  "pointer-events",
+                  "auto"
+                ],
+                [
+                  "outline-width",
+                  ""
+                ],
+                [
+                  "outline-style",
+                  ""
+                ],
+                [
+                  "outline-color",
+                  ""
+                ],
+                [
+                  "outline-offset",
+                  "2px"
+                ]
+              ],
+              "appliedRules": [
+                ".sheet-range::-webkit-slider-thumb { appearance: none; width: 8px; height: 56px; border: 0px; background: var(--signal-base); border-radius: 4px; cursor: ew-resize; pointer-events: auto; }",
+                ".sheet-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--text-primary); outline-offset: 2px; }"
+              ],
+              "width": null
+            }
+          }
+        ],
+        "problems": [
+          {
+            "kind": "missing-visible-focus-ring",
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > input:nth-of-type(2)",
+              "tag": "INPUT",
+              "role": null,
+              "type": "range",
+              "label": "Trim end handle",
+              "ariaHidden": false
+            },
+            "indicator": null
+          },
+          {
+            "kind": "missing-visible-focus-ring",
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": "range",
+              "label": "Trim start handle",
+              "ariaHidden": false
+            },
+            "indicator": null
+          }
+        ]
+      },
+      "motionAudit": {
+        "preference": true,
+        "declarations": [],
+        "issues": []
+      },
+      "iconLabels": [
+        {
+          "html": "<button type=\"button\" aria-label=\"Close download sheet\" title=\"Close download sheet\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='ro",
+          "ariaLabel": "Close download sheet",
+          "title": "Close download sheet"
+        },
+        {
+          "html": "<button class=\"sheet-play\" aria-label=\"Preview on source site\" title=\"Preview on source site\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='icon/play'%3e%3cpath%20id='Vector'%20d='M4.5%202.25L15%209L4.5%2015.75V2.25Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%23F5F5F3'/%3e%3c/g%3e%3c/svg%3e&quot;);\"><img src=\"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible",
+          "ariaLabel": "Preview on source site",
+          "title": "Preview on source site"
+        }
+      ],
+      "ipc": {
+        "calls": [
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "tauri://theme-changed",
+              "target": {
+                "kind": "Window",
+                "label": "download-sheet"
+              },
+              "handler": 1
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "download:sheet",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 3
+            }
+          },
+          {
+            "command": "get_settings",
+            "args": {}
+          },
+          {
+            "command": "plugin:window|theme",
+            "args": {
+              "label": "download-sheet"
+            }
+          },
+          {
+            "command": "get_download_sheet",
+            "args": {}
+          },
+          {
+            "command": "download_sheet_ready",
+            "args": {}
+          }
+        ],
+        "unsupported": [],
+        "state": {
+          "settings": {
+            "island": {
+              "enabled": true,
+              "shape": "island",
+              "size": "standard",
+              "monitorMode": "followMouse",
+              "monitorId": null
+            },
+            "theme": "system",
+            "retentionDays": 30,
+            "captureImages": true,
+            "imageSizeCapMb": 10,
+            "pasteOnSelect": false,
+            "sensitiveHeuristics": true,
+            "autoDetectLinks": true,
+            "showDetectNotification": true,
+            "pauseAutoDetect": false,
+            "pauseClipboardCapture": false,
+            "launchAtLogin": false,
+            "startHidden": true,
+            "showDockIcon": false,
+            "togglePopoverShortcut": "Ctrl+Shift+V",
+            "quickDownloadShortcut": "Ctrl+Shift+D",
+            "clipboardSearchShortcut": "Ctrl+Shift+C",
+            "defaultQuality": "1080p",
+            "outputDir": "C:\\Users\\tanzir\\Downloads\\Nabbit",
+            "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+            "maxConcurrentDownloads": 2,
+            "revealAfterDownload": false,
+            "engineAutoUpdate": false,
+            "firstRunAcknowledged": true,
+            "lastTab": "download"
+          },
+          "clipboard": [
+            {
+              "id": "clip-text",
+              "contentType": "text",
+              "content": "Keep useful things close.",
+              "preview": "Keep useful things close.",
+              "hash": "preview-text",
+              "sourceApp": "Fixture editor",
+              "pinned": true,
+              "createdAt": "2026-11-26T08:55:00.000Z",
+              "lastUsedAt": "2026-11-26T08:55:00.000Z"
+            },
+            {
+              "id": "clip-url",
+              "contentType": "url",
+              "content": "https://example.invalid/preview",
+              "preview": "https://example.invalid/preview",
+              "hash": "preview-url",
+              "sourceApp": "Fixture browser",
+              "pinned": false,
+              "createdAt": "2026-11-26T08:48:00.000Z",
+              "lastUsedAt": "2026-11-26T08:48:00.000Z"
+            }
+          ],
+          "jobs": [
+            {
+              "id": "job-live",
+              "url": "https://example.invalid/video",
+              "title": "Creative Commons sample",
+              "status": "running",
+              "progress": 37,
+              "speed": "4.2 MiB/s",
+              "eta": "00:12",
+              "quality": "1080p",
+              "playlistMode": "video",
+              "createdAt": "2026-11-26T08:59:00.000Z",
+              "updatedAt": "2026-11-26T08:59:00.000Z"
+            },
+            {
+              "id": "job-done",
+              "url": "https://example.invalid/audio",
+              "title": "Saved audio sample",
+              "status": "completed",
+              "progress": 100,
+              "quality": "audio_mp3",
+              "playlistMode": "video",
+              "createdAt": "2026-11-26T08:30:00.000Z",
+              "updatedAt": "2026-11-26T08:32:00.000Z"
+            }
+          ],
+          "engine": {
+            "missing": [],
+            "ytdlpVersion": "fixture",
+            "lastUpdateCheck": "2026-11-26T09:00:00.000Z"
+          },
+          "stagedUrl": null
+        },
+        "listenerCount": 2,
+        "pendingBookmarkCommits": 0
+      },
+      "capture": {
+        "file": "v72-probe-h-sheet-trim-light@1x-reduced-failed.png",
+        "sha256": "99ca97f7a651c3134bd4acbb7865fac2e0f1f1c8babe6a9b711335dfe01b32ed",
+        "bytes": 78891,
+        "focusPreserved": true,
+        "stillAnimationPolicy": "disabled only for screenshot readback"
+      }
+    }
+  ],
+  "passed": false,
+  "originalReport": {
+    "archive": "v72-probe-h-accessibility.json.gz",
+    "originalFile": "v72-probe-h-accessibility.json",
+    "sha256": "1c7a81ffd7735ae8bca813d3d7ffab007c9340e0c5a7e56dd79aaab28fc9d190",
+    "bytes": 192262,
+    "gzipSha256": "e34dc41cf75f57cd4d58b823b8c08b3d0c778e6cfb2fbbcf66345b66659c4530",
+    "gzipBytes": 13044,
+    "losslessReadbackVerified": true
+  }
+}

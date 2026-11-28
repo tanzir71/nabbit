@@ -35,16 +35,28 @@ export function PinPreview({
   pin,
   close,
   hold,
+  focusOnOpen = false,
 }: {
   pin: Pin;
-  close: () => void;
+  close: (restoreFocus?: boolean) => void;
   hold: () => void;
+  focusOnOpen?: boolean;
 }) {
   const [peek, setPeek] = useState<PinPeek | null>(null),
     [error, setError] = useState(""),
     [capabilities, setCapabilities] = useState({ terminal: false, code: false });
   const generation = useRef({ value: 0 }),
     root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (focusOnOpen) root.current?.querySelector<HTMLButtonElement>("button")?.focus();
+  }, [focusOnOpen]);
+  useEffect(() => {
+    const outside = (event: FocusEvent) => {
+      if (event.target instanceof Node && !root.current?.contains(event.target)) close(false);
+    };
+    document.addEventListener("focusin", outside);
+    return () => document.removeEventListener("focusin", outside);
+  }, [close]);
   useEffect(() => {
     let active = true,
       token: string | null = null,
@@ -104,7 +116,9 @@ export function PinPreview({
   return (
     <section
       ref={root}
+      id={`pin-preview-${pin.id}`}
       className="files-pin-peek"
+      role="dialog"
       aria-label={`${pinName(pin)} recent items`}
       onPointerEnter={hold}
       onKeyDown={(event) => {
@@ -119,7 +133,12 @@ export function PinPreview({
         <IslandAsset group="pinPeek" name="iconFolder" />
         <strong>{pinName(pin)}</strong>
         <small title={pin.path}>{pin.path}</small>
-        <button type="button" className="files-peek-close" aria-label="Close" onClick={close}>
+        <button
+          type="button"
+          className="files-peek-close"
+          aria-label="Close"
+          onClick={() => close()}
+        >
           <IslandAsset group="peek" name="iconX" />
         </button>
       </header>
@@ -316,6 +335,7 @@ export function Pins({ query: globalQuery = "" }: { query?: string }) {
     [editor, setEditor] = useState<Pin | null | false>(false),
     [menu, setMenu] = useState<Pin | null>(null),
     [peek, setPeek] = useState<Pin | null>(null),
+    [focusPeekOnOpen, setFocusPeekOnOpen] = useState(false),
     [error, setError] = useState(""),
     [disconnected, setDisconnected] = useState(false),
     [capabilities, setCapabilities] = useState({ terminal: false, code: false });
@@ -323,7 +343,15 @@ export function Pins({ query: globalQuery = "" }: { query?: string }) {
     generation = useRef({ value: 0 }),
     hover = useRef<ReturnType<typeof setTimeout>>(),
     leave = useRef<ReturnType<typeof setTimeout>>(),
-    held = useRef(false);
+    held = useRef(false),
+    peekOrigin = useRef<HTMLButtonElement | null>(null);
+  const closePeek = useCallback((restoreFocus = true) => {
+    const origin = peekOrigin.current;
+    peekOrigin.current = null;
+    held.current = false;
+    setPeek(null);
+    if (restoreFocus && origin?.isConnected) origin.focus();
+  }, []);
   const refresh = useCallback(async () => {
     const revision = ++generation.current.value;
     try {
@@ -384,10 +412,12 @@ export function Pins({ query: globalQuery = "" }: { query?: string }) {
       setError(String(reason));
     }
   };
-  const show = (pin: Pin, hold: boolean) => {
+  const show = (pin: Pin, hold: boolean, origin?: HTMLButtonElement, keyboard = false) => {
     clearTimeout(hover.current);
     clearTimeout(leave.current);
     held.current = hold;
+    peekOrigin.current = origin ?? null;
+    setFocusPeekOnOpen(keyboard);
     setPeek(pin);
   };
   const matching = pins.filter((pin) =>
@@ -407,11 +437,22 @@ export function Pins({ query: globalQuery = "" }: { query?: string }) {
       className="files-pins"
       aria-label="Pins"
       onKeyDown={(event) => {
-        if (event.key === "Escape" && (peek || menu || editor !== false)) {
+        if (event.key === "Tab" && peek) {
+          const popover = event.currentTarget.querySelector(".files-pin-popover");
+          if (event.target instanceof Node && !popover?.contains(event.target)) {
+            const buttons = popover?.querySelectorAll<HTMLButtonElement>("button:enabled");
+            const target = event.shiftKey ? buttons?.[buttons.length - 1] : buttons?.[0];
+            if (target) {
+              event.preventDefault();
+              held.current = true;
+              if (event.target instanceof HTMLButtonElement) peekOrigin.current = event.target;
+              target.focus();
+            }
+          }
+        } else if (event.key === "Escape" && (peek || menu || editor !== false)) {
           event.preventDefault();
           event.stopPropagation();
-          held.current = false;
-          setPeek(null);
+          closePeek();
           setMenu(null);
           setEditor(false);
         }
@@ -459,6 +500,11 @@ export function Pins({ query: globalQuery = "" }: { query?: string }) {
           >
             <button
               type="button"
+              aria-haspopup={pin.kind === "folder" && pin.available ? "dialog" : undefined}
+              aria-expanded={
+                pin.kind === "folder" && pin.available ? peek?.id === pin.id : undefined
+              }
+              aria-controls={peek?.id === pin.id ? `pin-preview-${pin.id}` : undefined}
               aria-description={`${pin.kind}${pin.slot ? ` · Alt+${pin.slot}` : ""}`}
               title={pin.path}
               draggable={pin.available}
@@ -470,8 +516,9 @@ export function Pins({ query: globalQuery = "" }: { query?: string }) {
                   setError(String(reason)),
                 );
               }}
-              onClick={() => {
-                if (pin.kind === "folder" && pin.available) show(pin, true);
+              onClick={(event) => {
+                if (pin.kind === "folder" && pin.available)
+                  show(pin, true, event.currentTarget, event.detail === 0);
                 else void action(pin, "open");
               }}
             >
@@ -610,10 +657,8 @@ export function Pins({ query: globalQuery = "" }: { query?: string }) {
           <PinPreview
             key={peek.id}
             pin={peek}
-            close={() => {
-              held.current = false;
-              setPeek(null);
-            }}
+            close={closePeek}
+            focusOnOpen={focusPeekOnOpen}
             hold={() => clearTimeout(leave.current)}
           />
         </div>

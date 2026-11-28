@@ -1,3 +1,4 @@
+import { isMain } from "./screenshots/cli.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath, URL } from "node:url";
@@ -8,9 +9,11 @@ import { notesFixture } from "./screenshots/notes-fixtures.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const prefix = process.argv[2];
-assert(/^v71-[a-z0-9-]+$/.test(prefix), "Supply a fresh V7.1 evidence prefix");
-await mkdir(new URL("../progress/v2/M12/", import.meta.url), { recursive: true });
-const cases = ["editor-head", "editor-tail", "sticky-tail"].map((mode) => ({
+if (isMain(import.meta.url))
+  assert(/^v71-[a-z0-9-]+$/.test(prefix), "Supply a fresh V7.1 evidence prefix");
+if (isMain(import.meta.url))
+  await mkdir(new URL("../progress/v2/M12/", import.meta.url), { recursive: true });
+export const cases = ["editor-head", "editor-tail", "sticky-tail"].map((mode) => ({
   name: `long-${mode}`,
   suite: "notes",
   entry: mode.startsWith("sticky") ? "sticky.html" : "index.html",
@@ -165,19 +168,21 @@ const cases = ["editor-head", "editor-tail", "sticky-tail"].map((mode) => ({
     }
   },
 }));
-const report = await captureSuite(
-  root,
-  {
-    milestone: "M12",
-    prefix,
-    suite: "all",
-    repeatCheck: true,
-    deterministicCompositor: true,
-  },
-  cases,
-);
-assert.equal(report.captures.length, 12);
-assert(report.captures.every((capture) => capture.bytes <= 300000));
-globalThis.console.log(
-  `Verified 12 exact repeat long-checklist views, bounded rows, keyboard traversal, retained edits and sticky wrapping.`,
-);
+if (isMain(import.meta.url)) {
+  const report = await captureSuite(
+    root,
+    {
+      milestone: "M12",
+      prefix,
+      suite: "all",
+      repeatCheck: true,
+      deterministicCompositor: true,
+    },
+    cases,
+  );
+  assert.equal(report.captures.length, 12);
+  assert(report.captures.every((capture) => capture.bytes <= 300000));
+  globalThis.console.log(
+    `Verified 12 exact repeat long-checklist views, bounded rows, keyboard traversal, retained edits and sticky wrapping.`,
+  );
+}

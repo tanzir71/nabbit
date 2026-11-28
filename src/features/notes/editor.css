@@ -201,6 +201,10 @@
 .note-editor-item:focus-within > .n-icon-button {
   opacity: 1;
 }
+.note-editor-item > .n-icon-button:focus-visible {
+  opacity: 1;
+  transition: none;
+}
 .note-editor-add {
   display: flex;
   gap: 10px;
@@ -601,7 +605,8 @@
 }
 .note-dialog button:focus-visible,
 .note-dialog summary:focus-visible,
-.note-dialog select:focus-visible {
+.note-dialog select:focus-visible,
+.note-dialog input[type="datetime-local"]:focus-within {
   outline: 2px solid var(--action-primary);
   outline-offset: 2px;
 }

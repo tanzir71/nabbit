@@ -1,3 +1,4 @@
+import { isMain } from "./screenshots/cli.mjs";
 // Synthetic Figma/reference fixtures. Native HWNDs and real persistence are
 // checked separately; this suite exercises the production React entry.
 import assert from "node:assert/strict";
@@ -33,7 +34,7 @@ const modes = [
   "recovered",
   "decision",
 ];
-const cases = modes.map((mode) => ({
+export const cases = modes.map((mode) => ({
   name: `sticky-${mode}`,
   suite: "sticky",
   entry: "sticky.html",
@@ -250,9 +251,11 @@ const cases = modes.map((mode) => ({
     };
   },
 }));
-const report = await captureSuite(
-  root,
-  { milestone: "M9", prefix: process.argv[2] ?? "v47-sticky", suite: "all", repeatCheck: true },
-  cases,
-);
-globalThis.console.log(`Verified ${report.captures.length} sticky captures.`);
+if (isMain(import.meta.url)) {
+  const report = await captureSuite(
+    root,
+    { milestone: "M9", prefix: process.argv[2] ?? "v47-sticky", suite: "all", repeatCheck: true },
+    cases,
+  );
+  globalThis.console.log(`Verified ${report.captures.length} sticky captures.`);
+}

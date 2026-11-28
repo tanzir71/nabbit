@@ -1,6 +1,7 @@
-param([string]$Exe='src-tauri/target/release/nabbit.exe',[string]$Prefix='v22',[ValidatePattern('^M(?:[0-9]|1[0-2])$')][string]$Milestone='M4')
+param([string]$Exe='src-tauri/target/release/nabbit.exe',[string]$Prefix='v22',[ValidatePattern('^M(?:[0-9]|1[0-2])$')][string]$Milestone='M4',[ValidateSet('scripts/verify-island-input-native.mjs','scripts/verify-native-accessibility.mjs')][string]$Driver='scripts/verify-island-input-native.mjs')
 $ErrorActionPreference='Stop'
 if($Prefix -notmatch '^[a-z0-9-]+$'){throw 'Invalid evidence prefix'}
+if($Driver -eq 'scripts/verify-native-accessibility.mjs' -and [Threading.Thread]::CurrentThread.ApartmentState -ne [Threading.ApartmentState]::MTA){throw 'Native accessibility requires pwsh -Mta -NoProfile -File scripts/windows-island-input-smoke.ps1.'}
 $root=Split-Path -Parent $PSScriptRoot;$exePath=(Resolve-Path -LiteralPath (Join-Path $root $Exe)).Path
 if(Get-Process -Name nabbit -ErrorAction SilentlyContinue){throw 'Leave the existing Nabbit process untouched.'}
 $trial=Join-Path $root ('.tools/island-input-'+[guid]::NewGuid());New-Item -ItemType Directory -Path $trial|Out-Null
@@ -29,7 +30,7 @@ public static class IslandInputProbe {
 }
 '@
 function Assert($value,[string]$message){if(-not $value){throw $message}}
-function WriteJson($path,$value){$temporary="$path.tmp";[IO.File]::WriteAllText($temporary,($value|ConvertTo-Json -Depth 25),[Text.UTF8Encoding]::new($false));Move-Item -LiteralPath $temporary -Destination $path -Force}
+function WriteJson($path,$value){$temporary="$path.tmp";[IO.File]::WriteAllText($temporary,($value|ConvertTo-Json -Depth 25),[Text.UTF8Encoding]::new($false));if([IO.File]::Exists($path)){[IO.File]::Replace($temporary,$path,[NullString]::Value)}else{[IO.File]::Move($temporary,$path)}}
 function Command($fields=@{}){
   $id=[guid]::NewGuid().ToString();$request=@{id=$id};foreach($key in $fields.Keys){$request[$key]=$fields[$key]};WriteJson (Join-Path $env:NABBIT_ACCEPTANCE_COMMAND_DIR 'island-request.json') $request
   for($i=0;$i -lt 200;$i++){$response=$null;try{$response=Get-Content -LiteralPath (Join-Path $env:NABBIT_ACCEPTANCE_COMMAND_DIR 'island-response.json') -Raw -ErrorAction Stop|ConvertFrom-Json}catch{}
@@ -38,7 +39,7 @@ function Command($fields=@{}){
   };throw "Native request timed out. Logs: $trial"
 }
 function WaitInput([scriptblock]$condition){for($i=0;$i -lt 70;$i++){$snapshot=Command;if(& $condition $snapshot){return $snapshot};Start-Sleep -Milliseconds 50};throw ('Input timeout: '+($snapshot.input|ConvertTo-Json -Depth 8))}
-function Cursor($placement,[double]$x,[double]$y,[bool]$down=$false){$path=$env:NABBIT_ACCEPTANCE_CURSOR;WriteJson "$path.tmp" @{x=($placement.bounds.x+$x*$placement.renderScale);y=($placement.bounds.y+$y*$placement.renderScale);leftDown=$down};Move-Item -LiteralPath "$path.tmp" -Destination $path -Force}
+function Cursor($placement,[double]$x,[double]$y,[bool]$down=$false){WriteJson $env:NABBIT_ACCEPTANCE_CURSOR @{x=($placement.bounds.x+$x*$placement.renderScale);y=($placement.bounds.y+$y*$placement.renderScale);leftDown=$down}}
 function Check($snapshot){foreach($hostInfo in $snapshot.hosts){$handle=[IntPtr][long]$hostInfo.hwnd;$inputInfo=$snapshot.input|Where-Object label -eq $hostInfo.placement.label
   Assert ([IslandInputProbe]::IsWindowVisible($handle)) 'Host must stay shown/composited';$flags=[IslandInputProbe]::Flags($handle,-20).ToInt64()
   Assert ((($flags -band 0x20) -eq 0) -eq [bool]$inputInfo.interactive) 'Actual click-through style disagrees with input decision'
@@ -87,10 +88,30 @@ try{
   $null=Command @{gate='visible'};$null=WaitInput {param($s)$s.input[0].interactive}
   [IO.File]::WriteAllText($env:NABBIT_ACCEPTANCE_CURSOR,'invalid fixture');$snapshot=WaitInput {param($s)-not $s.input[0].interactive};Check $snapshot;$reports+=@{case='invalid-provider-fails-closed';snapshot=$snapshot}
   Cursor $p 80 300;$null=Command @{surface=@{label='island';state='expanded'};prepareTray=$true}
-  Push-Location $root;try{& node scripts/verify-island-input-native.mjs $endpoint $env:NABBIT_ACCEPTANCE_CURSOR $folder $Prefix;Assert ($LASTEXITCODE -eq 0) 'Actual WebView2 input bridge failed'}finally{Pop-Location}
+  Push-Location $root;try{& node $Driver $endpoint $env:NABBIT_ACCEPTANCE_CURSOR $folder $Prefix;Assert ($LASTEXITCODE -eq 0) 'Actual WebView2 driver failed'}finally{Pop-Location}
   $snapshot=WaitInput {param($s)$s.input[0].interactive};Check $snapshot
   $webHandle=[IslandInputProbe]::Find($appProcess.Id,'Nabbit island');Assert ($webHandle -ne [IntPtr]::Zero -and ([IslandInputProbe]::Flags($webHandle,-20).ToInt64() -band 0x20) -eq 0) 'WebView2 surface did not become interactive'
   Assert ([IslandInputProbe]::IsWindowVisible($webHandle) -and ([IslandInputProbe]::Flags($webHandle,-20).ToInt64() -band 0x08000000) -ne 0) 'WebView2 must stay shown and nonactivating'
+  if($Driver -eq 'scripts/verify-native-accessibility.mjs'){
+    Assert ([Threading.Thread]::CurrentThread.GetApartmentState() -eq 'MTA') 'UI Automation requires the external MTA test process'
+    $desktopRuntime=Get-ChildItem 'C:/Program Files/dotnet/shared/Microsoft.WindowsDesktop.App' -Directory|Sort-Object {[version]$_.Name} -Descending|Select-Object -First 1
+    Assert ($null -ne $desktopRuntime) 'Windows Desktop UI Automation runtime is missing'
+    Add-Type -Path (Join-Path $desktopRuntime.FullName 'UIAutomationTypes.dll')
+    Add-Type -Path (Join-Path $desktopRuntime.FullName 'UIAutomationClient.dll')
+    $uiaNames=@();$uiaDeadline=[DateTime]::UtcNow.AddSeconds(12)
+    do{
+      Assert ([IslandInputProbe]::IsWindow($webHandle) -and [IslandInputProbe]::Owner($webHandle) -eq $appProcess.Id) 'UIA root no longer belongs to the test process'
+      $uiaRoot=[System.Windows.Automation.AutomationElement]::FromHandle($webHandle)
+      $uiaElements=$uiaRoot.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
+      $uiaNames=@(foreach($element in $uiaElements){try{if(-not [string]::IsNullOrWhiteSpace($element.Current.Name)){$element.Current.Name}}catch [System.Windows.Automation.ElementNotAvailableException]{}})
+      if($uiaNames -contains 'Settings' -and $uiaNames -contains 'Nab' -and $uiaNames -contains 'Owned accessibility checklist' -and $uiaNames -contains 'Read native button names'){break}
+      Start-Sleep -Milliseconds 100
+    }while([DateTime]::UtcNow -lt $uiaDeadline)
+    Assert ([IslandInputProbe]::Owner($webHandle) -eq $appProcess.Id) 'UIA root ownership changed during the read'
+    Assert ($uiaNames -contains 'Settings' -and $uiaNames -contains 'Nab' -and $uiaNames -contains 'Owned accessibility checklist' -and $uiaNames -contains 'Read native button names') 'Windows UI Automation did not expose the owned WebView content names'
+    WriteJson (Join-Path $folder "$Prefix-native-uia.json") @{passed=$true;scope='Passive Windows UI Automation descendants of the owned WebView HWND';ownerProcessId=$appProcess.Id;hwnd=$webHandle.ToInt64();names=$uiaNames;foregroundActivationUsed=$false;executableSha256=(Get-FileHash $exePath -Algorithm SHA256).Hash.ToLowerInvariant()}
+    Check (Command)
+  }
   Cursor $p 80 400;$snapshot=WaitInput {param($s)-not $s.input[0].interactive};Check $snapshot
   Assert (([IslandInputProbe]::Flags($webHandle,-20).ToInt64() -band 0x20) -ne 0) 'WebView2 margins did not pass clicks through'
   $snapshot=Command @{surface=@{label='island';state='idle'};prepareTray=$false};$snapshot=WaitInput {param($s)$s.input[0].source -eq 'native'};Check $snapshot

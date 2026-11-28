@@ -1,0 +1,39 @@
+{
+  "task": "V7.2",
+  "recordedAt": "2026-11-28T23:09:00+06:00",
+  "taskComplete": false,
+  "head": "cc321177cfe05e090be2f9ce24f6398a5a06d9f4",
+  "branch": "main",
+  "v72Committed": false,
+  "scope": "Accessibility hardening; performance, packaging, final docs/site and M12 publication remain separate tasks.",
+  "changes": [
+    "Shared two-pixel keyboard focus rings, including native datetime internals and existing range-thumb indicators",
+    "Disclosure-aware island traversal and modal key ownership",
+    "Keyboard navigation, typeahead and focus return for download queue context menus",
+    "Action error feedback inside the native island hit rectangle with keyboard dismissal and compact-state restoration",
+    "Native first-run modal containment and structural headings for fallback and island content",
+    "Readable pin focus states and stronger small-text status colours, note references and preset metadata",
+    "Reusable screenshot fixtures and keyboard-only accessibility registry with 256 app states plus a separate foundations preview"
+  ],
+  "completedChecks": {
+    "frontend": { "passed": true, "tests": 607, "files": 57, "logPendingArchive": ".tools/v72-verify-a.log" },
+    "rust": { "passed": true, "fmt": true, "strictDefaultAllTargetsClippy": true, "tests": 429, "existingIgnored": 8, "logPendingArchive": ".tools/v72-rust-a.log" },
+    "foundationMatrix": { "passed": true, "captures": 8, "report": "v72-foundations-a-accessibility.json", "finalFrozenSourceRepeatPending": true },
+    "virtualizedLists": { "passed": true, "logicalItems": 10000, "states": 3, "originalReport": "v72-probe-r-accessibility.json.gz" },
+    "darkProbe": { "passed": true, "states": 241, "originalReport": "v72-probe-m-accessibility.json.gz", "scope": "Historical probe; final current-build matrix remains in progress" }
+  },
+  "runningChecks": [
+    { "name": "Full app accessibility matrix", "session": 20476, "prefix": "v72-matrix-a", "expectedStates": 256, "expectedCaptures": 2048, "log": ".tools/v72-matrix-a.log" },
+    { "name": "Unsigned release executable, no bundle", "session": 48518, "command": "npm run tauri -- build --no-bundle", "log": ".tools/v72-release-build-a.log" }
+  ],
+  "remainingForV72": [
+    "Finish the frozen eight-way app matrix and inspect any failures",
+    "Repeat the foundations matrix with the final frozen audit sources after the production matrix has ended",
+    "Run owned-window native accessibility/input acceptance on the rebuilt executable",
+    "Independently decode every final PNG and verify dimensions, budgets, repeated pixels and current source pins",
+    "Review axe incomplete overlay checks without exclusions or disabled rules",
+    "Archive exact logs, complete receipts, run staged and whole-index archive-depth-one secret scans, update task documentation and commit directly to main"
+  ],
+  "evidencePreservation": "Original probe JSON bytes are preserved in lossless .json.gz archives and in .tools/v72-original-reports locally. Readable -summary.json files remove repeated successful-rule/node inventories; failed PNGs remain unchanged. No task-completion claim is based on an unfinished or superseded probe.",
+  "constraints": "No PR, push before M12, tag, release, installer execution, signing, admin/UAC action, real clipboard/cursor change, hosted Tack account use or physical display-setting change. Keep V7.2 unchecked until its full acceptance is green."
+}

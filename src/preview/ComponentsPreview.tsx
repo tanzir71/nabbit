@@ -193,6 +193,7 @@ export function ComponentsPreview() {
         </section>
         <div className="preview-right">
           <section id="note-foundations" aria-label="Note card variants" data-figma-node="12:511">
+            <h2 className="sr-only">Note card variants</h2>
             <NoteCard
               kind="note"
               title="Island idea"
@@ -263,7 +264,7 @@ export function ComponentsPreview() {
               label="Unavailable switch"
               description="Disabled controls do not change preview state."
             />
-            <div className="preview-disabled" aria-label="Disabled buttons">
+            <div className="preview-disabled" role="group" aria-label="Disabled buttons">
               {(["primary", "secondary", "ghost", "danger"] as const).map((variant) => (
                 <Button key={variant} variant={variant} disabled onClick={act}>
                   {variant}

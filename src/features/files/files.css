@@ -52,6 +52,12 @@
 .files-pin:focus-within {
   background: var(--island-track);
 }
+.files-pin:hover .files-pin-label > small,
+.files-pin:focus-within .files-pin-label > small,
+.files-pin:hover .files-pin-slot,
+.files-pin:focus-within .files-pin-slot {
+  color: var(--text-secondary);
+}
 .files-pin-label {
   display: flex;
   flex-direction: column;

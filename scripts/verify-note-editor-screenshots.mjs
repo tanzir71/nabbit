@@ -1,3 +1,4 @@
+import { isMain } from "./screenshots/cli.mjs";
 import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import { readFile } from "node:fs/promises";
@@ -36,7 +37,7 @@ const modes = [
   "reminder-conflict",
   ...states.map((s) => `state-${s.toLowerCase()}`),
 ];
-const cases = modes.map((mode) => ({
+export const cases = modes.map((mode) => ({
   name: `notes-${mode}`,
   suite: "notes",
   entry: "index.html",
@@ -322,11 +323,13 @@ const cases = modes.map((mode) => ({
     };
   },
 }));
-const report = await captureSuite(
-  root,
-  { milestone: "M9", prefix: process.argv[2] ?? "v45-editor", suite: "all", repeatCheck: true },
-  cases,
-);
-globalThis.console.log(
-  `Verified ${report.captures.length} Notes captures, exact repeats, explicit asset/font/default axe audits.`,
-);
+if (isMain(import.meta.url)) {
+  const report = await captureSuite(
+    root,
+    { milestone: "M9", prefix: process.argv[2] ?? "v45-editor", suite: "all", repeatCheck: true },
+    cases,
+  );
+  globalThis.console.log(
+    `Verified ${report.captures.length} Notes captures, exact repeats, explicit asset/font/default axe audits.`,
+  );
+}

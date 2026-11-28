@@ -1,3 +1,4 @@
+import { isMain } from "./screenshots/cli.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath, URL } from "node:url";
@@ -44,7 +45,7 @@ const compactTitle = {
   Live: "This is still live",
   Unknown: "Download failed",
 };
-const cases = fixtures.flatMap((fixture) =>
+export const cases = fixtures.flatMap((fixture) =>
   [false, true].map((island) => {
     const data = fixtureData("tray-downloads");
     data.metadata = null;
@@ -244,15 +245,13 @@ cases.push({
     assert.equal(geometry.width, 426);
     assert.equal(await page.locator(".download-failure-dismissed button").count(), 1);
     assert.equal(await page.getByRole("button", { name: "Retry", exact: true }).count(), 0);
-    const assets = await page
-      .locator(".nab-queue-row img[data-asset]")
-      .evaluateAll((images) =>
-        images.map((img) => ({
-          file: img.dataset.asset,
-          natural: [img.naturalWidth, img.naturalHeight],
-          rendered: [img.getBoundingClientRect().width, img.getBoundingClientRect().height],
-        })),
-      );
+    const assets = await page.locator(".nab-queue-row img[data-asset]").evaluateAll((images) =>
+      images.map((img) => ({
+        file: img.dataset.asset,
+        natural: [img.naturalWidth, img.naturalHeight],
+        rendered: [img.getBoundingClientRect().width, img.getBoundingClientRect().height],
+      })),
+    );
     assert(
       assets.length > 0 &&
         assets.every((asset) =>
@@ -281,9 +280,11 @@ cases.push({
     };
   },
 });
-const report = await captureSuite(
-  root,
-  { milestone: "M7", prefix: process.argv[2] ?? "v36-errors", suite: "all", repeatCheck: true },
-  cases,
-);
-globalThis.console.log(`Verified ${report.captures.length} download error captures.`);
+if (isMain(import.meta.url)) {
+  const report = await captureSuite(
+    root,
+    { milestone: "M7", prefix: process.argv[2] ?? "v36-errors", suite: "all", repeatCheck: true },
+    cases,
+  );
+  globalThis.console.log(`Verified ${report.captures.length} download error captures.`);
+}

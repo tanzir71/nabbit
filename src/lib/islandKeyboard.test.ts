@@ -80,3 +80,61 @@ it("keeps a fast first word while lazy Search mounts and cancels its observer on
   expect(store.getState().searchText).toBe("pdf");
   root.remove();
 });
+it("reaches disclosure summaries, skips their hidden fields and preserves Space activation", () => {
+  const root = document.createElement("main");
+  root.innerHTML =
+    '<button>Before</button><details><summary>Folder path</summary><input aria-label="Destination"></details><button>After</button>';
+  document.body.append(root);
+  const [before, summary, hidden, after] =
+    root.querySelectorAll<HTMLElement>("button,summary,input");
+  for (const element of [before, summary, hidden, after])
+    element.getClientRects = () => [{ width: 100, height: 30 }] as unknown as DOMRectList;
+  Object.defineProperty(hidden, "checkVisibility", { value: () => false });
+  const store = createIslandStore("island");
+  store.setState({ state: "expanded", gate: "visible" });
+  const binding = connectIslandKeyboard(root, store, { toggle: vi.fn(), pin: vi.fn() });
+  try {
+    before.focus();
+    before.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }),
+    );
+    expect(document.activeElement).toBe(summary);
+    const space = new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true });
+    summary.dispatchEvent(space);
+    expect(space.defaultPrevented).toBe(false);
+    expect(store.getState().searchText).toBe("");
+    summary.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }),
+    );
+    expect(document.activeElement).toBe(after);
+  } finally {
+    binding.dispose();
+    root.remove();
+  }
+});
+it("lets a modal own traversal, editing shortcuts and Escape without changing the island behind it", () => {
+  const root = document.createElement("main");
+  root.innerHTML = '<dialog open><input aria-label="Modal field"></dialog>';
+  document.body.append(root);
+  const input = root.querySelector("input")!;
+  const store = createIslandStore("island");
+  store.setState({ state: "expanded", gate: "visible", tab: "files" });
+  const binding = connectIslandKeyboard(root, store, { toggle: vi.fn(), pin: vi.fn() });
+  try {
+    input.focus();
+    for (const [key, ctrlKey] of [
+      ["Tab", false],
+      ["2", true],
+      ["Escape", false],
+    ] as const) {
+      const event = new KeyboardEvent("keydown", { key, ctrlKey, bubbles: true, cancelable: true });
+      input.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(false);
+      expect(store.getState()).toMatchObject({ state: "expanded", tab: "files" });
+      expect(document.activeElement).toBe(input);
+    }
+  } finally {
+    binding.dispose();
+    root.remove();
+  }
+});

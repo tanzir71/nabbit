@@ -1,4 +1,8 @@
 /* Figma Foundations 5:408, 12:511. Native controls retain keyboard/form behavior. */
+:where(button, a[href], input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+}
 .n-button,
 .n-icon-button,
 .n-tab,
@@ -74,7 +78,7 @@
 }
 .n-button--danger {
   background: var(--danger-soft);
-  color: var(--danger-base);
+  color: var(--danger-strong);
 }
 .n-button--primary:enabled:hover,
 .n-button--danger:enabled:hover {
@@ -159,7 +163,7 @@
   font: 500 12px/16px var(--font-mono);
 }
 .n-preset--light:not(.is-selected) .n-preset-meta {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 .n-preset--island:not(.is-selected) .n-preset-meta {
   color: var(--island-muted);
@@ -237,11 +241,11 @@
 }
 .n-badge--danger {
   background: var(--danger-soft);
-  color: var(--danger-base);
+  color: var(--danger-strong);
 }
 .n-badge--warning {
   background: var(--warning-soft);
-  color: var(--warning-base);
+  color: var(--warning-strong);
 }
 .n-tab {
   gap: 6px;
@@ -316,7 +320,7 @@
 }
 .n-field-error {
   font: 400 12px/16px var(--font-sans);
-  color: var(--danger-base);
+  color: var(--danger-strong);
 }
 .n-select-wrap {
   position: relative;
@@ -432,7 +436,7 @@
 }
 .n-note-reference {
   font: 500 12px/16px var(--font-mono);
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 .n-check-row {
@@ -444,7 +448,7 @@
   cursor: pointer;
 }
 .n-check-row.is-checked {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 .n-check-row.is-checked > span:last-child {
   text-decoration: line-through;

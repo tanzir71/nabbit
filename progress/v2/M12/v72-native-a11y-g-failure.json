@@ -1,0 +1,59 @@
+{
+  "taskComplete": false,
+  "passed": false,
+  "phase": "Held drag after entering the owned band",
+  "failure": "Input timeout; saved cursor has leftDown true but the input machine cancelled the drag.",
+  "inference": "Move-Item -Force publication can briefly remove the fixture. The saved state records 11 transient I/O retries; atomic replacement will be tested with unchanged fail-closed behavior and timeouts.",
+  "requestNote": "The app already consumed the latest request file; the final response remains exact.",
+  "lastInput": [
+    {
+      "decision": {
+        "dragging": false,
+        "hidden": false,
+        "interactive": false,
+        "pollMs": 500
+      },
+      "hitrect": {
+        "h": 40.0,
+        "w": 128.0,
+        "x": 296.0,
+        "y": 0.0
+      },
+      "interactive": false,
+      "label": "island",
+      "revision": 18,
+      "source": "native"
+    }
+  ],
+  "inputWatcher": {
+    "cursorSamples": 581,
+    "fixtureReadRetries": 11,
+    "foregroundEvents": 0,
+    "hookInstalled": true,
+    "ownForegroundEvents": 0,
+    "systemSamples": 119
+  },
+  "originals": [
+    {
+      "source": ".tools/island-input-0c60a5f4-60c0-4d31-968f-ee43207f396a/cursor.json",
+      "archive": "v72-native-a11y-g-cursor.json.original.gz",
+      "originalSha256": "21a7d33e8c28acd77410bab9309a42676e685fb4c38edc29612dd3e4e1f74add",
+      "originalBytes": 54,
+      "gzipSha256": "c7f2bf52c793e44d55982cd1fe8f5ae3643b45dc2311713d170e87df116a0b39"
+    },
+    {
+      "source": ".tools/island-input-0c60a5f4-60c0-4d31-968f-ee43207f396a/control/island-response.json",
+      "archive": "v72-native-a11y-g-control-island-response.json.original.gz",
+      "originalSha256": "457959667f0bc73921e56ceed2b242e752df220da7fc7ee8c8ef538fc7142572",
+      "originalBytes": 3371,
+      "gzipSha256": "994e1b4238666365ed10e094dd25dd6d40310529f92a0b0cc1cef57e4aad7577"
+    },
+    {
+      "source": ".tools/island-input-0c60a5f4-60c0-4d31-968f-ee43207f396a/stderr.log",
+      "archive": "v72-native-a11y-g-stderr.log.original.gz",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { isMain } from "./screenshots/cli.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath, URL } from "node:url";
@@ -51,7 +52,7 @@ const snapshot = {
   },
   syncState: "localOnly",
 };
-const cases = modes
+export const cases = modes
   .filter((mode) => !process.argv[3] || mode === process.argv[3])
   .map((mode) => {
     const island = mode === "island",
@@ -264,9 +265,11 @@ const cases = modes
       },
     };
   });
-const report = await captureSuite(
-  root,
-  { milestone: "M9", prefix: process.argv[2] ?? "v49-links", suite: "all", repeatCheck: true },
-  cases,
-);
-globalThis.console.log(`Verified ${report.captures.length} link/import captures.`);
+if (isMain(import.meta.url)) {
+  const report = await captureSuite(
+    root,
+    { milestone: "M9", prefix: process.argv[2] ?? "v49-links", suite: "all", repeatCheck: true },
+    cases,
+  );
+  globalThis.console.log(`Verified ${report.captures.length} link/import captures.`);
+}

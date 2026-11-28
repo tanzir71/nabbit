@@ -64,6 +64,9 @@ include Open, Reveal, Copy path, Open With, and installed Terminal/VS Code.
 Removing a pin removes its reference. Hover a folder for about 350 ms to see its
 six newest entries; click holds the peek open. Local metadata watches exist only
 while visible; network folders refresh when opened and are never watched.
+Keyboard activation focuses the preview's Close button. Tab moves through its
+entries and actions; leaving the preview dismisses it. Escape or Close returns
+focus to the pin. Hovering alone keeps the current keyboard focus.
 
 Drop files on a folder pin or choose **Move to…** from selected Shelf items or a
 finished download. Same-volume operations move, other volumes copy; Shift forces
@@ -158,6 +161,27 @@ See [harness usage and extension points](scripts/screenshots/README.md). Capture
 use isolated browser fixtures; they never launch the native app or access the
 real clipboard, downloader or OS preferences. Run `npm run build` afterwards to
 restore the default production entries.
+
+The accessibility audit covers 256 app states in light/dark, at 1x/1.5x and with
+normal/reduced motion. After a production build, run
+`node scripts/verify-app-accessibility-shards.mjs v72-local-proof` with a fresh
+prefix. Four disjoint partitions each retain the full eight-way matrix. Reports
+preserve default axe results, keyboard focus/occlusion checks, reduced-motion
+checks, source/build hashes and repeated focus captures. Use
+`python scripts/verify-accessibility-artifacts.py --help` for the independent
+PNG/hash/matrix validator; pass all four reports with `--full-app`. The components
+preview has a separate eight-way audit after `npm run build:components`.
+
+After an unsigned no-bundle release build, run the owned native keyboard/UIA
+check with a fresh prefix:
+
+```powershell
+pwsh -Mta -NoProfile -File scripts/windows-island-input-smoke.ps1 -Prefix v72-local-native -Milestone M12 -Driver scripts/verify-native-accessibility.mjs
+```
+
+The helper uses disposable app data and injected cursor/focus providers, refuses
+to reuse an existing Nabbit process, and reads Windows UI Automation without
+activating the app.
 
 ```bash
 npm run verify

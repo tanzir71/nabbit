@@ -61,12 +61,22 @@ export const colors = {
     light: "#D93F3F",
     dark: "#FF6B6B",
   },
+  // Small text on the soft status surfaces needs stronger contrast than the
+  // palette's decorative base colour, including the button's hover opacity.
+  "danger/strong": {
+    light: "#AF2F2F",
+    dark: "#FF6B6B",
+  },
   "danger/soft": {
     light: "#FDECEC",
     dark: "#3A1D1D",
   },
   "warning/base": {
     light: "#A86200",
+    dark: "#F5B33D",
+  },
+  "warning/strong": {
+    light: "#905500",
     dark: "#F5B33D",
   },
   "warning/soft": {

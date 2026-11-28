@@ -1,0 +1,1836 @@
+{
+  "passed": true,
+  "scope": "Actual release WebView2 and native hit rectangles with owned app-data and acceptance-only cursor/focus providers",
+  "entryFile": "island-DaIyLy1j.js",
+  "entrySha256": "3db9416e91cdf8336691d416400d97bc81d1d1e0cd0b2fc6bc391d334c8fa1c2",
+  "checks": [
+    {
+      "name": "native-expanded-ax-tree",
+      "detail": {
+        "nodes": 34,
+        "names": [
+          "Nab",
+          "Notes",
+          "Clipboard",
+          "Files",
+          "Media",
+          "Timer",
+          "Search",
+          "Open full app",
+          "Settings",
+          "Paste"
+        ]
+      },
+      "native": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Expanded contents"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 35,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": null,
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 33
+        },
+        "desktop": {
+          "cursor": {
+            "x": 960,
+            "y": 72
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 48
+              }
+            },
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              },
+              "id": "left",
+              "name": "Fixture left",
+              "primary": false,
+              "scaleFactor": 1.5,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 5,
+            "hwnd": 51646560,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 48
+              },
+              "dpiScale": 1,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1,
+              "shape": "island",
+              "sizeScale": 1
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": true,
+              "pollMs": 25
+            },
+            "hitrect": {
+              "h": 191,
+              "w": 696,
+              "x": 12,
+              "y": 0
+            },
+            "interactive": true,
+            "label": "island",
+            "revision": 17,
+            "source": "web"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 851,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 2,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 159
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "primary",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 133,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 4,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "expanded",
+            "webAllocated": true,
+            "webHwnd": 53873726,
+            "webOwner": true
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1,
+            "reason": "none",
+            "revision": 7
+          }
+        ],
+        "webviews": 2,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "native-error-feedback",
+      "detail": {
+        "hitrectWidth": 416,
+        "pillWidth": 400
+      },
+      "native": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Expanded contents"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 35,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": null,
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 33
+        },
+        "desktop": {
+          "cursor": {
+            "x": 960,
+            "y": 72
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 48
+              }
+            },
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              },
+              "id": "left",
+              "name": "Fixture left",
+              "primary": false,
+              "scaleFactor": 1.5,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 5,
+            "hwnd": 51646560,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 48
+              },
+              "dpiScale": 1,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1,
+              "shape": "island",
+              "sizeScale": 1
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": true,
+              "pollMs": 25
+            },
+            "hitrect": {
+              "h": 122,
+              "w": 416,
+              "x": 152,
+              "y": 0
+            },
+            "interactive": true,
+            "label": "island",
+            "revision": 41,
+            "source": "web"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 925,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 2,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 163
+        },
+        "keyboard": {
+          "acquired": 1,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": {
+            "active": true,
+            "label": "island",
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "request_id": 1,
+            "window": {
+              "hwnd": 53873726,
+              "process": 46444
+            }
+          },
+          "lost": 0,
+          "request": {
+            "hint": {
+              "id": 1,
+              "target": "tab"
+            },
+            "label": "island",
+            "origin": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            }
+          },
+          "requests": 1,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "primary",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 133,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 4,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "expanded",
+            "webAllocated": true,
+            "webHwnd": 53873726,
+            "webOwner": true
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1,
+            "reason": "none",
+            "revision": 7
+          }
+        ],
+        "webviews": 2,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "native-error-dismiss-restores-surface",
+      "detail": {},
+      "native": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Expanded contents"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 35,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": null,
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 33
+        },
+        "desktop": {
+          "cursor": {
+            "x": 960,
+            "y": 72
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 48
+              }
+            },
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              },
+              "id": "left",
+              "name": "Fixture left",
+              "primary": false,
+              "scaleFactor": 1.5,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 5,
+            "hwnd": 51646560,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 48
+              },
+              "dpiScale": 1,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1,
+              "shape": "island",
+              "sizeScale": 1
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": true,
+              "pollMs": 25
+            },
+            "hitrect": {
+              "h": 190.671875,
+              "w": 696,
+              "x": 12,
+              "y": 0
+            },
+            "interactive": true,
+            "label": "island",
+            "revision": 64,
+            "source": "web"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 950,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 2,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 163
+        },
+        "keyboard": {
+          "acquired": 1,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": {
+            "active": true,
+            "label": "island",
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "request_id": 1,
+            "window": {
+              "hwnd": 53873726,
+              "process": 46444
+            }
+          },
+          "lost": 0,
+          "request": {
+            "hint": {
+              "id": 1,
+              "target": "tab"
+            },
+            "label": "island",
+            "origin": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            }
+          },
+          "requests": 1,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "primary",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 133,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 4,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "expanded",
+            "webAllocated": true,
+            "webHwnd": 53873726,
+            "webOwner": true
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1,
+            "reason": "none",
+            "revision": 7
+          }
+        ],
+        "webviews": 2,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "native-notes-ax-tree-and-keyboard",
+      "detail": {
+        "ring": {
+          "visible": true,
+          "width": 2,
+          "style": "solid"
+        },
+        "checkedRoles": [
+          "main",
+          "heading",
+          "button",
+          "textbox",
+          "checkbox"
+        ]
+      },
+      "native": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Expanded contents"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 37,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": true,
+                "bubbleOnly": false,
+                "category": "result",
+                "event": {
+                  "cardId": "8974a68b-8560-428c-9215-4d0bf139588f",
+                  "destination": "this PC · Now",
+                  "kind": "noteSaved"
+                },
+                "id": "note:8974a68b-8560-428c-9215-4d0bf139588f"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 2979,
+          "wakeups": 35
+        },
+        "desktop": {
+          "cursor": {
+            "x": 960,
+            "y": 72
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 48
+              }
+            },
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              },
+              "id": "left",
+              "name": "Fixture left",
+              "primary": false,
+              "scaleFactor": 1.5,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 6,
+            "hwnd": 51646560,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 48
+              },
+              "dpiScale": 1,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1,
+              "shape": "island",
+              "sizeScale": 1
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": true,
+              "pollMs": 25
+            },
+            "hitrect": {
+              "h": 361,
+              "w": 696,
+              "x": 12,
+              "y": 0
+            },
+            "interactive": true,
+            "label": "island",
+            "revision": 87,
+            "source": "web"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 998,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 2,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 166
+        },
+        "keyboard": {
+          "acquired": 1,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": {
+            "active": true,
+            "label": "island",
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "request_id": 1,
+            "window": {
+              "hwnd": 53873726,
+              "process": 46444
+            }
+          },
+          "lost": 0,
+          "request": {
+            "hint": {
+              "id": 1,
+              "target": "tab"
+            },
+            "label": "island",
+            "origin": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            }
+          },
+          "requests": 1,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "primary",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 133,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 4,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "expanded",
+            "webAllocated": true,
+            "webHwnd": 53873726,
+            "webOwner": true
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1,
+            "reason": "none",
+            "revision": 7
+          }
+        ],
+        "webviews": 2,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "native-pin-preview-keyboard",
+      "detail": {
+        "ownedPinId": "aa0ab860-63b2-4d35-aa00-5a401deecaa3",
+        "dialogNamed": true,
+        "tabDismissed": true,
+        "focusReturned": true,
+        "noPinActionInvoked": true
+      },
+      "native": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Expanded contents"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 37,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": true,
+                "bubbleOnly": false,
+                "category": "result",
+                "event": {
+                  "cardId": "8974a68b-8560-428c-9215-4d0bf139588f",
+                  "destination": "this PC · Now",
+                  "kind": "noteSaved"
+                },
+                "id": "note:8974a68b-8560-428c-9215-4d0bf139588f"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 1125,
+          "wakeups": 35
+        },
+        "desktop": {
+          "cursor": {
+            "x": 960,
+            "y": 72
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 48
+              }
+            },
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              },
+              "id": "left",
+              "name": "Fixture left",
+              "primary": false,
+              "scaleFactor": 1.5,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 6,
+            "hwnd": 51646560,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 48
+              },
+              "dpiScale": 1,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1,
+              "shape": "island",
+              "sizeScale": 1
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": true,
+              "pollMs": 25
+            },
+            "hitrect": {
+              "h": 434,
+              "w": 696,
+              "x": 12,
+              "y": 0
+            },
+            "interactive": true,
+            "label": "island",
+            "revision": 102,
+            "source": "web"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 1065,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 2,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 169
+        },
+        "keyboard": {
+          "acquired": 1,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": {
+            "active": true,
+            "label": "island",
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "request_id": 1,
+            "window": {
+              "hwnd": 53873726,
+              "process": 46444
+            }
+          },
+          "lost": 0,
+          "request": {
+            "hint": {
+              "id": 1,
+              "target": "tab"
+            },
+            "label": "island",
+            "origin": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            }
+          },
+          "requests": 1,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "primary",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 133,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 4,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "expanded",
+            "webAllocated": true,
+            "webHwnd": 53873726,
+            "webOwner": true
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1,
+            "reason": "none",
+            "revision": 7
+          }
+        ],
+        "webviews": 2,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "native-keyboard-return",
+      "detail": {},
+      "native": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Expanded contents"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 37,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": true,
+                "bubbleOnly": false,
+                "category": "result",
+                "event": {
+                  "cardId": "8974a68b-8560-428c-9215-4d0bf139588f",
+                  "destination": "this PC · Now",
+                  "kind": "noteSaved"
+                },
+                "id": "note:8974a68b-8560-428c-9215-4d0bf139588f"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 1092,
+          "wakeups": 35
+        },
+        "desktop": {
+          "cursor": {
+            "x": 960,
+            "y": 72
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 48
+              }
+            },
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              },
+              "id": "left",
+              "name": "Fixture left",
+              "primary": false,
+              "scaleFactor": 1.5,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 6,
+            "hwnd": 51646560,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 48
+              },
+              "dpiScale": 1,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1,
+              "shape": "island",
+              "sizeScale": 1
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": true,
+              "pollMs": 25
+            },
+            "hitrect": {
+              "h": 434,
+              "w": 696,
+              "x": 12,
+              "y": 0
+            },
+            "interactive": true,
+            "label": "island",
+            "revision": 102,
+            "source": "web"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 1066,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 2,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 169
+        },
+        "keyboard": {
+          "acquired": 1,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": {
+            "active": true,
+            "label": "island",
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "request_id": 1,
+            "window": {
+              "hwnd": 53873726,
+              "process": 46444
+            }
+          },
+          "lost": 0,
+          "request": {
+            "hint": {
+              "id": 1,
+              "target": "tab"
+            },
+            "label": "island",
+            "origin": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            }
+          },
+          "requests": 1,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "primary",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 133,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 4,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "expanded",
+            "webAllocated": true,
+            "webHwnd": 53873726,
+            "webOwner": true
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1,
+            "reason": "none",
+            "revision": 7
+          }
+        ],
+        "webviews": 2,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "native-notes-ready-for-passive-uia",
+      "detail": {},
+      "native": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Expanded contents"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 37,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": true,
+                "bubbleOnly": false,
+                "category": "result",
+                "event": {
+                  "cardId": "8974a68b-8560-428c-9215-4d0bf139588f",
+                  "destination": "this PC · Now",
+                  "kind": "noteSaved"
+                },
+                "id": "note:8974a68b-8560-428c-9215-4d0bf139588f"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 1032,
+          "wakeups": 35
+        },
+        "desktop": {
+          "cursor": {
+            "x": 960,
+            "y": 72
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 48
+              }
+            },
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              },
+              "id": "left",
+              "name": "Fixture left",
+              "primary": false,
+              "scaleFactor": 1.5,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": -1920,
+                "y": -200
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 6,
+            "hwnd": 51646560,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 48
+              },
+              "dpiScale": 1,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1,
+              "shape": "island",
+              "sizeScale": 1
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": true,
+              "pollMs": 25
+            },
+            "hitrect": {
+              "h": 426.203125,
+              "w": 696,
+              "x": 12,
+              "y": 0
+            },
+            "interactive": true,
+            "label": "island",
+            "revision": 103,
+            "source": "web"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 1068,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 2,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 169
+        },
+        "keyboard": {
+          "acquired": 1,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": {
+            "active": true,
+            "label": "island",
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "request_id": 1,
+            "window": {
+              "hwnd": 53873726,
+              "process": 46444
+            }
+          },
+          "lost": 0,
+          "request": {
+            "hint": {
+              "id": 1,
+              "target": "tab"
+            },
+            "label": "island",
+            "origin": {
+              "hwnd": 9001,
+              "process": 9001
+            },
+            "previous": {
+              "hwnd": 9001,
+              "process": 9001
+            }
+          },
+          "requests": 1,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "primary",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 133,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 4,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "expanded",
+            "webAllocated": true,
+            "webHwnd": 53873726,
+            "webOwner": true
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1,
+            "reason": "none",
+            "revision": 7
+          }
+        ],
+        "webviews": 2,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": true
+          }
+        ]
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "v72-native-a11y-e-error-focus.png",
+      "sha256": "17d0fbb22ccd5298e20a7ae57dcf8f7d6baf9842db484d22b3a4b1869b326833",
+      "bytes": 14348,
+      "appearance": {
+        "width": 720,
+        "height": 460,
+        "scale": 1
+      }
+    },
+    {
+      "file": "v72-native-a11y-e-notes-focus.png",
+      "sha256": "0383e95d39ad0a6f9046d23bea97c558e09d984f523ae6ab9a06b14579e2f10e",
+      "bytes": 30671,
+      "appearance": {
+        "width": 720,
+        "height": 460,
+        "scale": 1
+      }
+    },
+    {
+      "file": "v72-native-a11y-e-pin-preview-focus.png",
+      "sha256": "93693d9a8d5ca56c1edd8da97f3ffc5c00c842fed7b50d4301fcdb6dc1427090",
+      "bytes": 42802,
+      "appearance": {
+        "width": 720,
+        "height": 460,
+        "scale": 1
+      }
+    }
+  ],
+  "errors": [],
+  "noRealCursorOrForegroundChange": true,
+  "noDownloadOrFileAction": true
+}

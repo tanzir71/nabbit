@@ -623,16 +623,8 @@ body,
 .island-drop-rejection p {
   margin-top: 6px;
 }
-.island-notice {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: 12px;
-  border: 1px solid var(--island-track);
-  background: var(--island-raised);
-  color: var(--island-fg);
-  padding: 10px;
-  border-radius: 10px;
+.island-notice p {
+  overflow-wrap: anywhere;
 }
 @keyframes island-content-in {
   from {
@@ -674,6 +666,14 @@ body,
 }
 .island-host {
   transition: opacity 200ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .island-host {
+    transition-duration: 120ms;
+  }
+}
+.island-host[data-reduced-motion] {
+  transition-duration: 120ms;
 }
 .island-host[data-native] {
   opacity: 0;

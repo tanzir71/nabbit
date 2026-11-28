@@ -1,3 +1,4 @@
+import { isMain } from "./screenshots/cli.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath, URL } from "node:url";
@@ -73,7 +74,7 @@ const options = {
   playlistItems: null,
   speedLimit: null,
 };
-const cases = ["options", "options-advanced", "trim", "playlist"].map((kind) => {
+export const cases = ["options", "options-advanced", "trim", "playlist"].map((kind) => {
   const mode = kind === "options-advanced" ? "options" : kind;
   const media = globalThis.structuredClone(metadata),
     draft = {
@@ -237,9 +238,11 @@ const cases = ["options", "options-advanced", "trim", "playlist"].map((kind) => 
     },
   };
 });
-const report = await captureSuite(
-  root,
-  { milestone: "M7", prefix: process.argv[2] ?? "v35-sheets", suite: "all", repeatCheck: true },
-  cases,
-);
-globalThis.console.log(`Verified ${report.captures.length} download sheet captures.`);
+if (isMain(import.meta.url)) {
+  const report = await captureSuite(
+    root,
+    { milestone: "M7", prefix: process.argv[2] ?? "v35-sheets", suite: "all", repeatCheck: true },
+    cases,
+  );
+  globalThis.console.log(`Verified ${report.captures.length} download sheet captures.`);
+}

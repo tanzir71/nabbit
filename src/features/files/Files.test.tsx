@@ -221,6 +221,39 @@ it("closes a late folder watch when its preview has already unmounted", async ()
   );
   expect(filesApi.closePeek).toHaveBeenCalledWith("late-owned-watch");
 });
+it("enters the pin preview by keyboard, restores its trigger and dismisses before outside focus", async () => {
+  vi.mocked(filesApi.peek).mockResolvedValue({
+    token: "owned-watch",
+    path: pin.path,
+    items: [],
+    watching: true,
+  });
+  render(
+    <>
+      <Pins />
+      <button>After pins</button>
+    </>,
+  );
+  const trigger = await screen.findByRole("button", { name: /^Invoices / });
+  trigger.focus();
+  fireEvent.click(trigger, { detail: 0 });
+  const close = await screen.findByRole("button", { name: "Close" });
+  expect(trigger).toHaveAttribute("aria-expanded", "true");
+  expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
+  expect(close).toHaveFocus();
+  fireEvent.keyDown(close, { key: "Escape" });
+  expect(trigger).toHaveFocus();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(trigger, { detail: 1 });
+  expect(trigger).toHaveFocus();
+  fireEvent.keyDown(trigger, { key: "Tab" });
+  expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
+  act(() => screen.getByRole("button", { name: "After pins" }).focus());
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "After pins" })).toHaveFocus();
+  expect(filesApi.action).not.toHaveBeenCalled();
+});
 it("accepts files on pin/move/tool destinations while rejecting text there", () => {
   for (const zone of ["pin:folder", "move", "tool:to-jpg"] as const) {
     expect(routeDrop({ files: ["D:\\Owned\\image.png"] }, zone).message).toBe("Ready for review");

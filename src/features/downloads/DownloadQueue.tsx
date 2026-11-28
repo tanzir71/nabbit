@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "../../components/Badge";
 import { Button } from "../../components/Button";
 import { IconButton } from "../../components/IconButton";
@@ -41,6 +41,7 @@ export function DownloadQueue({
       className={`nab-queue ${island ? "is-island" : "is-tray"}`}
       aria-label="Download queue"
     >
+      {island && <h2 className="island-sr-only">Download queue</h2>}
       {!island && (
         <div className="nab-queue-heading">
           <h2>Queue</h2>
@@ -76,13 +77,33 @@ function QueueRow({ job, island }: { job: DownloadJob; island: boolean }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [menu, setMenu] = useState(false);
+  const row = useRef<HTMLElement>(null),
+    menuRoot = useRef<HTMLDivElement>(null);
+  const closeMenu = () => {
+    setMenu(false);
+    row.current?.focus();
+  };
+  useEffect(() => {
+    if (!menu) return;
+    menuRoot.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
+    const outside = (event: Event) => {
+      if (event.target instanceof Node && !row.current?.contains(event.target)) setMenu(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [menu]);
   const store = useAppStore;
   const running = job.status === "running" || job.status === "queued";
   const resumable = job.status === "paused" || job.status === "interrupted";
   const action = async (name: "pause" | "cancel" | "resume" | "retry" | "open" | "reveal") => {
     setBusy(true);
     setError("");
-    setMenu(false);
+    if (menu) closeMenu();
+    else setMenu(false);
     try {
       if (name === "open") await api.openDownload(job.id);
       else if (name === "reveal") await api.revealDownload(job.id);
@@ -105,6 +126,7 @@ function QueueRow({ job, island }: { job: DownloadJob; island: boolean }) {
   );
   return (
     <article
+      ref={row}
       className={`nab-queue-row is-${job.status}`}
       aria-label={`${job.title}, ${job.status}`}
       tabIndex={island ? 0 : undefined}
@@ -120,7 +142,7 @@ function QueueRow({ job, island }: { job: DownloadJob; island: boolean }) {
         if (e.key === "Escape" && menu) {
           e.preventDefault();
           e.stopPropagation();
-          setMenu(false);
+          closeMenu();
         }
         if (island && e.shiftKey && e.key === "F10") {
           e.preventDefault();
@@ -246,7 +268,56 @@ function QueueRow({ job, island }: { job: DownloadJob; island: boolean }) {
         </Button>
       )}
       {menu && (
-        <div role="menu" className="nab-job-menu" aria-label={`Actions for ${job.title}`}>
+        <div
+          ref={menuRoot}
+          role="menu"
+          className="nab-job-menu"
+          aria-label={`Actions for ${job.title}`}
+          onKeyDown={(event) => {
+            if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+            if (event.key === "Tab") {
+              closeMenu();
+              return;
+            }
+            event.stopPropagation();
+            const buttons = [
+              ...(menuRoot.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ??
+                []),
+            ];
+            if (
+              event.key.length === 1 &&
+              event.key !== " " &&
+              !event.ctrlKey &&
+              !event.altKey &&
+              !event.metaKey
+            ) {
+              event.preventDefault();
+              const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+              const ordered = [...buttons.slice(index + 1), ...buttons.slice(0, index + 1)];
+              ordered
+                .find((button) =>
+                  button.textContent
+                    ?.trim()
+                    .toLocaleLowerCase()
+                    .startsWith(event.key.toLocaleLowerCase()),
+                )
+                ?.focus();
+            }
+            if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+              event.preventDefault();
+              event.stopPropagation();
+              const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+              const next =
+                event.key === "Home"
+                  ? 0
+                  : event.key === "End"
+                    ? buttons.length - 1
+                    : (index + (event.key === "ArrowDown" ? 1 : -1) + buttons.length) %
+                      buttons.length;
+              buttons[next]?.focus();
+            }
+          }}
+        >
           {running && (
             <button role="menuitem" disabled={busy} onClick={() => void action("pause")}>
               Pause
@@ -285,7 +356,7 @@ function QueueRow({ job, island }: { job: DownloadJob; island: boolean }) {
               </button>
             </>
           )}
-          <button role="menuitem" onClick={() => setMenu(false)}>
+          <button role="menuitem" onClick={closeMenu}>
             Close menu
           </button>
         </div>

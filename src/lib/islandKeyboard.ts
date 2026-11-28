@@ -74,13 +74,14 @@ const editable = (element: Element | null) =>
 const focusable = (root: HTMLElement) =>
   [
     ...root.querySelectorAll<HTMLElement>(
-      "button,input,textarea,select,a[href],[tabindex],[contenteditable=true]",
+      "button,input,textarea,select,summary,a[href],[tabindex],[contenteditable=true]",
     ),
   ].filter(
     (element) =>
       element.tabIndex >= 0 &&
       !element.matches(":disabled") &&
       !element.closest("[inert],[aria-hidden=true]") &&
+      (!element.checkVisibility || element.checkVisibility()) &&
       element.getClientRects().length > 0,
   );
 /** Wait only for a lazy target to mount; never poll or run a frame loop. */
@@ -140,6 +141,9 @@ export function connectIslandKeyboard(
   const onKey = (event: KeyboardEvent) => {
     if (event.defaultPrevented) return;
     const target = event.target instanceof Element ? event.target : null;
+    // Modal widgets own their editing, traversal and dismissal keys. Global
+    // island shortcuts must not move focus or switch modules behind them.
+    if (target?.closest('dialog[open],[aria-modal="true"]')) return;
     const current = store.getState();
     if (
       current.state === "expanded" &&
@@ -161,7 +165,9 @@ export function connectIslandKeyboard(
       event,
       store.getState().state,
       editable(target),
-      Boolean(target?.closest("button,a,[role=button],input[type=checkbox],input[type=radio]")),
+      Boolean(
+        target?.closest("button,a,summary,[role=button],input[type=checkbox],input[type=radio]"),
+      ),
     );
     if (!intent) return;
     event.preventDefault();

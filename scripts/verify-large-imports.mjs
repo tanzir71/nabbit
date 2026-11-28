@@ -1,3 +1,4 @@
+import { isMain } from "./screenshots/cli.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath, URL } from "node:url";
@@ -8,9 +9,11 @@ import { notesFixture } from "./screenshots/notes-fixtures.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const axe = await readFile(new URL("../node_modules/axe-core/axe.min.js", import.meta.url), "utf8");
 const prefix = process.argv[2];
-assert(/^v71-[a-z0-9-]+$/.test(prefix), "Supply a fresh evidence prefix");
-await mkdir(new URL("../progress/v2/M12/", import.meta.url), { recursive: true });
-const cases = ["notes", "links", "import-running", "import-cancelled"].map((mode) => ({
+if (isMain(import.meta.url))
+  assert(/^v71-[a-z0-9-]+$/.test(prefix), "Supply a fresh evidence prefix");
+if (isMain(import.meta.url))
+  await mkdir(new URL("../progress/v2/M12/", import.meta.url), { recursive: true });
+export const cases = ["notes", "links", "import-running", "import-cancelled"].map((mode) => ({
   name: `large-${mode}`,
   suite: "notes",
   entry: "index.html",
@@ -166,7 +169,10 @@ const cases = ["notes", "links", "import-running", "import-cancelled"].map((mode
             .filter({ hasText: /^Links/ })
             .click();
         const row = mode === "links" ? ".link-row" : ".notes-card-wrap";
-        await page.waitForFunction((selector) => globalThis.document.querySelectorAll(selector).length === 200, row);
+        await page.waitForFunction(
+          (selector) => globalThis.document.querySelectorAll(selector).length === 200,
+          row,
+        );
         assert.equal(await page.locator(row).count(), 200);
         await page
           .getByRole("button", {
@@ -224,13 +230,15 @@ const cases = ["notes", "links", "import-running", "import-cancelled"].map((mode
     }
   },
 }));
-const report = await captureSuite(
-  root,
-  { milestone: "M12", prefix, suite: "all", repeatCheck: true, deterministicCompositor: true },
-  cases,
-);
-assert.equal(report.captures.length, 16);
-assert(report.captures.every((capture) => capture.bytes <= 300000));
-globalThis.console.log(
-  "Verified 16 exact-repeat large-import views, default axe scans, bounded collection rendering, global search and cancellation UI.",
-);
+if (isMain(import.meta.url)) {
+  const report = await captureSuite(
+    root,
+    { milestone: "M12", prefix, suite: "all", repeatCheck: true, deterministicCompositor: true },
+    cases,
+  );
+  assert.equal(report.captures.length, 16);
+  assert(report.captures.every((capture) => capture.bytes <= 300000));
+  globalThis.console.log(
+    "Verified 16 exact-repeat large-import views, default axe scans, bounded collection rendering, global search and cancellation UI.",
+  );
+}

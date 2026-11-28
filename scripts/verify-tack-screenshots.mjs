@@ -1,3 +1,4 @@
+import { isMain } from "./screenshots/cli.mjs";
 import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import { readFile } from "node:fs/promises";
@@ -49,7 +50,7 @@ const modes = [
   "error",
   "settings",
 ];
-const cases = modes.map((mode) => ({
+export const cases = modes.map((mode) => ({
   name: `tack-${mode}`,
   suite: "notes",
   entry: "index.html",
@@ -265,11 +266,13 @@ const cases = modes.map((mode) => ({
     return { assets, fonts, accessibility, explicitStartRequired: true, commands: calls };
   },
 }));
-const report = await captureSuite(
-  root,
-  { milestone: "M8", prefix: process.argv[2] ?? "v44-tack", suite: "all", repeatCheck: true },
-  cases,
-);
-globalThis.console.log(
-  `Verified ${report.captures.length} Tack captures with exact repeats, original assets/fonts and full default axe rules.`,
-);
+if (isMain(import.meta.url)) {
+  const report = await captureSuite(
+    root,
+    { milestone: "M8", prefix: process.argv[2] ?? "v44-tack", suite: "all", repeatCheck: true },
+    cases,
+  );
+  globalThis.console.log(
+    `Verified ${report.captures.length} Tack captures with exact repeats, original assets/fonts and full default axe rules.`,
+  );
+}

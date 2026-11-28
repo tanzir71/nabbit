@@ -44,6 +44,7 @@ export function SettingsApp() {
   if (!settings)
     return (
       <main className="p-4">
+        <h1 className="sr-only">Settings</h1>
         <p role="alert">{error ?? "Settings could not be loaded."}</p>
         <Button onClick={() => void load()}>Try again</Button>
       </main>

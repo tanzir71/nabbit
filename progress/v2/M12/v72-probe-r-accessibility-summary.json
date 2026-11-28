@@ -1,0 +1,3298 @@
+{
+  "prefix": "v72-probe-r",
+  "taskComplete": false,
+  "coveragePending": [
+    "Remaining disclosure, recovery and stateful keyboard journeys; native release acceptance"
+  ],
+  "fullMatrix": false,
+  "definedScenarios": 255,
+  "selectedScenarios": 3,
+  "buildManifestSha256": "bb46366b4f967b4eabdf049786cea55391aa787cecb157f6fc92fe07d3a6a7f3",
+  "sourcePins": [
+    {
+      "file": "scripts/verify-app-accessibility.mjs",
+      "sha256": "17d40e552ac278ac43d64e06e0f4c5c3769ddb175cd60eaecf64cd35b1a0fdab",
+      "bytes": 14032
+    },
+    {
+      "file": "scripts/screenshots/mock-ipc.mjs",
+      "sha256": "6fa5885b7a5c0489e053a05f73a970038768ed790f3b14269a4c917322b5f44f",
+      "bytes": 26439
+    },
+    {
+      "file": "scripts/screenshots/fixtures.mjs",
+      "sha256": "3eb0f2775d537d217b639173a7fc27dcdddb324291b861c7b630c0099babd044",
+      "bytes": 2658
+    },
+    {
+      "file": "scripts/screenshots/policy.mjs",
+      "sha256": "cf4cd40898aca843826327f5952646fa2e15f2a1cdab74b1d26acb1dfa0b860a",
+      "bytes": 1838
+    },
+    {
+      "file": "scripts/accessibility/scenarios.mjs",
+      "sha256": "adffb2311a5f9ac653503523de77c8cb89db5d7ead94a8851c0bc7588de59921",
+      "bytes": 14608
+    },
+    {
+      "file": "scripts/screenshots/settings-fixtures.mjs",
+      "sha256": "1dcc03ece0852d2bc9a6d3ccba38e992a474175867c5aaa71739920595170444",
+      "bytes": 8251
+    },
+    {
+      "file": "scripts/verify-note-editor-screenshots.mjs",
+      "sha256": "178df2fa3e1ee457c27e64e0dd7ba378ce313314629055548ab15246834401af",
+      "bytes": 12085
+    },
+    {
+      "file": "scripts/screenshots/cli.mjs",
+      "sha256": "f40ebd985a5adc2119293879e81bd34893e4854883031ca7b612b5a76a798028",
+      "bytes": 269
+    },
+    {
+      "file": "scripts/screenshots/harness.mjs",
+      "sha256": "5b0e8112e8fcd2176432fe273e56268e6d23ef53dafdf8a9fbf4cc708ee226e4",
+      "bytes": 21609
+    },
+    {
+      "file": "scripts/font-audit.mjs",
+      "sha256": "fdfa5663719cb95f5c6bbf477cab916c01eb60fda7e0e0bd0f8488409f436147",
+      "bytes": 1994
+    },
+    {
+      "file": "scripts/screenshots/scenarios.mjs",
+      "sha256": "517c8022f95d5d8989c555c144d6248ea8c6a937ba7521bfda3169ff61b6c6be",
+      "bytes": 3480
+    },
+    {
+      "file": "scripts/screenshots/notes-fixtures.mjs",
+      "sha256": "78eb91cd4c8edf8318ee12f7df6760e0a09c98c3455e3a73257877ccc19ff384",
+      "bytes": 1749
+    },
+    {
+      "file": "scripts/verify-sticky-screenshots.mjs",
+      "sha256": "90f3df7898483aecd7ce104bc04a33ddc4bc315868b04fcadd7b262e14f2a1ac",
+      "bytes": 9500
+    },
+    {
+      "file": "scripts/verify-tack-screenshots.mjs",
+      "sha256": "cba18ad99ff9ae6ae34b5a12780b745c1227ccf16819e5b129710665aa6abc7f",
+      "bytes": 10235
+    },
+    {
+      "file": "scripts/verify-links-screenshots.mjs",
+      "sha256": "b4da6f101567e311cf138febcefb090bcd48aff9f9167d13ae46754e303a2756",
+      "bytes": 9853
+    },
+    {
+      "file": "scripts/verify-note-capture-screenshots.mjs",
+      "sha256": "644235a4255fbb75214661e50635600efb9266eb3e346d455faab3080c724f35",
+      "bytes": 11602
+    },
+    {
+      "file": "scripts/verify-download-sheets.mjs",
+      "sha256": "0d9c87b9de791d013768b429730c417f43e381a2c29379f20a61c83a525781c9",
+      "bytes": 9204
+    },
+    {
+      "file": "scripts/accessibility/keyboard.mjs",
+      "sha256": "e327a4160666c89ce73a1ae41ccf2ee4009f1390b9d2956965ad54b6b33b06d7",
+      "bytes": 11477
+    },
+    {
+      "file": "scripts/accessibility/modules.mjs",
+      "sha256": "749e15bd25a040969f7b7b93ad14464fdbcbe91d7ba674b177e4d897f6d6a0e0",
+      "bytes": 13566
+    },
+    {
+      "file": "scripts/screenshots/clipboard-fixtures.mjs",
+      "sha256": "7bae82f48cd6089448b4d6ff2134fe6e205868402d64c3d7adafba3054f520c2",
+      "bytes": 2164
+    },
+    {
+      "file": "scripts/screenshots/context-fixtures.mjs",
+      "sha256": "11fe0068d853f30c2a7f5116ed28a95924ddf36f044759f05d68db8ac5e81eb0",
+      "bytes": 2808
+    },
+    {
+      "file": "scripts/screenshots/image-document-fixtures.mjs",
+      "sha256": "cc3c4f44589bcd4d9ae9681889393119871005ee8916a54a504bd0d45bb38f26",
+      "bytes": 3238
+    },
+    {
+      "file": "scripts/screenshots/media-tools-fixtures.mjs",
+      "sha256": "51aa9dc9317fdfee28e03a5a68f0d9de000baee1f1dc9de0ba9b94ddfa20fec9",
+      "bytes": 3790
+    },
+    {
+      "file": "scripts/screenshots/tools-fixtures.mjs",
+      "sha256": "0d29d540cdeba37cb01fb35aa193fa5c59d0a4a9f43283d4a7291c3413cb284d",
+      "bytes": 3787
+    },
+    {
+      "file": "scripts/screenshots/power-fixtures.mjs",
+      "sha256": "27ecf6e45ccb3d5548d32e2cdea5e7d1e32b39656e28e7766ef070b2a4eef20d",
+      "bytes": 1500
+    },
+    {
+      "file": "scripts/screenshots/files-fixtures.mjs",
+      "sha256": "56c36f596910bd45f14779b7a9a504fb5d16dd81b8c1a844af887809e1424346",
+      "bytes": 4936
+    },
+    {
+      "file": "scripts/screenshots/shelf-fixtures.mjs",
+      "sha256": "835137da2d258915f090794c8e81edb5205ada5a1b9c1e21de72825258056124",
+      "bytes": 10892
+    },
+    {
+      "file": "scripts/screenshots/media-fixtures.mjs",
+      "sha256": "2b85e8a70afa997448df7599a61d0154ef90c6f2c1a2c53972c7c87f59ad4538",
+      "bytes": 2236
+    },
+    {
+      "file": "scripts/screenshots/timer-fixtures.mjs",
+      "sha256": "383fc2f69010ced45139a99aee85132a289f6ed068b170340ee9cbc2329b55fc",
+      "bytes": 2346
+    },
+    {
+      "file": "scripts/screenshots/privacy-fixtures.mjs",
+      "sha256": "d8c24b3a31c40eabf67260e72bf333493b08370e2711a2084ddec15739aef3ff",
+      "bytes": 1527
+    },
+    {
+      "file": "scripts/capture-shortcuts.mjs",
+      "sha256": "1e60f8a6a335ca06671a771b2f4541e78814af905832dd03b062071e1d722736",
+      "bytes": 7037
+    },
+    {
+      "file": "scripts/verify-download-errors.mjs",
+      "sha256": "abbae37288ba163b3863b3203f9236dde0b56bb22870e91b1e78520eae751467",
+      "bytes": 10446
+    },
+    {
+      "file": "scripts/accessibility/disclosures.mjs",
+      "sha256": "1a3dedf7302fb7e1f16a8e009e7e795a0d9b0079efca2662f05367e257c5e416",
+      "bytes": 11220
+    },
+    {
+      "file": "scripts/accessibility/large.mjs",
+      "sha256": "e15ab34af2e67d4f9175e9c625ee379184ea7f91cf1e93fb8d0af72cf9dc268a",
+      "bytes": 5744
+    },
+    {
+      "file": "scripts/verify-long-checklists.mjs",
+      "sha256": "7e3f77d94f49932bebb72b6b76c6372295d4f228a8ae67e13ebbc53df0610fb8",
+      "bytes": 7263
+    },
+    {
+      "file": "scripts/verify-large-imports.mjs",
+      "sha256": "afdf9428ed4fb09fbdf7d6f8476744de2ed756b751de917c16ea684c45efd18c",
+      "bytes": 8968
+    },
+    {
+      "file": "scripts/accessibility/motion.mjs",
+      "sha256": "cf39487293e7aa96b437d7e97fd3b6c008447ad6cbf8f9711c3cdee59f4f86b3",
+      "bytes": 2830
+    }
+  ],
+  "integrity": {
+    "buildUnchanged": true,
+    "sourcesUnchanged": true
+  },
+  "results": [
+    {
+      "name": "long-editor-head",
+      "group": "virtualized-checklists",
+      "theme": "light",
+      "scale": 1,
+      "motion": "reduce",
+      "issues": [],
+      "fixtureSha256": "73a50a0624342767ac6ac734e9242e470a90c6cd39b9d026d60358d1ec0b6e72",
+      "appearance": {
+        "theme": "light",
+        "islandTheme": null,
+        "scale": 1,
+        "viewport": {
+          "width": 460,
+          "height": 680
+        }
+      },
+      "axe": {
+        "testEngine": {
+          "name": "axe-core",
+          "version": "4.14.1"
+        },
+        "testRunner": {
+          "name": "axe"
+        },
+        "testEnvironment": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "windowWidth": 460,
+          "windowHeight": 680,
+          "orientationAngle": 0,
+          "orientationType": "landscape-primary"
+        },
+        "timestamp": "2026-11-26T09:00:00.000Z",
+        "url": "http://127.0.0.1:52587/index.html",
+        "toolOptions": {
+          "resultTypes": [
+            "violations",
+            "incomplete"
+          ],
+          "reporter": "v1"
+        },
+        "inapplicable": [
+          {
+            "id": "accesskeys"
+          },
+          {
+            "id": "area-alt"
+          },
+          {
+            "id": "aria-braille-equivalent"
+          },
+          {
+            "id": "aria-command-name"
+          },
+          {
+            "id": "aria-dialog-name"
+          },
+          {
+            "id": "aria-input-field-name"
+          },
+          {
+            "id": "aria-meter-name"
+          },
+          {
+            "id": "aria-progressbar-name"
+          },
+          {
+            "id": "aria-tab-name"
+          },
+          {
+            "id": "aria-text"
+          },
+          {
+            "id": "aria-toggle-field-name"
+          },
+          {
+            "id": "aria-tooltip-name"
+          },
+          {
+            "id": "aria-treeitem-name"
+          },
+          {
+            "id": "autocomplete-valid"
+          },
+          {
+            "id": "avoid-inline-spacing"
+          },
+          {
+            "id": "blink"
+          },
+          {
+            "id": "bypass"
+          },
+          {
+            "id": "definition-list"
+          },
+          {
+            "id": "dlitem"
+          },
+          {
+            "id": "document-title"
+          },
+          {
+            "id": "empty-table-header"
+          },
+          {
+            "id": "frame-focusable-content"
+          },
+          {
+            "id": "frame-tested"
+          },
+          {
+            "id": "frame-title-unique"
+          },
+          {
+            "id": "frame-title"
+          },
+          {
+            "id": "html-has-lang"
+          },
+          {
+            "id": "html-lang-valid"
+          },
+          {
+            "id": "html-xml-lang-mismatch"
+          },
+          {
+            "id": "input-button-name"
+          },
+          {
+            "id": "input-image-alt"
+          },
+          {
+            "id": "landmark-banner-is-top-level"
+          },
+          {
+            "id": "landmark-contentinfo-is-top-level"
+          },
+          {
+            "id": "landmark-main-is-top-level"
+          },
+          {
+            "id": "landmark-no-duplicate-main"
+          },
+          {
+            "id": "landmark-one-main"
+          },
+          {
+            "id": "landmark-unique"
+          },
+          {
+            "id": "link-in-text-block"
+          },
+          {
+            "id": "link-name"
+          },
+          {
+            "id": "list"
+          },
+          {
+            "id": "listitem"
+          },
+          {
+            "id": "marquee"
+          },
+          {
+            "id": "meta-refresh"
+          },
+          {
+            "id": "object-alt"
+          },
+          {
+            "id": "page-has-heading-one"
+          },
+          {
+            "id": "role-img-alt"
+          },
+          {
+            "id": "scope-attr-valid"
+          },
+          {
+            "id": "select-name"
+          },
+          {
+            "id": "server-side-image-map"
+          },
+          {
+            "id": "skip-link"
+          },
+          {
+            "id": "summary-name"
+          },
+          {
+            "id": "svg-img-alt"
+          },
+          {
+            "id": "table-duplicate-name"
+          },
+          {
+            "id": "td-headers-attr"
+          },
+          {
+            "id": "th-has-data-cells"
+          },
+          {
+            "id": "valid-lang"
+          },
+          {
+            "id": "video-caption"
+          },
+          {
+            "id": "no-autoplay-audio"
+          }
+        ],
+        "passes": [
+          {
+            "id": "aria-allowed-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-allowed-role",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-conditional-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-deprecated-role",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-hidden-body",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-hidden-focus",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-prohibited-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-required-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-required-children",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-required-parent",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-roles",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-valid-attr-value",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-valid-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "button-name",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "color-contrast",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "duplicate-id-aria",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "empty-heading",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "form-field-multiple-labels",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "heading-order",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "image-alt",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "image-redundant-alt",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "label-title-only",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "label",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "landmark-no-duplicate-banner",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "landmark-no-duplicate-contentinfo",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "meta-viewport-large",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "meta-viewport",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "nested-interactive",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "presentation-role-conflict",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "region",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "scrollable-region-focusable",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "tabindex",
+            "impact": null,
+            "nodeCount": 0
+          }
+        ],
+        "incomplete": [],
+        "violations": []
+      },
+      "setupCallCount": 38,
+      "keyboard": {
+        "scope": "Keyboard-only traversal of the virtualized widget; common editor/sticky controls are covered by the full surface walks",
+        "logicalItems": 10000,
+        "mountedRows": 11,
+        "homeAndEndReached": true,
+        "tailExitedWithTab": true,
+        "expected": [
+          "First row",
+          "Last row",
+          "List landmark",
+          "Exit control"
+        ],
+        "visited": [
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": null,
+              "label": "Checklist item 1",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 51,
+                "y": 146,
+                "width": 348,
+                "height": 18,
+                "top": 146,
+                "right": 399,
+                "bottom": 164,
+                "left": 51
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": "checkbox",
+              "label": "Complete checklist item 1",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1) > span:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 23,
+                "y": 146,
+                "width": 18,
+                "height": 18,
+                "top": 146,
+                "right": 41,
+                "bottom": 164,
+                "left": 23
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+              "tag": "DIV",
+              "role": "list",
+              "type": null,
+              "label": "Checklist, 10000 items",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 21,
+                "y": 137,
+                "width": 418,
+                "height": 272,
+                "top": 137,
+                "right": 439,
+                "bottom": 409,
+                "left": 21
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(12) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": null,
+              "label": "Checklist item 10000",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(12) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 51,
+                "y": 426,
+                "width": 348,
+                "height": 18,
+                "top": 426,
+                "right": 399,
+                "bottom": 444,
+                "left": 51
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(12) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "Remove item 10000",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(12) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 409,
+                "y": 373,
+                "width": 28,
+                "height": 28,
+                "top": 373,
+                "right": 437,
+                "bottom": 401,
+                "left": 409
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": null,
+              "label": "Checklist item 1",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 51,
+                "y": 146,
+                "width": 348,
+                "height": 18,
+                "top": 146,
+                "right": 399,
+                "bottom": 164,
+                "left": 51
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": "checkbox",
+              "label": "Complete checklist item 1",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1) > span:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 23,
+                "y": 146,
+                "width": 18,
+                "height": 18,
+                "top": 146,
+                "right": 41,
+                "bottom": 164,
+                "left": 23
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+              "tag": "DIV",
+              "role": "list",
+              "type": null,
+              "label": "Checklist, 10000 items",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 21,
+                "y": 137,
+                "width": 418,
+                "height": 272,
+                "top": 137,
+                "right": 439,
+                "bottom": 409,
+                "left": 21
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": null,
+              "label": "Checklist item 1",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 51,
+                "y": 146,
+                "width": 348,
+                "height": 18,
+                "top": 146,
+                "right": 399,
+                "bottom": 164,
+                "left": 51
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          }
+        ],
+        "problems": []
+      },
+      "motionAudit": {
+        "preference": true,
+        "declarations": [],
+        "issues": []
+      },
+      "iconLabels": [
+        {
+          "html": "<button type=\"button\" aria-label=\"Search notes\" title=\"Search notes\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M14.25%208.25C14.25%2011.5637%2011.5637%2014.25%208.25%2014.25C4.93629%2014.25%202.25%2011.5637%202.25%208.25C2.25%204.93629%204.93629%202.25%208.25%202.25C11.5637%202.25%2014.25%204.93629%2014.25%208.25Z'%20stroke-width='1.3125'%20stro",
+          "ariaLabel": "Search notes",
+          "title": "Search notes"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Settings\" title=\"Settings\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9.165%201.5H8.835C8.43718%201.5%208.05564%201.65804%207.77434%201.93934C7.49304%202.22064%207.335%202.60218%207.335%203V3.135C7.33473%203.39804%207.26529%203.65639%207.13365%203.88413C7.00201%204.11186%206.8128%204.30098%206.585%204.4325L6.262",
+          "ariaLabel": "Settings",
+          "title": "Settings"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Hide\" title=\"Hide\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%2",
+          "ariaLabel": "Hide",
+          "title": "Hide"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"New checklist\" title=\"New checklist\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M2%2011.3333L3.33333%2012.6667L6%2010'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M2%204.66667L3.33333%206L6%203.33333'%20strok",
+          "ariaLabel": "New checklist",
+          "title": "New checklist"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"New link note\" title=\"New link note\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M6.66667%208.66667C6.95297%209.04942%207.31824%209.36612%207.7377%209.59529C8.15716%209.82446%208.62101%209.96074%209.09777%209.99489C9.57453%2010.029%2010.0531%209.96024%2010.5009%209.79319C10.9487%209.62613%2011",
+          "ariaLabel": "New link note",
+          "title": "New link note"
+        },
+        {
+          "html": "<button disabled=\"\" type=\"button\" aria-label=\"Image attachments are read-only\" title=\"Image attachments are read-only\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M3.33333%202H12.6667C13.403%202%2014%202.59695%2014%203.33333V12.6667C14%2013.403%2013.403%2014%2012.6667%2014H3.33333C2.59695%2014%202%2013.403%202%2012.6667V3.3333",
+          "ariaLabel": "Image attachments are read-only",
+          "title": "Image attachments are read-only"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Pop out note\" title=\"Pop out note\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M15.75%206.75V4.5C15.75%204.10218%2015.592%203.72064%2015.3107%203.43934C15.0294%203.15804%2014.6478%203%2014.25%203H3C2.60218%203%202.22064%203.15804%201.93934%203.43934C1.65804%203.72064%201.5%204.10218%201.5%204.5V12C1.5%2012.825%202",
+          "ariaLabel": "Pop out note",
+          "title": "Pop out note"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Unpin note\" aria-pressed=\"true\" title=\"Unpin note\" class=\"n-icon-button n-icon-button--ghost is-active\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9%2012.75V16.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M6.75%208.07C6.74985%208.34906%206.67186%208.62255%206.52479%208.",
+          "ariaLabel": "Unpin note",
+          "title": "Unpin note"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Edit reminders\" title=\"Edit reminders\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M7.701%2015.75C7.83266%2015.978%208.02201%2016.1674%208.25003%2016.299C8.47805%2016.4306%208.73671%2016.4999%209%2016.4999C9.26329%2016.4999%209.52195%2016.4306%209.74997%2016.299C9.97799%2016.1674%2010.1673%2015.978%2010.299%2015.7",
+          "ariaLabel": "Edit reminders",
+          "title": "Edit reminders"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Archive note\" title=\"Archive note\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M2.25%202.25H15.75C16.1642%202.25%2016.5%202.58579%2016.5%203V5.25C16.5%205.66421%2016.1642%206%2015.75%206H2.25C1.83579%206%201.5%205.66421%201.5%205.25V3C1.5%202.58579%201.83579%202.25%202.25%202.25Z'%20stroke-width='1.3125'%20stroke-",
+          "ariaLabel": "Archive note",
+          "title": "Archive note"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Move note to Trash\" title=\"Move note to Trash\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M2.25%204.5H15.75'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M14.25%204.5V15C14.25%2015.75%2013.5%2016.5%2012.75%2016.5H5.25C4.5%2016.5%20",
+          "ariaLabel": "Move note to Trash",
+          "title": "Move note to Trash"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Close editor\" title=\"Close editor\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-li",
+          "ariaLabel": "Close editor",
+          "title": "Close editor"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 1\" title=\"Remove item 1\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-line",
+          "ariaLabel": "Remove item 1",
+          "title": "Remove item 1"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 2\" title=\"Remove item 2\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-line",
+          "ariaLabel": "Remove item 2",
+          "title": "Remove item 2"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 3\" title=\"Remove item 3\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-line",
+          "ariaLabel": "Remove item 3",
+          "title": "Remove item 3"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 4\" title=\"Remove item 4\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-line",
+          "ariaLabel": "Remove item 4",
+          "title": "Remove item 4"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 5\" title=\"Remove item 5\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-line",
+          "ariaLabel": "Remove item 5",
+          "title": "Remove item 5"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 6\" title=\"Remove item 6\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-line",
+          "ariaLabel": "Remove item 6",
+          "title": "Remove item 6"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 7\" title=\"Remove item 7\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-line",
+          "ariaLabel": "Remove item 7",
+          "title": "Remove item 7"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 8\" title=\"Remove item 8\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-line",
+          "ariaLabel": "Remove item 8",
+          "title": "Remove item 8"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9\" title=\"Remove item 9\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-line",
+          "ariaLabel": "Remove item 9",
+          "title": "Remove item 9"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 10\" title=\"Remove item 10\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-li",
+          "ariaLabel": "Remove item 10",
+          "title": "Remove item 10"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 11\" title=\"Remove item 11\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-li",
+          "ariaLabel": "Remove item 11",
+          "title": "Remove item 11"
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"default\" aria-label=\"Default colour\" aria-pressed=\"false\"></button>",
+          "ariaLabel": "Default colour",
+          "title": null
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"blue\" aria-label=\"Blue colour\" aria-pressed=\"false\"></button>",
+          "ariaLabel": "Blue colour",
+          "title": null
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"purple\" aria-label=\"Purple colour\" aria-pressed=\"false\"></button>",
+          "ariaLabel": "Purple colour",
+          "title": null
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"green\" aria-label=\"Green colour\" aria-pressed=\"true\"></button>",
+          "ariaLabel": "Green colour",
+          "title": null
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"pink\" aria-label=\"Pink colour\" aria-pressed=\"false\"></button>",
+          "ariaLabel": "Pink colour",
+          "title": null
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"gray\" aria-label=\"Gray colour\" aria-pressed=\"false\"></button>",
+          "ariaLabel": "Gray colour",
+          "title": null
+        }
+      ],
+      "ipc": {
+        "calls": [
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "tray:notice",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 1
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "nabbit://native-drop",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 3
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "notes:open",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 5
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "engine:health",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 7
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "nabbit://settings-changed",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 9
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "tauri://theme-changed",
+              "target": {
+                "kind": "Window",
+                "label": "main"
+              },
+              "handler": 11
+            }
+          },
+          {
+            "command": "get_settings",
+            "args": {}
+          },
+          {
+            "command": "list_clipboard_entries",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "command": "list_downloads",
+            "args": {}
+          },
+          {
+            "command": "get_engine_status",
+            "args": {}
+          },
+          {
+            "command": "get_storage_stats",
+            "args": {}
+          },
+          {
+            "command": "get_captured_link",
+            "args": {}
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "clipboard:new",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 13
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "clipboard:changed",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 15
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "url:detected",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 17
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "capture:review",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 19
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "capture:error",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 21
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "download:updated",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 23
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "download:cleared",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 25
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "url:cleared",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 27
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "shortcut:clipboard-search",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 29
+            }
+          },
+          {
+            "command": "tray_ready",
+            "args": {}
+          },
+          {
+            "command": "tray_take_notice",
+            "args": {}
+          },
+          {
+            "command": "take_notes_intent",
+            "args": {}
+          },
+          {
+            "command": "plugin:window|theme",
+            "args": {
+              "label": "main"
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "tack:sync",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 31
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "notes:updated",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 33
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "notes:updated",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 35
+            }
+          },
+          {
+            "command": "get_notes_state",
+            "args": {}
+          },
+          {
+            "command": "tack_snapshot",
+            "args": {}
+          },
+          {
+            "command": "tack_profile",
+            "args": {}
+          },
+          {
+            "command": "tack_sync_snapshot",
+            "args": {}
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "tack:sync",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 37
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "notes:updated",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 39
+            }
+          },
+          {
+            "command": "get_note_editor",
+            "args": {
+              "id": "0",
+              "expectedScope": null
+            }
+          },
+          {
+            "command": "tack_snapshot",
+            "args": {}
+          },
+          {
+            "command": "tack_profile",
+            "args": {}
+          },
+          {
+            "command": "tack_sync_snapshot",
+            "args": {}
+          }
+        ],
+        "unsupported": [],
+        "listenerCount": 20,
+        "pendingBookmarkCommits": 0,
+        "stateSummary": {
+          "sha256": "6ec840b862725895d175f82048df9f2d8bd8c907227356b7ee138d3330392a15",
+          "keys": [
+            "settings",
+            "clipboard",
+            "jobs",
+            "engine",
+            "stagedUrl",
+            "notes"
+          ],
+          "collections": {
+            "clipboard": 2,
+            "jobs": 2,
+            "notes": 1
+          }
+        }
+      },
+      "capture": {
+        "file": "v72-probe-r-long-editor-head-light@1x-reduced.png",
+        "sha256": "41cc216b62b0e1d0ad43f708da0dc6cf2bae0cc1ec5c14ee105e8c647b4f0f65",
+        "bytes": 36174,
+        "focusPreserved": true,
+        "stillAnimationPolicy": "disabled only for screenshot readback",
+        "repeatSha256": "41cc216b62b0e1d0ad43f708da0dc6cf2bae0cc1ec5c14ee105e8c647b4f0f65"
+      }
+    },
+    {
+      "name": "long-editor-tail",
+      "group": "virtualized-checklists",
+      "theme": "light",
+      "scale": 1,
+      "motion": "reduce",
+      "issues": [],
+      "fixtureSha256": "73a50a0624342767ac6ac734e9242e470a90c6cd39b9d026d60358d1ec0b6e72",
+      "appearance": {
+        "theme": "light",
+        "islandTheme": null,
+        "scale": 1,
+        "viewport": {
+          "width": 460,
+          "height": 680
+        }
+      },
+      "axe": {
+        "testEngine": {
+          "name": "axe-core",
+          "version": "4.14.1"
+        },
+        "testRunner": {
+          "name": "axe"
+        },
+        "testEnvironment": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "windowWidth": 460,
+          "windowHeight": 680,
+          "orientationAngle": 0,
+          "orientationType": "landscape-primary"
+        },
+        "timestamp": "2026-11-26T09:00:00.000Z",
+        "url": "http://127.0.0.1:52587/index.html",
+        "toolOptions": {
+          "resultTypes": [
+            "violations",
+            "incomplete"
+          ],
+          "reporter": "v1"
+        },
+        "inapplicable": [
+          {
+            "id": "accesskeys"
+          },
+          {
+            "id": "area-alt"
+          },
+          {
+            "id": "aria-braille-equivalent"
+          },
+          {
+            "id": "aria-command-name"
+          },
+          {
+            "id": "aria-dialog-name"
+          },
+          {
+            "id": "aria-input-field-name"
+          },
+          {
+            "id": "aria-meter-name"
+          },
+          {
+            "id": "aria-progressbar-name"
+          },
+          {
+            "id": "aria-tab-name"
+          },
+          {
+            "id": "aria-text"
+          },
+          {
+            "id": "aria-toggle-field-name"
+          },
+          {
+            "id": "aria-tooltip-name"
+          },
+          {
+            "id": "aria-treeitem-name"
+          },
+          {
+            "id": "autocomplete-valid"
+          },
+          {
+            "id": "avoid-inline-spacing"
+          },
+          {
+            "id": "blink"
+          },
+          {
+            "id": "bypass"
+          },
+          {
+            "id": "definition-list"
+          },
+          {
+            "id": "dlitem"
+          },
+          {
+            "id": "document-title"
+          },
+          {
+            "id": "empty-table-header"
+          },
+          {
+            "id": "frame-focusable-content"
+          },
+          {
+            "id": "frame-tested"
+          },
+          {
+            "id": "frame-title-unique"
+          },
+          {
+            "id": "frame-title"
+          },
+          {
+            "id": "html-has-lang"
+          },
+          {
+            "id": "html-lang-valid"
+          },
+          {
+            "id": "html-xml-lang-mismatch"
+          },
+          {
+            "id": "input-button-name"
+          },
+          {
+            "id": "input-image-alt"
+          },
+          {
+            "id": "landmark-banner-is-top-level"
+          },
+          {
+            "id": "landmark-contentinfo-is-top-level"
+          },
+          {
+            "id": "landmark-main-is-top-level"
+          },
+          {
+            "id": "landmark-no-duplicate-main"
+          },
+          {
+            "id": "landmark-one-main"
+          },
+          {
+            "id": "landmark-unique"
+          },
+          {
+            "id": "link-in-text-block"
+          },
+          {
+            "id": "link-name"
+          },
+          {
+            "id": "list"
+          },
+          {
+            "id": "listitem"
+          },
+          {
+            "id": "marquee"
+          },
+          {
+            "id": "meta-refresh"
+          },
+          {
+            "id": "object-alt"
+          },
+          {
+            "id": "page-has-heading-one"
+          },
+          {
+            "id": "role-img-alt"
+          },
+          {
+            "id": "scope-attr-valid"
+          },
+          {
+            "id": "select-name"
+          },
+          {
+            "id": "server-side-image-map"
+          },
+          {
+            "id": "skip-link"
+          },
+          {
+            "id": "summary-name"
+          },
+          {
+            "id": "svg-img-alt"
+          },
+          {
+            "id": "table-duplicate-name"
+          },
+          {
+            "id": "td-headers-attr"
+          },
+          {
+            "id": "th-has-data-cells"
+          },
+          {
+            "id": "valid-lang"
+          },
+          {
+            "id": "video-caption"
+          },
+          {
+            "id": "no-autoplay-audio"
+          }
+        ],
+        "passes": [
+          {
+            "id": "aria-allowed-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-allowed-role",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-conditional-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-deprecated-role",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-hidden-body",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-hidden-focus",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-prohibited-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-required-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-required-children",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-required-parent",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-roles",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-valid-attr-value",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-valid-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "button-name",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "color-contrast",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "duplicate-id-aria",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "empty-heading",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "form-field-multiple-labels",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "heading-order",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "image-alt",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "image-redundant-alt",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "label-title-only",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "label",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "landmark-no-duplicate-banner",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "landmark-no-duplicate-contentinfo",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "meta-viewport-large",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "meta-viewport",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "nested-interactive",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "presentation-role-conflict",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "region",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "scrollable-region-focusable",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "tabindex",
+            "impact": null,
+            "nodeCount": 0
+          }
+        ],
+        "incomplete": [],
+        "violations": []
+      },
+      "setupCallCount": 38,
+      "keyboard": {
+        "scope": "Keyboard-only traversal of the virtualized widget; common editor/sticky controls are covered by the full surface walks",
+        "logicalItems": 10000,
+        "mountedRows": 11,
+        "homeAndEndReached": true,
+        "tailExitedWithTab": true,
+        "expected": [
+          "First row",
+          "Last row",
+          "List landmark",
+          "Exit control"
+        ],
+        "visited": [
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(12) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": null,
+              "label": "Checklist item 10000",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(12) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 51,
+                "y": 426,
+                "width": 348,
+                "height": 18,
+                "top": 426,
+                "right": 399,
+                "bottom": 444,
+                "left": 51
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(12) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "Remove item 10000",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(12) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 409,
+                "y": 373,
+                "width": 28,
+                "height": 28,
+                "top": 373,
+                "right": 437,
+                "bottom": 401,
+                "left": 409
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": null,
+              "label": "Checklist item 1",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 51,
+                "y": 146,
+                "width": 348,
+                "height": 18,
+                "top": 146,
+                "right": 399,
+                "bottom": 164,
+                "left": 51
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": "checkbox",
+              "label": "Complete checklist item 1",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1) > span:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 23,
+                "y": 146,
+                "width": 18,
+                "height": 18,
+                "top": 146,
+                "right": 41,
+                "bottom": 164,
+                "left": 23
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+              "tag": "DIV",
+              "role": "list",
+              "type": null,
+              "label": "Checklist, 10000 items",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 21,
+                "y": 137,
+                "width": 418,
+                "height": 272,
+                "top": 137,
+                "right": 439,
+                "bottom": 409,
+                "left": 21
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1)",
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(11) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": null,
+              "label": "Checklist item 10000",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > dialog:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(11) > div:nth-of-type(1) > input:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 51,
+                "y": 378,
+                "width": 348,
+                "height": 18,
+                "top": 378,
+                "right": 399,
+                "bottom": 396,
+                "left": 51
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          }
+        ],
+        "problems": []
+      },
+      "motionAudit": {
+        "preference": true,
+        "declarations": [],
+        "issues": []
+      },
+      "iconLabels": [
+        {
+          "html": "<button type=\"button\" aria-label=\"Search notes\" title=\"Search notes\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M14.25%208.25C14.25%2011.5637%2011.5637%2014.25%208.25%2014.25C4.93629%2014.25%202.25%2011.5637%202.25%208.25C2.25%204.93629%204.93629%202.25%208.25%202.25C11.5637%202.25%2014.25%204.93629%2014.25%208.25Z'%20stroke-width='1.3125'%20stro",
+          "ariaLabel": "Search notes",
+          "title": "Search notes"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Settings\" title=\"Settings\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9.165%201.5H8.835C8.43718%201.5%208.05564%201.65804%207.77434%201.93934C7.49304%202.22064%207.335%202.60218%207.335%203V3.135C7.33473%203.39804%207.26529%203.65639%207.13365%203.88413C7.00201%204.11186%206.8128%204.30098%206.585%204.4325L6.262",
+          "ariaLabel": "Settings",
+          "title": "Settings"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Hide\" title=\"Hide\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%2",
+          "ariaLabel": "Hide",
+          "title": "Hide"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"New checklist\" title=\"New checklist\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M2%2011.3333L3.33333%2012.6667L6%2010'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M2%204.66667L3.33333%206L6%203.33333'%20strok",
+          "ariaLabel": "New checklist",
+          "title": "New checklist"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"New link note\" title=\"New link note\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M6.66667%208.66667C6.95297%209.04942%207.31824%209.36612%207.7377%209.59529C8.15716%209.82446%208.62101%209.96074%209.09777%209.99489C9.57453%2010.029%2010.0531%209.96024%2010.5009%209.79319C10.9487%209.62613%2011",
+          "ariaLabel": "New link note",
+          "title": "New link note"
+        },
+        {
+          "html": "<button disabled=\"\" type=\"button\" aria-label=\"Image attachments are read-only\" title=\"Image attachments are read-only\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M3.33333%202H12.6667C13.403%202%2014%202.59695%2014%203.33333V12.6667C14%2013.403%2013.403%2014%2012.6667%2014H3.33333C2.59695%2014%202%2013.403%202%2012.6667V3.3333",
+          "ariaLabel": "Image attachments are read-only",
+          "title": "Image attachments are read-only"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Pop out note\" title=\"Pop out note\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M15.75%206.75V4.5C15.75%204.10218%2015.592%203.72064%2015.3107%203.43934C15.0294%203.15804%2014.6478%203%2014.25%203H3C2.60218%203%202.22064%203.15804%201.93934%203.43934C1.65804%203.72064%201.5%204.10218%201.5%204.5V12C1.5%2012.825%202",
+          "ariaLabel": "Pop out note",
+          "title": "Pop out note"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Unpin note\" aria-pressed=\"true\" title=\"Unpin note\" class=\"n-icon-button n-icon-button--ghost is-active\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9%2012.75V16.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M6.75%208.07C6.74985%208.34906%206.67186%208.62255%206.52479%208.",
+          "ariaLabel": "Unpin note",
+          "title": "Unpin note"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Edit reminders\" title=\"Edit reminders\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M7.701%2015.75C7.83266%2015.978%208.02201%2016.1674%208.25003%2016.299C8.47805%2016.4306%208.73671%2016.4999%209%2016.4999C9.26329%2016.4999%209.52195%2016.4306%209.74997%2016.299C9.97799%2016.1674%2010.1673%2015.978%2010.299%2015.7",
+          "ariaLabel": "Edit reminders",
+          "title": "Edit reminders"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Archive note\" title=\"Archive note\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M2.25%202.25H15.75C16.1642%202.25%2016.5%202.58579%2016.5%203V5.25C16.5%205.66421%2016.1642%206%2015.75%206H2.25C1.83579%206%201.5%205.66421%201.5%205.25V3C1.5%202.58579%201.83579%202.25%202.25%202.25Z'%20stroke-width='1.3125'%20stroke-",
+          "ariaLabel": "Archive note",
+          "title": "Archive note"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Move note to Trash\" title=\"Move note to Trash\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M2.25%204.5H15.75'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M14.25%204.5V15C14.25%2015.75%2013.5%2016.5%2012.75%2016.5H5.25C4.5%2016.5%20",
+          "ariaLabel": "Move note to Trash",
+          "title": "Move note to Trash"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Close editor\" title=\"Close editor\" class=\"n-icon-button n-icon-button--ghost\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-li",
+          "ariaLabel": "Close editor",
+          "title": "Close editor"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9990\" title=\"Remove item 9990\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20strok",
+          "ariaLabel": "Remove item 9990",
+          "title": "Remove item 9990"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9991\" title=\"Remove item 9991\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20strok",
+          "ariaLabel": "Remove item 9991",
+          "title": "Remove item 9991"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9992\" title=\"Remove item 9992\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20strok",
+          "ariaLabel": "Remove item 9992",
+          "title": "Remove item 9992"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9993\" title=\"Remove item 9993\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20strok",
+          "ariaLabel": "Remove item 9993",
+          "title": "Remove item 9993"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9994\" title=\"Remove item 9994\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20strok",
+          "ariaLabel": "Remove item 9994",
+          "title": "Remove item 9994"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9995\" title=\"Remove item 9995\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20strok",
+          "ariaLabel": "Remove item 9995",
+          "title": "Remove item 9995"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9996\" title=\"Remove item 9996\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20strok",
+          "ariaLabel": "Remove item 9996",
+          "title": "Remove item 9996"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9997\" title=\"Remove item 9997\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20strok",
+          "ariaLabel": "Remove item 9997",
+          "title": "Remove item 9997"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9998\" title=\"Remove item 9998\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20strok",
+          "ariaLabel": "Remove item 9998",
+          "title": "Remove item 9998"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9999\" title=\"Remove item 9999\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20strok",
+          "ariaLabel": "Remove item 9999",
+          "title": "Remove item 9999"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 10000\" title=\"Remove item 10000\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 18px; height: 18px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M13.5%204.5L4.5%2013.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4.5%204.5L13.5%2013.5'%20stroke-width='1.3125'%20str",
+          "ariaLabel": "Remove item 10000",
+          "title": "Remove item 10000"
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"default\" aria-label=\"Default colour\" aria-pressed=\"false\"></button>",
+          "ariaLabel": "Default colour",
+          "title": null
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"blue\" aria-label=\"Blue colour\" aria-pressed=\"false\"></button>",
+          "ariaLabel": "Blue colour",
+          "title": null
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"purple\" aria-label=\"Purple colour\" aria-pressed=\"false\"></button>",
+          "ariaLabel": "Purple colour",
+          "title": null
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"green\" aria-label=\"Green colour\" aria-pressed=\"true\"></button>",
+          "ariaLabel": "Green colour",
+          "title": null
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"pink\" aria-label=\"Pink colour\" aria-pressed=\"false\"></button>",
+          "ariaLabel": "Pink colour",
+          "title": null
+        },
+        {
+          "html": "<button type=\"button\" class=\"note-colour\" data-color=\"gray\" aria-label=\"Gray colour\" aria-pressed=\"false\"></button>",
+          "ariaLabel": "Gray colour",
+          "title": null
+        }
+      ],
+      "ipc": {
+        "calls": [
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "tray:notice",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 1
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "nabbit://native-drop",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 3
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "notes:open",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 5
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "engine:health",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 7
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "nabbit://settings-changed",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 9
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "tauri://theme-changed",
+              "target": {
+                "kind": "Window",
+                "label": "main"
+              },
+              "handler": 11
+            }
+          },
+          {
+            "command": "get_settings",
+            "args": {}
+          },
+          {
+            "command": "list_clipboard_entries",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "command": "list_downloads",
+            "args": {}
+          },
+          {
+            "command": "get_engine_status",
+            "args": {}
+          },
+          {
+            "command": "get_storage_stats",
+            "args": {}
+          },
+          {
+            "command": "get_captured_link",
+            "args": {}
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "clipboard:new",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 13
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "clipboard:changed",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 15
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "url:detected",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 17
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "capture:review",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 19
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "capture:error",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 21
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "download:updated",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 23
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "download:cleared",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 25
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "url:cleared",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 27
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "shortcut:clipboard-search",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 29
+            }
+          },
+          {
+            "command": "tray_ready",
+            "args": {}
+          },
+          {
+            "command": "tray_take_notice",
+            "args": {}
+          },
+          {
+            "command": "take_notes_intent",
+            "args": {}
+          },
+          {
+            "command": "plugin:window|theme",
+            "args": {
+              "label": "main"
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "tack:sync",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 31
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "notes:updated",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 33
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "notes:updated",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 35
+            }
+          },
+          {
+            "command": "get_notes_state",
+            "args": {}
+          },
+          {
+            "command": "tack_snapshot",
+            "args": {}
+          },
+          {
+            "command": "tack_profile",
+            "args": {}
+          },
+          {
+            "command": "tack_sync_snapshot",
+            "args": {}
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "tack:sync",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 37
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "notes:updated",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 39
+            }
+          },
+          {
+            "command": "get_note_editor",
+            "args": {
+              "id": "0",
+              "expectedScope": null
+            }
+          },
+          {
+            "command": "tack_snapshot",
+            "args": {}
+          },
+          {
+            "command": "tack_profile",
+            "args": {}
+          },
+          {
+            "command": "tack_sync_snapshot",
+            "args": {}
+          }
+        ],
+        "unsupported": [],
+        "listenerCount": 20,
+        "pendingBookmarkCommits": 0,
+        "stateSummary": {
+          "sha256": "6ec840b862725895d175f82048df9f2d8bd8c907227356b7ee138d3330392a15",
+          "keys": [
+            "settings",
+            "clipboard",
+            "jobs",
+            "engine",
+            "stagedUrl",
+            "notes"
+          ],
+          "collections": {
+            "clipboard": 2,
+            "jobs": 2,
+            "notes": 1
+          }
+        }
+      },
+      "capture": {
+        "file": "v72-probe-r-long-editor-tail-light@1x-reduced.png",
+        "sha256": "88ae11283849e86be4bec429a3952f783e1c5408f62f3850445071db72aade61",
+        "bytes": 40965,
+        "focusPreserved": true,
+        "stillAnimationPolicy": "disabled only for screenshot readback",
+        "repeatSha256": "88ae11283849e86be4bec429a3952f783e1c5408f62f3850445071db72aade61"
+      }
+    },
+    {
+      "name": "long-sticky-tail",
+      "group": "virtualized-checklists",
+      "theme": "light",
+      "scale": 1,
+      "motion": "reduce",
+      "issues": [],
+      "fixtureSha256": "bc52e395cdcc7e13f9abe4e9cf74c68a5c3a4a96c81515eb3f497769ffdac50b",
+      "appearance": {
+        "theme": "light",
+        "islandTheme": null,
+        "scale": 1,
+        "viewport": {
+          "width": 280,
+          "height": 400
+        }
+      },
+      "axe": {
+        "testEngine": {
+          "name": "axe-core",
+          "version": "4.14.1"
+        },
+        "testRunner": {
+          "name": "axe"
+        },
+        "testEnvironment": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "windowWidth": 280,
+          "windowHeight": 400,
+          "orientationAngle": 0,
+          "orientationType": "landscape-primary"
+        },
+        "timestamp": "2026-11-26T09:00:00.000Z",
+        "url": "http://127.0.0.1:52587/sticky.html",
+        "toolOptions": {
+          "resultTypes": [
+            "violations",
+            "incomplete"
+          ],
+          "reporter": "v1"
+        },
+        "inapplicable": [
+          {
+            "id": "accesskeys"
+          },
+          {
+            "id": "area-alt"
+          },
+          {
+            "id": "aria-braille-equivalent"
+          },
+          {
+            "id": "aria-command-name"
+          },
+          {
+            "id": "aria-dialog-name"
+          },
+          {
+            "id": "aria-input-field-name"
+          },
+          {
+            "id": "aria-meter-name"
+          },
+          {
+            "id": "aria-progressbar-name"
+          },
+          {
+            "id": "aria-tab-name"
+          },
+          {
+            "id": "aria-text"
+          },
+          {
+            "id": "aria-toggle-field-name"
+          },
+          {
+            "id": "aria-tooltip-name"
+          },
+          {
+            "id": "aria-treeitem-name"
+          },
+          {
+            "id": "autocomplete-valid"
+          },
+          {
+            "id": "blink"
+          },
+          {
+            "id": "bypass"
+          },
+          {
+            "id": "definition-list"
+          },
+          {
+            "id": "dlitem"
+          },
+          {
+            "id": "duplicate-id-aria"
+          },
+          {
+            "id": "empty-table-header"
+          },
+          {
+            "id": "frame-focusable-content"
+          },
+          {
+            "id": "frame-tested"
+          },
+          {
+            "id": "frame-title-unique"
+          },
+          {
+            "id": "frame-title"
+          },
+          {
+            "id": "html-xml-lang-mismatch"
+          },
+          {
+            "id": "image-alt"
+          },
+          {
+            "id": "image-redundant-alt"
+          },
+          {
+            "id": "input-button-name"
+          },
+          {
+            "id": "input-image-alt"
+          },
+          {
+            "id": "label-content-name-mismatch"
+          },
+          {
+            "id": "landmark-banner-is-top-level"
+          },
+          {
+            "id": "landmark-contentinfo-is-top-level"
+          },
+          {
+            "id": "link-in-text-block"
+          },
+          {
+            "id": "link-name"
+          },
+          {
+            "id": "list"
+          },
+          {
+            "id": "listitem"
+          },
+          {
+            "id": "marquee"
+          },
+          {
+            "id": "meta-refresh"
+          },
+          {
+            "id": "object-alt"
+          },
+          {
+            "id": "presentation-role-conflict"
+          },
+          {
+            "id": "role-img-alt"
+          },
+          {
+            "id": "scope-attr-valid"
+          },
+          {
+            "id": "select-name"
+          },
+          {
+            "id": "server-side-image-map"
+          },
+          {
+            "id": "skip-link"
+          },
+          {
+            "id": "summary-name"
+          },
+          {
+            "id": "svg-img-alt"
+          },
+          {
+            "id": "table-duplicate-name"
+          },
+          {
+            "id": "td-headers-attr"
+          },
+          {
+            "id": "th-has-data-cells"
+          },
+          {
+            "id": "valid-lang"
+          },
+          {
+            "id": "video-caption"
+          },
+          {
+            "id": "no-autoplay-audio"
+          }
+        ],
+        "passes": [
+          {
+            "id": "aria-allowed-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-allowed-role",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-conditional-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-deprecated-role",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-hidden-body",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-hidden-focus",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-prohibited-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-required-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-required-children",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-required-parent",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-roles",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-valid-attr-value",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "aria-valid-attr",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "avoid-inline-spacing",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "button-name",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "color-contrast",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "document-title",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "empty-heading",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "form-field-multiple-labels",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "heading-order",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "html-has-lang",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "html-lang-valid",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "label-title-only",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "label",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "landmark-main-is-top-level",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "landmark-no-duplicate-banner",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "landmark-no-duplicate-contentinfo",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "landmark-no-duplicate-main",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "landmark-one-main",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "landmark-unique",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "meta-viewport-large",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "meta-viewport",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "nested-interactive",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "page-has-heading-one",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "region",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "scrollable-region-focusable",
+            "impact": null,
+            "nodeCount": 0
+          },
+          {
+            "id": "tabindex",
+            "impact": null,
+            "nodeCount": 0
+          }
+        ],
+        "incomplete": [],
+        "violations": []
+      },
+      "setupCallCount": 12,
+      "keyboard": {
+        "scope": "Keyboard-only traversal of the virtualized widget; common editor/sticky controls are covered by the full surface walks",
+        "logicalItems": 10000,
+        "mountedRows": 9,
+        "homeAndEndReached": true,
+        "tailExitedWithTab": true,
+        "expected": [
+          "First row",
+          "Last row",
+          "List landmark",
+          "Exit control"
+        ],
+        "visited": [
+          {
+            "menu": false,
+            "scope": null,
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(9) > div:nth-of-type(1) > textarea:nth-of-type(1)",
+              "tag": "TEXTAREA",
+              "role": null,
+              "type": null,
+              "label": "Checklist item 10000",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(9) > div:nth-of-type(1) > textarea:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 43,
+                "y": 161,
+                "width": 218,
+                "height": 54,
+                "top": 161,
+                "right": 261,
+                "bottom": 215,
+                "left": 43
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": null,
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(9) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "Remove item 10000",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(9) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 233,
+                "y": 156,
+                "width": 28,
+                "height": 28,
+                "top": 156,
+                "right": 261,
+                "bottom": 184,
+                "left": 233
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": null,
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > button:nth-of-type(1)",
+              "tag": "BUTTON",
+              "role": null,
+              "type": "button",
+              "label": "List item",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > button:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 17,
+                "y": 231,
+                "width": 74.765625,
+                "height": 18,
+                "top": 231,
+                "right": 91.765625,
+                "bottom": 249,
+                "left": 17
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": null,
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > textarea:nth-of-type(1)",
+              "tag": "TEXTAREA",
+              "role": null,
+              "type": null,
+              "label": "Checklist item 1",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > textarea:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 43,
+                "y": 67,
+                "width": 218,
+                "height": 18,
+                "top": 67,
+                "right": 261,
+                "bottom": 85,
+                "left": 43
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": null,
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > input:nth-of-type(1)",
+              "tag": "INPUT",
+              "role": null,
+              "type": "checkbox",
+              "label": "Complete Task 1",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 19,
+                "y": 68,
+                "width": 16,
+                "height": 16,
+                "top": 68,
+                "right": 35,
+                "bottom": 84,
+                "left": 19
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": null,
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2)",
+              "tag": "DIV",
+              "role": "list",
+              "type": null,
+              "label": "Checklist, 10000 items",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 17,
+                "y": 63,
+                "width": 246,
+                "height": 160,
+                "top": 63,
+                "right": 263,
+                "bottom": 223,
+                "left": 17
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          },
+          {
+            "menu": false,
+            "scope": null,
+            "disclosure": false,
+            "active": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(9) > div:nth-of-type(1) > textarea:nth-of-type(1)",
+              "tag": "TEXTAREA",
+              "role": null,
+              "type": null,
+              "label": "Checklist item 10000",
+              "ariaHidden": false
+            },
+            "focusVisible": true,
+            "focusWithin": true,
+            "indicator": {
+              "selector": "html > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(9) > div:nth-of-type(1) > textarea:nth-of-type(1)",
+              "width": 2,
+              "color": "rgb(23, 23, 26)",
+              "style": "solid",
+              "box": {
+                "x": 43,
+                "y": 161,
+                "width": 218,
+                "height": 54,
+                "top": 161,
+                "right": 261,
+                "bottom": 215,
+                "left": 43
+              },
+              "withinViewport": true
+            },
+            "thumbAudit": null
+          }
+        ],
+        "problems": []
+      },
+      "motionAudit": {
+        "preference": true,
+        "declarations": [],
+        "issues": []
+      },
+      "iconLabels": [
+        {
+          "html": "<button type=\"button\" aria-label=\"Unpin window\" title=\"Unpin window\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small is-active\" aria-pressed=\"true\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M8%2011.3333V14.6667'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M6%207.17333C5.99987%207.42139%205",
+          "ariaLabel": "Unpin window",
+          "title": "Unpin window"
+        },
+        {
+          "html": "<button aria-expanded=\"false\" type=\"button\" aria-label=\"Sticky note options\" title=\"Sticky note options\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='icon/ellipsis'%3e%3cpath%20id='Vector'%20d='M8.66667%208C8.66667%208.36819%208.36819%208.66667%208%208.66667C7.63181%208.66667%207.33333%208.36819%207.33333%208C7.33333%207.63181%207.63181%207.33333%208%207.33333C8",
+          "ariaLabel": "Sticky note options",
+          "title": "Sticky note options"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Close sticky note\" title=\"Close sticky note\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M12%204L4%2012'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4%204L12%2012'%20stroke-width='1.16667'%20stroke-linecap='r",
+          "ariaLabel": "Close sticky note",
+          "title": "Close sticky note"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9992\" title=\"Remove item 9992\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M12%204L4%2012'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4%204L12%2012'%20stroke-width='1.16667'%20stroke-linecap='rou",
+          "ariaLabel": "Remove item 9992",
+          "title": "Remove item 9992"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9993\" title=\"Remove item 9993\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M12%204L4%2012'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4%204L12%2012'%20stroke-width='1.16667'%20stroke-linecap='rou",
+          "ariaLabel": "Remove item 9993",
+          "title": "Remove item 9993"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9994\" title=\"Remove item 9994\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M12%204L4%2012'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4%204L12%2012'%20stroke-width='1.16667'%20stroke-linecap='rou",
+          "ariaLabel": "Remove item 9994",
+          "title": "Remove item 9994"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9995\" title=\"Remove item 9995\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M12%204L4%2012'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4%204L12%2012'%20stroke-width='1.16667'%20stroke-linecap='rou",
+          "ariaLabel": "Remove item 9995",
+          "title": "Remove item 9995"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9996\" title=\"Remove item 9996\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M12%204L4%2012'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4%204L12%2012'%20stroke-width='1.16667'%20stroke-linecap='rou",
+          "ariaLabel": "Remove item 9996",
+          "title": "Remove item 9996"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9997\" title=\"Remove item 9997\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M12%204L4%2012'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4%204L12%2012'%20stroke-width='1.16667'%20stroke-linecap='rou",
+          "ariaLabel": "Remove item 9997",
+          "title": "Remove item 9997"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9998\" title=\"Remove item 9998\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M12%204L4%2012'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4%204L12%2012'%20stroke-width='1.16667'%20stroke-linecap='rou",
+          "ariaLabel": "Remove item 9998",
+          "title": "Remove item 9998"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 9999\" title=\"Remove item 9999\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M12%204L4%2012'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4%204L12%2012'%20stroke-width='1.16667'%20stroke-linecap='rou",
+          "ariaLabel": "Remove item 9999",
+          "title": "Remove item 9999"
+        },
+        {
+          "html": "<button type=\"button\" aria-label=\"Remove item 10000\" title=\"Remove item 10000\" class=\"n-icon-button n-icon-button--ghost n-icon-button--small\"><span aria-hidden=\"true\" class=\"n-asset\" style=\"width: 16px; height: 16px; --asset: url(&quot;data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M12%204L4%2012'%20stroke-width='1.16667'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M4%204L12%2012'%20stroke-width='1.16667'%20stroke-linecap='r",
+          "ariaLabel": "Remove item 10000",
+          "title": "Remove item 10000"
+        }
+      ],
+      "ipc": {
+        "calls": [
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "nabbit://theme-preference",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 1
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "notes:updated",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 3
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "tack:sync",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 5
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "sticky:profile",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 7
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "sticky:close-requested",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 9
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "sticky:placement-error",
+              "target": {
+                "kind": "Any"
+              },
+              "handler": 11
+            }
+          },
+          {
+            "command": "plugin:event|listen",
+            "args": {
+              "event": "tauri://theme-changed",
+              "target": {
+                "kind": "Window",
+                "label": "sticky-fixture"
+              },
+              "handler": 13
+            }
+          },
+          {
+            "command": "sticky_snapshot",
+            "args": {}
+          },
+          {
+            "command": "tack_sync_snapshot",
+            "args": {}
+          },
+          {
+            "command": "plugin:window|theme",
+            "args": {
+              "label": "sticky-fixture"
+            }
+          },
+          {
+            "command": "sticky_ready",
+            "args": {
+              "instance": "fixture-window",
+              "height": 290
+            }
+          },
+          {
+            "command": "sticky_clear_checkpoint",
+            "args": {
+              "instance": "fixture-window",
+              "sequence": 1
+            }
+          },
+          {
+            "command": "sticky_clear_checkpoint",
+            "args": {
+              "instance": "fixture-window",
+              "sequence": 1
+            }
+          },
+          {
+            "command": "sticky_clear_checkpoint",
+            "args": {
+              "instance": "fixture-window",
+              "sequence": 1
+            }
+          },
+          {
+            "command": "sticky_clear_checkpoint",
+            "args": {
+              "instance": "fixture-window",
+              "sequence": 1
+            }
+          }
+        ],
+        "unsupported": [],
+        "listenerCount": 7,
+        "pendingBookmarkCommits": 0,
+        "stateSummary": {
+          "sha256": "6ec840b862725895d175f82048df9f2d8bd8c907227356b7ee138d3330392a15",
+          "keys": [
+            "settings",
+            "clipboard",
+            "jobs",
+            "engine",
+            "stagedUrl",
+            "notes"
+          ],
+          "collections": {
+            "clipboard": 2,
+            "jobs": 2,
+            "notes": 1
+          }
+        }
+      },
+      "capture": {
+        "file": "v72-probe-r-long-sticky-tail-light@1x-reduced.png",
+        "sha256": "a24ab9d20dadc3780c04d1cd69021234c2d4993ea1e33674af57618d0af475a0",
+        "bytes": 14674,
+        "focusPreserved": true,
+        "stillAnimationPolicy": "disabled only for screenshot readback",
+        "repeatSha256": "a24ab9d20dadc3780c04d1cd69021234c2d4993ea1e33674af57618d0af475a0"
+      }
+    }
+  ],
+  "passed": true,
+  "originalReport": {
+    "archive": "v72-probe-r-accessibility.json.gz",
+    "originalFile": "v72-probe-r-accessibility.json",
+    "sha256": "a26a26db965318fdd657522364cf2ffbed881a15dac6f78c763fca8ffd0189de",
+    "bytes": 141530,
+    "gzipSha256": "0862951c6048d2d77f365b41d5f8f3c5634005f12d650ad52a91eb4e2ff69879",
+    "gzipBytes": 15214,
+    "losslessReadbackVerified": true
+  }
+}

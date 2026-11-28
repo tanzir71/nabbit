@@ -57,10 +57,28 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
     [over, setOver] = useState<DropZone | null>(null),
     [notice, setNotice] = useState("");
   const [dropRejection, setDropRejection] = useState<IslandMode | null>(null);
+  const noticeReturn = useRef<IslandMode | null>(null),
+    noticeKeyboard = useRef(false),
+    noticeRestoreFocus = useRef(false);
   useEffect(() => {
-    if (["idle", "live", "hidden", "faded"].includes(model.state)) setDropRejection(null);
+    if (["idle", "live", "hidden", "faded"].includes(model.state)) {
+      setDropRejection(null);
+      setNotice("");
+      noticeReturn.current = null;
+    }
   }, [model.state]);
-  const fail = useCallback((reason: unknown) => setNotice(String(reason)), []);
+  const fail = useCallback(
+    (reason: unknown) => {
+      noticeReturn.current ??= store.getState().state;
+      const active = document.activeElement;
+      noticeKeyboard.current = Boolean(
+        host.current?.contains(active) && active?.matches(":focus-visible"),
+      );
+      setNotice(String(reason));
+      store.getState().dispatch({ type: "present", state: "expanded" });
+    },
+    [store],
+  );
   useEffect(() => {
     if (pill.current) return connectMediaInput(pill.current, store, fail);
   }, [store, fail]);
@@ -77,6 +95,18 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
   const keyboard = useRef<ReturnType<typeof connectIslandKeyboard>>();
   const keyboardRequest = useRef(-1);
   const keyboardEntered = useRef(false);
+  useLayoutEffect(() => {
+    if (notice && noticeKeyboard.current) keyboard.current?.focus(".island-notice button");
+    if (!notice && noticeRestoreFocus.current) {
+      noticeRestoreFocus.current = false;
+      if (model.state === "expanded" || model.state === "peek")
+        keyboard.current?.focus(
+          model.state === "expanded"
+            ? `[data-island-tab="${model.tab}"]`
+            : ".island-peek-content button",
+        );
+    }
+  }, [notice, model.state, model.tab]);
   useEffect(() => {
     if (!host.current) return;
     keyboard.current = connectIslandKeyboard(host.current, store, {
@@ -593,15 +623,17 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
       ? 168
       : 112;
   const showingDropRejection = model.state === "expanded" && dropRejection !== null;
-  const width = showingDropRejection
-    ? 400
-    : compact
-      ? primaryWidth + (model.bubble ? 38 : 0)
-      : model.state === "peek"
-        ? 400
-        : model.state === "drop"
-          ? 640
-          : 680;
+  const showingNotice = model.state === "expanded" && notice !== "";
+  const width =
+    showingDropRejection || showingNotice
+      ? 400
+      : compact
+        ? primaryWidth + (model.bubble ? 38 : 0)
+        : model.state === "peek"
+          ? 400
+          : model.state === "drop"
+            ? 640
+            : 680;
   const targetHeight = compact
     ? model.primary
       ? 32
@@ -675,7 +707,28 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
           className={`island-content island-content--${visualState}`}
           style={{ width }}
         >
-          {showingDropRejection ? (
+          {showingNotice ? (
+            <div className="island-drop-rejection island-notice">
+              <div role="alert">
+                <h1 className="island-sr-only">Action could not be completed</h1>
+                <h2>Couldn't complete that action</h2>
+                <p className="island-muted">{notice}</p>
+              </div>
+              <MiniButton
+                onClick={() => {
+                  const restore = noticeReturn.current;
+                  noticeRestoreFocus.current = Boolean(
+                    document.activeElement?.matches(":focus-visible"),
+                  );
+                  noticeReturn.current = null;
+                  setNotice("");
+                  if (restore) dispatch({ type: "present", state: restore });
+                }}
+              >
+                Dismiss
+              </MiniButton>
+            </div>
+          ) : showingDropRejection ? (
             <div className="island-drop-rejection">
               <h1 className="island-sr-only">Drop could not be used</h1>
               <div role="alert">
@@ -725,11 +778,6 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
         </div>
         <div ref={outgoing} className="island-outgoing" aria-hidden="true" />
       </div>
-      {notice && (
-        <button className="island-notice" role="alert" onClick={() => setNotice("")}>
-          {notice}
-        </button>
-      )}
     </main>
   );
 }

@@ -114,6 +114,7 @@ export function IslandNotes({
           </div>
           {!!recent.length && (
             <div className="island-recent-notes" role="group" aria-label="Recent notes">
+              <h2 className="island-sr-only">Recent notes</h2>
               {recent.map((note) => {
                 const c = note.value,
                   disabled = readOnly || busy.includes(c.id);

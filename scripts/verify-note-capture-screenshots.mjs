@@ -1,3 +1,4 @@
+import { isMain } from "./screenshots/cli.mjs";
 import assert from "node:assert/strict";
 import process from "node:process";
 import { readFile } from "node:fs/promises";
@@ -43,7 +44,7 @@ const modes = [
   "tray-checklist",
   "tray-narrow",
 ];
-const cases = modes.map((mode) => {
+export const cases = modes.map((mode) => {
   const island = mode.startsWith("island-");
   return {
     name: mode,
@@ -335,11 +336,13 @@ async function audit(page, mode) {
     hotkeyFixture: mode.startsWith("island-"),
   };
 }
-const report = await captureSuite(
-  root,
-  { milestone: "M9", prefix: process.argv[2] ?? "v46-capture", suite: "all", repeatCheck: true },
-  cases,
-);
-globalThis.console.log(
-  `Verified ${report.captures.length} capture screenshots with exact repeats, original asset geometry, bundled fonts and default axe.`,
-);
+if (isMain(import.meta.url)) {
+  const report = await captureSuite(
+    root,
+    { milestone: "M9", prefix: process.argv[2] ?? "v46-capture", suite: "all", repeatCheck: true },
+    cases,
+  );
+  globalThis.console.log(
+    `Verified ${report.captures.length} capture screenshots with exact repeats, original asset geometry, bundled fonts and default axe.`,
+  );
+}

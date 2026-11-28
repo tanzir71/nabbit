@@ -50,6 +50,25 @@ const job = (id: string, status: DownloadJob["status"]): DownloadJob => ({
       : null,
 });
 let jobs: DownloadJob[];
+it("navigates the island queue menu with keys and returns focus after a job action", async () => {
+  render(<DownloadQueue island />);
+  const row = screen.getByRole("article", { name: "Video run, running" });
+  row.focus();
+  fireEvent.keyDown(row, { key: "F10", shiftKey: true });
+  const pause = await screen.findByRole("menuitem", { name: "Pause" });
+  await waitFor(() => expect(pause).toHaveFocus());
+  fireEvent.keyDown(pause, { key: "ArrowDown" });
+  expect(screen.getByRole("menuitem", { name: "Cancel" })).toHaveFocus();
+  fireEvent.keyDown(document.activeElement!, { key: "End" });
+  expect(screen.getByRole("menuitem", { name: "Close menu" })).toHaveFocus();
+  fireEvent.keyDown(document.activeElement!, { key: "p" });
+  expect(pause).toHaveFocus();
+  fireEvent.click(pause);
+  await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
+  await waitFor(() => expect(api.pauseDownload).toHaveBeenCalledWith("run"));
+  expect(row).toHaveFocus();
+  expect(screen.getByRole("article", { name: "Video run, paused" })).toBe(row);
+});
 beforeEach(async () => {
   jobs = [job("run", "running"), job("done", "completed"), job("failed", "failed")];
   const settings = await api.getSettings();

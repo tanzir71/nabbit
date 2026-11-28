@@ -152,6 +152,10 @@ html[data-surface="sticky"] #root {
 .sticky-card .n-check-row:focus-within > .n-icon-button {
   opacity: 1;
 }
+.sticky-card .n-check-row > .n-icon-button:focus-visible {
+  opacity: 1;
+  transition: none;
+}
 .sticky-card .n-checklist-virtual .n-check-row > .n-icon-button {
   right: 0;
 }

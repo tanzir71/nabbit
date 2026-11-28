@@ -95,6 +95,7 @@ export default function ExpandedShell({
   }, [model.tab, searchOpen]);
   return (
     <div className="island-expanded-content">
+      {!searchOpen && <h1 className="island-sr-only">{labels[model.tab]}</h1>}
       <nav className="island-tabbar" aria-label="Island modules">
         {tabs.map((tab, index) => (
           <Tab
