@@ -21,6 +21,147 @@ afterEach(() => {
     Reflect.deleteProperty(globalThis, key);
   localStorage.clear();
 });
+it.each(["idle", "peek", "expanded"] as const)(
+  "keeps unsupported native drops visible from %s, restores on dismissal and creates no work",
+  async (initial) => {
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    Object.defineProperty(document, "fonts", {
+      configurable: true,
+      value: { ready: Promise.resolve(), load: vi.fn().mockResolvedValue([]) },
+    });
+    Object.defineProperty(Element.prototype, "getAnimations", {
+      configurable: true,
+      value: () => [],
+    });
+    Object.defineProperty(document, "elementFromPoint", { configurable: true, value: () => null });
+    const snapshot = {
+      revision: 1,
+      preferences: {
+        order: activityOrder,
+        disabled: [],
+        showAlertsOverFullscreen: false,
+        focusMode: false,
+        hiddenUntilMs: null,
+      },
+      syncState: "localOnly",
+      views: [
+        {
+          label: "island",
+          gate: "visible",
+          fullscreen: false,
+          userHidden: false,
+          focusMode: false,
+          primary:
+            initial === "peek"
+              ? {
+                  id: "download:owned",
+                  category: "download",
+                  alert: false,
+                  bubbleOnly: false,
+                  event: {
+                    kind: "downloadProgress",
+                    jobId: "owned",
+                    title: "Owned download",
+                    percent: 38,
+                    speed: null,
+                    eta: null,
+                  },
+                }
+              : null,
+          bubble: null,
+          queue: [],
+        },
+      ],
+    };
+    installMockIpc({
+      label: "island",
+      theme: "dark",
+      data: fixtureData("island-idle"),
+      responses: {
+        get_activity_snapshot: snapshot,
+        get_island_surface: {
+          label: "island",
+          generation: 1,
+          state: initial,
+          owner: initial === "idle" ? "native" : "webview",
+          shape: "island",
+          reducedMotion: true,
+          width: 112,
+          height: 26,
+          snapshot,
+        },
+      },
+    });
+    const store = createIslandStore("island");
+    const app = render(<IslandApp suppliedStore={store} />);
+    const fixture = (
+      globalThis as unknown as {
+        __NABBIT_CAPTURE__: {
+          emit: (event: string, payload: unknown) => void;
+          snapshot: () => { calls: Array<{ command: string }>; unsupported: string[] };
+        };
+      }
+    ).__NABBIT_CAPTURE__;
+    await waitFor(() => expect(store.getState().state).toBe(initial), { timeout: 10000 });
+    const emit = async (kind: string) => {
+      await act(async () => {
+        fixture.emit("nabbit://native-drop", {
+          kind,
+          payload: { files: [], text: null },
+          x: 0,
+          y: 0,
+          shift: false,
+          ctrl: false,
+        });
+        await Promise.resolve();
+      });
+    };
+    await emit("enter");
+    await waitFor(() => expect(store.getState().state).toBe("drop"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Can't use this here");
+    await emit("leave");
+    await waitFor(() => expect(store.getState().state).toBe(initial));
+    await emit("enter");
+    await emit("drop");
+    await waitFor(() => expect(store.getState().state).toBe("expanded"));
+    expect(app.container.querySelector(".island-morph [role='alert']")).toHaveTextContent(
+      "Can't use this here",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+    await waitFor(() => expect(store.getState().state).toBe(initial));
+    expect(app.container.querySelector(".island-morph > .island-content .island-drop-rejection")).toBeNull();
+    // A synthetic browser format follows the same rejection path.
+    fireEvent.drop(screen.getByRole("main"), {
+      dataTransfer: { types: ["application/x-owned-unsupported"], files: [], getData: () => "" },
+    });
+    await waitFor(() => expect(store.getState().state).toBe("expanded"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Can't use this here");
+    act(() => store.getState().dispatch({ type: "escape" }));
+    await waitFor(() =>
+      expect(app.container.querySelector(".island-morph > .island-content .island-drop-rejection")).toBeNull(),
+    );
+    act(() => store.getState().dispatch({ type: "open" }));
+    await waitFor(() => expect(store.getState().state).toBe("expanded"));
+    expect(app.container.querySelector(".island-morph > .island-content .island-drop-rejection")).toBeNull();
+    expect(
+      fixture
+        .snapshot()
+        .calls.filter(({ command }) =>
+          /^(start_download|island_review_url|island_stage_drop|files_execute|tool_submit)/.test(
+            command,
+          ),
+        ),
+    ).toEqual([]);
+    expect(fixture.snapshot().unsupported).toEqual([]);
+  },
+);
 it("does not close an opening native Peek when the activity snapshot initializes first", async () => {
   vi.stubGlobal(
     "ResizeObserver",

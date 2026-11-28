@@ -38,7 +38,7 @@ function Request($fields=@{}){
   };throw "Native request timed out. Logs: $trial"
 }
 function Command($fields=@{}){(Request $fields).snapshot}
-function WaitMode($mode,$label='island'){for($i=0;$i -lt 60;$i++){$snapshot=Command;if(($snapshot.visibility|Where-Object label -eq $label).mode -eq $mode){return $snapshot};Start-Sleep -Milliseconds 50};throw ('Visibility timeout: '+($snapshot.visibility|ConvertTo-Json -Depth 5))}
+function WaitMode($mode,$label='island'){for($i=0;$i -lt 60;$i++){$snapshot=Command;$inputInfo=$snapshot.input|Where-Object label -eq $label;$settled=$inputInfo -and $inputInfo.interactive -eq $inputInfo.decision.interactive -and ($mode -eq 'visible' -or -not $inputInfo.interactive);if(($snapshot.visibility|Where-Object label -eq $label).mode -eq $mode -and $settled){return $snapshot};Start-Sleep -Milliseconds 50};throw ('Visibility/input timeout: '+($snapshot|ConvertTo-Json -Depth 6))}
 function Cursor($placement,[double]$x,[double]$y){$path=$env:NABBIT_ACCEPTANCE_CURSOR;WriteJson "$path.tmp" @{x=($placement.bounds.x+$x*$placement.renderScale);y=($placement.bounds.y+$y*$placement.renderScale);leftDown=$false};Move-Item -LiteralPath "$path.tmp" -Destination $path -Force}
 function Check($snapshot){foreach($hostInfo in $snapshot.hosts){$handle=[IntPtr][long]$hostInfo.hwnd;$inputInfo=$snapshot.input|Where-Object label -eq $hostInfo.placement.label;$visibility=$snapshot.visibility|Where-Object label -eq $hostInfo.placement.label
   Assert ([IslandVisibilityProbe]::IsWindowVisible($handle)) 'Opacity must never hide the HWND';$flags=[IslandVisibilityProbe]::Flags($handle,-20).ToInt64()

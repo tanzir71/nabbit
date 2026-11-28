@@ -576,29 +576,7 @@ impl Database {
             .conn
             .lock()
             .map_err(|_| msg("database lock poisoned"))?;
-        conn.execute(
-            "UPDATE downloads
-             SET title = ?2, thumbnail = ?3, status = ?4, progress = ?5, speed = ?6, eta = ?7,
-                 output_path = ?8, error = ?9, quality = ?10, playlist_mode = ?11, playlist_range = ?12, updated_at = ?13, options_json = ?14
-             WHERE id = ?1",
-            params![
-                job.id,
-                job.title,
-                job.thumbnail,
-                job.status,
-                job.progress,
-                job.speed,
-                job.eta,
-                job.output_path,
-                job.error,
-                job.quality,
-                job.playlist_mode,
-                job.playlist_range,
-                job.updated_at.to_rfc3339(),
-                job.options.as_ref().map(serde_json::to_string).transpose()?
-            ],
-        )?;
-        Ok(())
+        write_download_job(&conn, job)
     }
 
     pub fn list_downloads(&self) -> Result<Vec<DownloadJob>> {
@@ -724,6 +702,32 @@ fn row_to_clipboard_entry(row: &rusqlite::Row<'_>) -> rusqlite::Result<Clipboard
         last_used_at: parse_dt(row.get(8)?)?,
         blob_path: row.get(9)?,
     })
+}
+
+fn write_download_job(conn: &Connection, job: &DownloadJob) -> Result<()> {
+    conn.execute(
+            "UPDATE downloads
+             SET title = ?2, thumbnail = ?3, status = ?4, progress = ?5, speed = ?6, eta = ?7,
+                 output_path = ?8, error = ?9, quality = ?10, playlist_mode = ?11, playlist_range = ?12, updated_at = ?13, options_json = ?14
+             WHERE id = ?1",
+            params![
+                job.id,
+                job.title,
+                job.thumbnail,
+                job.status,
+                job.progress,
+                job.speed,
+                job.eta,
+                job.output_path,
+                job.error,
+                job.quality,
+                job.playlist_mode,
+                job.playlist_range,
+                job.updated_at.to_rfc3339(),
+                job.options.as_ref().map(serde_json::to_string).transpose()?
+            ],
+        )?;
+    Ok(())
 }
 
 fn row_to_download_job(row: &rusqlite::Row<'_>) -> rusqlite::Result<DownloadJob> {

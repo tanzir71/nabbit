@@ -79,7 +79,9 @@ export function CompactContent({
       return (
         <>
           <ProgressRing value={e.percent} size={18} label="Progress" />
-          <span className="island-ellipsis island-muted">{activityTitle(item)}</span>
+          <span className="island-ellipsis island-muted" title={activityTitle(item)}>
+            {activityTitle(item)}
+          </span>
           <span className="island-mono">{percent(e.percent)}%</span>
         </>
       );
@@ -122,7 +124,7 @@ export function CompactContent({
         <>
           <h1 className="island-sr-only">Focus timer</h1>
           {icon("iconTimer")}
-          <span className="island-ellipsis island-muted">
+          <span className="island-ellipsis island-muted" title={activityTitle(item)}>
             {e.kind === "timerPaused"
               ? "Paused"
               : e.kind === "timerTick"
@@ -184,7 +186,9 @@ export function CompactContent({
         <>
           {icon("iconCircleCheck")}
           <strong>Saved</strong>
-          <span className="island-ellipsis island-muted">{basename(e.path)}</span>
+          <span className="island-ellipsis island-muted" title={e.path}>
+            {basename(e.path)}
+          </span>
           {button("Open", "open")}
         </>
       );
@@ -192,7 +196,7 @@ export function CompactContent({
       return (
         <>
           {icon("iconTriangleAlert")}
-          <span className="island-ellipsis">
+          <span className="island-ellipsis" title={activityTitle(item)}>
             {e.jobId === "engine-health" ? "Download engine needs an update" : activityTitle(item)}
           </span>
           <MiniButton onClick={() => invoke("review")}>{icon("iconWrench")}Fix</MiniButton>
@@ -203,7 +207,7 @@ export function CompactContent({
       return (
         <>
           {icon("iconStickyNote")}
-          <span className="island-ellipsis">
+          <span className="island-ellipsis" title={activityTitle(item)}>
             {e.kind === "noteSaved" ? activityTitle(item) : `Saved ${e.title}`}
           </span>
           {icon("iconCheck")}
@@ -213,7 +217,9 @@ export function CompactContent({
       return (
         <>
           {icon("iconFolderInput")}
-          <strong className="island-ellipsis">{activityTitle(item)}</strong>
+          <strong className="island-ellipsis" title={activityTitle(item)}>
+            {activityTitle(item)}
+          </strong>
           <span className="island-mono island-muted">
             {e.count} {e.count === 1 ? "file" : "files"}
           </span>
@@ -224,7 +230,7 @@ export function CompactContent({
       return (
         <>
           {icon("iconFileVideo")}
-          <span className="island-mono island-ellipsis">
+          <span className="island-mono island-ellipsis" title={e.path}>
             {basename(e.path)} {bytes(e.beforeBytes)} → {bytes(e.afterBytes)}
           </span>
           <span className="island-muted">{e.note}</span>
@@ -232,7 +238,11 @@ export function CompactContent({
         </>
       );
     default:
-      return <span className={`island-ellipsis island-${kind}`}>{activityTitle(item)}</span>;
+      return (
+        <span className={`island-ellipsis island-${kind}`} title={activityTitle(item)}>
+          {activityTitle(item)}
+        </span>
+      );
   }
 }
 export function BubbleContent({ item }: { item: ActivityItem }) {

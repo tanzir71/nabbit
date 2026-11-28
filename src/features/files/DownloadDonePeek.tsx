@@ -59,7 +59,9 @@ export default function DownloadDonePeek({
           {info ? ` · ${bytes(info.bytes)}` : ""}
         </span>
       </div>
-      <div className="island-result-name">{basename(location)}</div>
+      <div className="island-result-name" title={location}>
+        {basename(location)}
+      </div>
       <div className="island-row">
         {tool && (
           <MiniButton

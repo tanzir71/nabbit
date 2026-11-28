@@ -1,0 +1,167 @@
+{
+  "milestone": "M12",
+  "prefix": "v71-harness-b-failure-probe",
+  "complete": false,
+  "error": "Error: runtime-failure (light@1x): runtime-failure has runtime/network failures\n+ actual - expected\n\n+ [\n+   'Console error: Intentional screenshot-harness failure fixture',\n+   'Unexpected network: GET https://example.invalid/blocked-by-harness',\n+   'Failed request: https://example.invalid/blocked-by-harness',\n+   'Console error: Failed to load resource: net::ERR_FAILED'\n+ ]\n- []\n",
+  "captures": [
+    {
+      "file": "v71-harness-b-failure-probe-island-idle-light@1x.png",
+      "scenario": "island-idle",
+      "entry": "island.html",
+      "figmaNode": "7:2",
+      "theme": "light",
+      "resolvedTheme": "dark",
+      "scale": 1,
+      "viewport": {
+        "width": 720,
+        "height": 460
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 720,
+        "height": 460
+      },
+      "width": 720,
+      "height": 460,
+      "bytes": 4216,
+      "sha256": "5d4fa97cd1e3b4e727fa18ca8f257ebb8f7d8acfb877da201b7c0416c750ff7f",
+      "repeatMatches": false,
+      "caret": "hide",
+      "font": null,
+      "fixtureSha256": "64d4f98d71eacadc70c7ce3eb5d59dd8222bece1b36956c7685edb2fda980416",
+      "assertions": null,
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://settings-changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://island-visibility",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://island",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://island-surface",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://native-drop",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://drag-enter",
+            "target": {
+              "kind": "WebviewWindow",
+              "label": "island"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "get_island_snapshot",
+          "args": {}
+        },
+        {
+          "command": "get_activity_snapshot",
+          "args": {}
+        },
+        {
+          "command": "get_island_surface",
+          "args": {}
+        },
+        {
+          "command": "get_activity_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://drag-over",
+            "target": {
+              "kind": "WebviewWindow",
+              "label": "island"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://drag-drop",
+            "target": {
+              "kind": "WebviewWindow",
+              "label": "island"
+            },
+            "handler": 15
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://drag-leave",
+            "target": {
+              "kind": "WebviewWindow",
+              "label": "island"
+            },
+            "handler": 17
+          }
+        },
+        {
+          "command": "island_set_hitrect",
+          "args": {
+            "rect": {
+              "x": 296,
+              "y": -2,
+              "w": 128,
+              "h": 42
+            }
+          }
+        },
+        {
+          "command": "island_surface_ack",
+          "args": {
+            "generation": 0
+          }
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    }
+  ]
+}

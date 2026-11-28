@@ -816,7 +816,7 @@ Commit after every task (§0.1). Lines marked **MILESTONE** are tasks of their o
 - [x] **MILESTONE M11 — Modes, tray and settings.**
 
 ### Phase V7 — Hardening and wrap-up
-- [ ] V7.1 Edge cases (§12) covered by automated tests; anything that cannot be automated goes under `## v2 Not automated`.
+- [x] V7.1 Edge cases (§12) covered by automated tests; anything that cannot be automated goes under `## v2 Not automated`.
 - [ ] V7.2 Accessibility, automated: Playwright keyboard-only walk of every surface in the preview, axe scans in light and dark with no serious or critical issues, visible focus rings in screenshots, `aria-label`s on every icon button, reduced-motion variant.
 - [ ] V7.3 Performance: idle budget re-measured on the release build; popover webview destroyed after idle.
 - [ ] V7.4 Packaging: build unsigned local MSI/NSIS for x64 with all three sidecars (`npm run tauri -- build`), and ARM64 too if the `aarch64-pc-windows-msvc` target is already installed or installs without admin rights. Deep-link registration lives in the bundle config. Do not run signed release builds, install the packages, publish releases or create tags.

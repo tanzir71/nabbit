@@ -2,7 +2,9 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Badge } from "./Badge";
 import { DesignIcon } from "./DesignIcon";
-export type NoteColor = "default" | "blue" | "purple" | "green" | "pink" | "gray";
+import { ChecklistRows } from "./ChecklistRows";
+import { noteColor } from "../lib/noteColor";
+export type { NoteColor } from "../lib/noteColor";
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -19,7 +21,7 @@ type Content =
     };
 type NoteCardProps = Content & {
   title: string;
-  color?: NoteColor;
+  color?: string;
   label?: string;
   labels?: readonly string[];
   reference?: string;
@@ -34,6 +36,7 @@ type NoteCardProps = Content & {
   bodyEditor?: ReactNode;
   itemEditor?: (item: ChecklistItem, index: number) => ReactNode;
   trailing?: ReactNode;
+  revealItemId?: string;
 };
 export function NoteCard(props: NoteCardProps) {
   const {
@@ -54,13 +57,13 @@ export function NoteCard(props: NoteCardProps) {
       style={style}
       aria-label={title}
       className={cn("n-note-card", className)}
-      data-color={color}
+      data-color={noteColor(color)}
       data-kind={props.kind}
     >
       {props.titleEditor ? (
         <div className="n-note-title">{props.titleEditor}</div>
       ) : (
-        <h3 className="n-note-title">
+        <h3 className="n-note-title" dir="auto">
           {onOpen ? (
             <button type="button" className="n-note-open" onClick={onOpen}>
               {props.titlePrefix}
@@ -74,7 +77,12 @@ export function NoteCard(props: NoteCardProps) {
           )}
         </h3>
       )}
-      {props.bodyEditor ?? (props.kind === "note" && <p className="n-note-body">{props.body}</p>)}
+      {props.bodyEditor ??
+        (props.kind === "note" && (
+          <p className="n-note-body" dir="auto">
+            {props.body}
+          </p>
+        ))}
       {props.kind === "bookmark" && (
         <p className="n-note-url" title={props.url}>
           {props.url
@@ -93,31 +101,40 @@ export function NoteCard(props: NoteCardProps) {
             ))}
         </p>
       )}
-      {(props.kind === "checklist" || props.kind === "task") &&
-        props.items.map((item, index) => {
-          const Row = props.itemEditor ? "div" : "label";
-          return (
-            <Row key={item.id} className={cn("n-check-row", item.checked && "is-checked")}>
-              <span className="n-check-control">
-                <input
-                  type="checkbox"
-                  checked={item.checked}
-                  aria-label={
-                    props.itemEditor ? `Complete ${item.text || `item ${index + 1}`}` : undefined
-                  }
-                  disabled={item.disabled || !props.onItemChange}
-                  onChange={(event) => props.onItemChange?.(item.id, event.target.checked)}
-                />
-                <span className="n-check-box">
-                  {props.checkIcon
-                    ? props.checkIcon(item.checked)
-                    : item.checked && <DesignIcon name="check" />}
+      {(props.kind === "checklist" || props.kind === "task") && (
+        <ChecklistRows
+          items={props.items}
+          revealItemId={props.revealItemId}
+          render={(item, index) => {
+            const Row = props.itemEditor ? "div" : "label";
+            return (
+              <Row key={item.id} className={cn("n-check-row", item.checked && "is-checked")}>
+                <span className="n-check-control">
+                  <input
+                    type="checkbox"
+                    checked={item.checked}
+                    aria-label={
+                      props.itemEditor ? `Complete ${item.text || `item ${index + 1}`}` : undefined
+                    }
+                    disabled={item.disabled || !props.onItemChange}
+                    onChange={(event) => props.onItemChange?.(item.id, event.target.checked)}
+                  />
+                  <span className="n-check-box">
+                    {props.checkIcon
+                      ? props.checkIcon(item.checked)
+                      : item.checked && <DesignIcon name="check" />}
+                  </span>
                 </span>
-              </span>
-              {props.itemEditor ? props.itemEditor(item, index) : <span>{item.text}</span>}
-            </Row>
-          );
-        })}
+                {props.itemEditor ? (
+                  props.itemEditor(item, index)
+                ) : (
+                  <span dir="auto">{item.text}</span>
+                )}
+              </Row>
+            );
+          }}
+        />
+      )}
       {props.trailing}
       {(labels.length > 0 || reference || status) && (
         <div className="n-note-meta">

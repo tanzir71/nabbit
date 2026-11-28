@@ -280,6 +280,177 @@ fn enqueue_and_remember_are_atomic_and_invalid_options_leave_no_rows() {
     cleanup(dir);
 }
 #[test]
+fn concurrent_enqueues_across_connections_accept_one_normalized_link_and_options() {
+    use std::sync::{Arc, Barrier};
+    let dir = directory();
+    let db = Database::open(&dir).unwrap();
+    let connections: Vec<_> = (0..6).map(|_| Database::open(&dir).unwrap()).collect();
+    let barrier = Arc::new(Barrier::new(connections.len()));
+    let workers: Vec<_> = connections
+        .into_iter()
+        .enumerate()
+        .map(|(index, db)| {
+            let barrier = barrier.clone();
+            std::thread::spawn(move || {
+                let mut job = job(
+                    &format!("concurrent-{index}"),
+                    Some(DownloadOptions {
+                        format: Format::Mp3,
+                        height: Some(if index % 2 == 0 { 720 } else { 1080 }),
+                        ..Default::default()
+                    }),
+                );
+                if index % 2 == 0 {
+                    job.url = "https://youtu.be/fixture?t=44".into();
+                }
+                barrier.wait();
+                db.enqueue_download_batch(std::slice::from_ref(&job), true, &job.url)
+            })
+        })
+        .collect();
+    let results: Vec<_> = workers
+        .into_iter()
+        .map(|worker| worker.join().unwrap())
+        .collect();
+    assert_eq!(results.iter().filter(|r| r.is_ok()).count(), 1);
+    assert!(results
+        .into_iter()
+        .filter_map(Result::err)
+        .all(|e| e.to_string().contains("already in the queue")));
+    assert_eq!(db.list_downloads().unwrap().len(), 1);
+    assert_eq!(
+        db.download_preset("https://youtube.com/other", "best")
+            .unwrap()
+            .options
+            .format,
+        Format::Mp3
+    );
+    drop(db);
+    cleanup(dir);
+}
+#[test]
+fn a_duplicate_in_a_playlist_batch_rolls_back_new_rows_and_the_remembered_preset() {
+    let dir = directory();
+    let db = Database::open(&dir).unwrap();
+    let existing = job("existing", Some(Default::default()));
+    db.enqueue_download_batch(std::slice::from_ref(&existing), false, &existing.url)
+        .unwrap();
+    db.remember_download_preset(
+        &existing.url,
+        &DownloadOptions {
+            format: Format::M4a,
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    let mut new = job("new", Some(Default::default()));
+    new.url = "https://www.youtube.com/watch?v=new".into();
+    let duplicate = job("duplicate", Some(Default::default()));
+    assert!(db
+        .enqueue_download_batch(&[new, duplicate], true, &existing.url)
+        .unwrap_err()
+        .to_string()
+        .contains("already in the queue"));
+    assert_eq!(db.list_downloads().unwrap().len(), 1);
+    assert_eq!(
+        db.download_preset(&existing.url, "best")
+            .unwrap()
+            .options
+            .format,
+        Format::M4a
+    );
+    let mut fresh = job("fresh", Some(Default::default()));
+    fresh.url = "https://example.invalid/fresh".into();
+    let mut same = fresh.clone();
+    same.id = "same-batch".into();
+    assert!(db
+        .enqueue_download_batch(&[fresh, same], false, &existing.url)
+        .is_err());
+    assert_eq!(db.list_downloads().unwrap().len(), 1);
+    drop(db);
+    cleanup(dir);
+}
+#[test]
+fn requeue_excludes_itself_but_rejects_colliding_recovery_options_without_losing_the_old_job() {
+    let dir = directory();
+    let db = Database::open(&dir).unwrap();
+    let original = job("first", Some(Default::default()));
+    let mut other = job(
+        "other",
+        Some(DownloadOptions {
+            height: Some(720),
+            ..Default::default()
+        }),
+    );
+    db.enqueue_download_batch(&[original.clone(), other.clone()], false, &original.url)
+        .unwrap();
+    other.status = "failed".into();
+    other.error = Some("No space left on device".into());
+    other.progress = 40.;
+    db.update_download(&other).unwrap();
+    let mut recovery = other.clone();
+    recovery.options = original.options.clone();
+    recovery.status = "queued".into();
+    recovery.error = None;
+    assert!(db.requeue_download(&recovery).is_err());
+    let retained = db.get_download(&other.id).unwrap();
+    assert_eq!(retained.options, other.options);
+    assert_eq!(retained.progress, 40.);
+    assert_eq!(retained.status, "failed");
+    recovery.options = other.options.clone();
+    db.requeue_download(&recovery).unwrap();
+    assert_eq!(db.get_download(&other.id).unwrap().status, "queued");
+    drop(db);
+    cleanup(dir);
+}
+#[test]
+fn paused_interrupted_and_auto_retry_jobs_block_duplicates_while_terminal_rows_and_distinct_options_do_not(
+) {
+    let dir = directory();
+    let db = Database::open(&dir).unwrap();
+    let mut existing = job("existing", Some(Default::default()));
+    db.insert_download(&existing).unwrap();
+    for status in ["queued", "running", "paused", "interrupted", "failed"] {
+        existing.status = status.into();
+        existing.error = Some("network is unreachable".into());
+        db.update_download(&existing).unwrap();
+        let incoming = job("duplicate", Some(Default::default()));
+        assert!(
+            db.enqueue_download_batch(std::slice::from_ref(&incoming), false, &incoming.url)
+                .is_err(),
+            "{status}"
+        );
+    }
+    existing.status = "cancelled".into();
+    db.update_download(&existing).unwrap();
+    let choices = [
+        DownloadOptions::default(),
+        DownloadOptions {
+            height: Some(720),
+            ..Default::default()
+        },
+        DownloadOptions {
+            output_dir: Some("other-folder".into()),
+            ..Default::default()
+        },
+        DownloadOptions {
+            sections: vec![TimeRange {
+                start_ms: 0,
+                end_ms: 3000,
+            }],
+            ..Default::default()
+        },
+    ];
+    for (index, options) in choices.into_iter().enumerate() {
+        let incoming = job(&format!("choice-{index}"), Some(options));
+        db.enqueue_download_batch(std::slice::from_ref(&incoming), false, &incoming.url)
+            .unwrap();
+    }
+    assert_eq!(db.list_downloads().unwrap().len(), 5);
+    drop(db);
+    cleanup(dir);
+}
+#[test]
 fn migrating_a_v01_database_preserves_jobs_and_is_idempotent() {
     let dir = directory();
     let conn = Connection::open(dir.join("nabbit.sqlite3")).unwrap();

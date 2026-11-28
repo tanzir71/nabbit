@@ -95,11 +95,13 @@ it("only plans and executes after an explicit destination choice", async () => {
 it("requires confirmation for a prepared network/cloud/large operation", async () => {
   vi.mocked(filesApi.plan).mockResolvedValue({
     ...operation,
-    reasons: ["The destination is on a network."],
+    reasons: ["The destination is on a network.", "These files will leave a sync root."],
   });
   render(<MoveTo paths={["D:\\Owned\\file.pdf"]} close={vi.fn()} />);
   fireEvent.click(await screen.findByRole("button", { name: "Invoices" }));
   const confirm = await screen.findByRole("button", { name: "Confirm move" });
+  expect(screen.getByText("1 files · 1.2 KB")).toBeInTheDocument();
+  expect(screen.getByText("These files will leave a sync root.")).toBeInTheDocument();
   expect(filesApi.execute).not.toHaveBeenCalled();
   fireEvent.click(confirm);
   await waitFor(() => expect(filesApi.execute).toHaveBeenCalledWith("move", true));
@@ -164,6 +166,44 @@ it("removing a pin invokes only the pin mutation", async () => {
   await waitFor(() => expect(filesApi.remove).toHaveBeenCalledWith("folder"));
   expect(filesApi.execute).not.toHaveBeenCalled();
   expect(filesApi.action).not.toHaveBeenCalled();
+});
+it.each([false, true])(
+  "keeps an unavailable pin greyed with usable Edit/Remove actions (network=%s)",
+  async (network) => {
+    vi.mocked(filesApi.pins).mockResolvedValue([{ ...pin, available: false, network }]);
+    const view = render(<Pins />);
+    const missing = await screen.findByRole("button", { name: /Invoices Unavailable/ });
+    expect(missing).toBeDisabled();
+    expect(missing.closest("li")).toHaveClass("is-missing");
+    fireEvent.click(missing);
+    fireEvent.pointerEnter(missing.closest("li")!);
+    expect(filesApi.peek).not.toHaveBeenCalled();
+    expect(filesApi.action).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Actions for Invoices" }));
+    expect(screen.getByRole("button", { name: "Open" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Edit" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Remove pin" }));
+    await waitFor(() => expect(filesApi.remove).toHaveBeenCalledWith("folder"));
+    expect(filesApi.execute).not.toHaveBeenCalled();
+    view.unmount();
+  },
+);
+it("uses the exact redirected known-folder path from Windows when editing a pin", async () => {
+  const redirected = "D:\\Owned\\OneDrive - Fixture\\Documents";
+  vi.mocked(filesApi.capabilities).mockResolvedValue({
+    folders: [["Documents", redirected]],
+    terminal: false,
+    code: false,
+  });
+  vi.mocked(filesApi.save).mockResolvedValue(pin.id);
+  render(<Pins />);
+  fireEvent.click(await screen.findByRole("button", { name: "Add pin…" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Documents" }));
+  expect(screen.getByRole("textbox", { name: "File or folder path" })).toHaveValue(redirected);
+  fireEvent.click(screen.getByRole("button", { name: "Save pin" }));
+  await waitFor(() =>
+    expect(filesApi.save).toHaveBeenCalledWith(expect.objectContaining({ path: redirected })),
+  );
 });
 it("closes a late folder watch when its preview has already unmounted", async () => {
   let resolve!: (value: { token: string; path: string; items: []; watching: boolean }) => void;

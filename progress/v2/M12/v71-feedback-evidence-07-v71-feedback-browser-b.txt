@@ -1,0 +1,27 @@
+file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:449
+            throw new Error(`${scenario.name} (${theme}@${scale}x): ${error.message}`, {
+                  ^
+
+Error: island-edge-download-peek (light@1x): [{"id":"page-has-heading-one","impact":"moderate"}]
+
+1 !== 0
+
+    at captureSuite (file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:449:19)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-island-edge-feedback.mjs:289:16 {
+  [cause]: AssertionError [ERR_ASSERTION]: [{"id":"page-has-heading-one","impact":"moderate"}]
+
+  1 !== 0
+
+      at Object.ready (file:///D:/claude-upgrade-26/nabbit/scripts/verify-island-edge-feedback.mjs:259:14)
+      at async captureSuite (file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:148:33)
+      at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-island-edge-feedback.mjs:289:16 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+
+Node.js v24.22.2

@@ -1,11 +1,11 @@
-param([string]$Exe='src-tauri/target/release/nabbit.exe',[string]$Prefix='v25-native',[ValidateSet(1,1.5)][double]$Scale=1,[switch]$Keyboard,[switch]$Acceptance)
+param([string]$Exe='src-tauri/target/release/nabbit.exe',[string]$Prefix='v25-native',[ValidateSet(1,1.5)][double]$Scale=1,[switch]$Keyboard,[switch]$Acceptance,[string]$OutputDir='progress/v2/M5')
 $ErrorActionPreference='Stop'
 if($Keyboard -and $Acceptance){throw 'Select one native driver.'}
 if($Prefix -notmatch '^[a-z0-9-]+$'){throw 'Invalid evidence prefix'}
 $root=Split-Path -Parent $PSScriptRoot
 $exePath=(Resolve-Path -LiteralPath (Join-Path $root $Exe)).Path
 if(Get-Process -Name nabbit -ErrorAction SilentlyContinue){throw 'An existing Nabbit process is left untouched.'}
-$folder=Join-Path $root 'progress/v2/M5';New-Item -ItemType Directory -Force -Path $folder|Out-Null
+$folder=Join-Path $root $OutputDir;New-Item -ItemType Directory -Force -Path $folder|Out-Null
 if(Test-Path -LiteralPath (Join-Path $folder "$Prefix-surfaces.json")){throw 'Evidence already exists; choose another prefix.'}
 $trial=Join-Path $root ('.tools/island-surfaces-'+[guid]::NewGuid());New-Item -ItemType Directory -Path $trial|Out-Null
 $names=@('NABBIT_APP_DATA_DIR','NABBIT_ISLAND_ACCEPTANCE','NABBIT_ISLAND_LAYOUT','NABBIT_ACCEPTANCE_COMMAND_DIR','NABBIT_ACCEPTANCE_CURSOR','NABBIT_ISLAND_SPIKE','WEBVIEW2_USER_DATA_FOLDER','WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS')

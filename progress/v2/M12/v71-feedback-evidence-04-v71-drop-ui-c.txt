@@ -1,0 +1,151 @@
+RUN  v3.2.7 D:/claude-upgrade-26/nabbit
+
+ ❯ src/surfaces/island/IslandApp.test.tsx (4 tests | 1 failed) 1648ms
+   ✓ keeps unsupported native drops visible from idle, restores on dismissal and creates no work  301ms
+   ✓ keeps unsupported native drops visible from peek, restores on dismissal and creates no work 138ms
+   × keeps unsupported native drops visible from expanded, restores on dismissal and creates no work 1019ms
+     → expected 'idle' to be 'expanded' // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<main[39m
+        [33maria-hidden[39m=[32m"false"[39m
+        [33maria-label[39m=[32m"Nabbit island"[39m
+        [33mclass[39m=[32m"island-host"[39m
+        [33mdata-island-state[39m=[32m"idle"[39m
+        [33mdata-island-visibility[39m=[32m"visible"[39m
+        [33mdata-native[39m=[32m"true"[39m
+        [33mdata-shape[39m=[32m"island"[39m
+        [33mdata-theme[39m=[32m"dark"[39m
+        [33mstyle[39m=[32m"transition: none; --native-island-opacity: 1; opacity: 1; pointer-events: auto;"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"island-sr-only"[39m
+        [36m>[39m
+          [0mNabbit island[0m
+        [36m</h1>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"island-morph is-crossfading"[39m
+          [33mdata-bootstrapping[39m=[32m"true"[39m
+          [33mdata-kind[39m=[32m"idle"[39m
+          [33mdata-motion[39m=[32m"idle"[39m
+          [33mstyle[39m=[32m"width: 112px; height: 26px; visibility: hidden;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"island-content island-content--idle"[39m
+            [33mstyle[39m=[32m"width: 112px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"island-compact"[39m
+              [33mstyle[39m=[32m"width: 112px;"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"island-outgoing"[39m
+            [33mstyle[39m=[32m"width: 0px; height: 0px; border-radius: 16px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"island-content island-content--hidden"[39m
+              [33mstyle[39m=[32m"width: 112px;"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"island-compact"[39m
+                [33mstyle[39m=[32m"width: 112px;"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+   ✓ does not close an opening native Peek when the activity snapshot initializes first 188ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/surfaces/island/IslandApp.test.tsx > keeps unsupported native drops visible from expanded, restores on dismissal and creates no work
+AssertionError: expected 'idle' to be 'expanded' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <main
+        aria-hidden="false"
+        aria-label="Nabbit island"
+        class="island-host"
+        data-island-state="idle"
+        data-island-visibility="visible"
+        data-native="true"
+        data-shape="island"
+        data-theme="dark"
+        style="transition: none; --native-island-opacity: 1; opacity: 1; pointer-events: auto;"
+      >
+        <h1
+          class="island-sr-only"
+        >
+          Nabbit island
+        </h1>
+        <div
+          class="island-morph is-crossfading"
+          data-bootstrapping="true"
+          data-kind="idle"
+          data-motion="idle"
+          style="width: 112px; height: 26px; visibility: hidden;"
+        >
+          <div
+            class="island-content island-content--idle"
+            style="width: 112px;"
+          >
+            <div
+              class="island-compact"
+              style="width: 112px;"
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            class="island-outgoing"
+            style="width: 0px; height: 0px; border-radius: 16px;"
+          >
+            <div
+              class="island-content island-content--hidden"
+              style="width: 112px;"
+            >
+              <div
+                class="island-compact"
+                style="width: 112px;"
+              />
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+
+Expected: "expanded"
+Received: "idle"
+
+ ❯ src/surfaces/island/IslandApp.test.tsx:112:56
+    110|       }
+    111|     ).__NABBIT_CAPTURE__;
+    112|     await waitFor(() => expect(store.getState().state).toBe(initial));
+       |                                                        ^
+    113|     const emit = async (kind: string) => {
+    114|       await act(async () => {
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  21:10:41
+   Duration  4.46s (transform 1.39s, setup 116ms, collect 1.42s, tests 1.65s, environment 690ms, prepare 304ms)

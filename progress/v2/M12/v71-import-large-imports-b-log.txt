@@ -1,0 +1,30 @@
+file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:426
+            throw new Error(`${scenario.name} (${theme}@${scale}x): ${error.message}`, {
+                  ^
+
+Error: large-links (light@1x): locator.click: Error: strict mode violation: locator('.notes-filters button').filter({ hasText: /^Links/ }) resolved to 2 elements:
+    1) <button type="button" aria-pressed="false" class="n-preset n-preset--light">…</button> aka getByRole('button', { name: 'Links' })
+    2) <button aria-pressed="false">Links</button> aka getByText('Links', { exact: true })
+
+Call log:
+  - waiting for locator('.notes-filters button').filter({ hasText: /^Links/ })
+
+    at captureSuite (file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:426:19)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-large-imports.mjs:226:16 {
+  [cause]: locator.click: Error: strict mode violation: locator('.notes-filters button').filter({ hasText: /^Links/ }) resolved to 2 elements:
+      1) <button type="button" aria-pressed="false" class="n-preset n-preset--light">…</button> aka getByRole('button', { name: 'Links' })
+      2) <button aria-pressed="false">Links</button> aka getByText('Links', { exact: true })
+
+  Call log:
+    - waiting for locator('.notes-filters button').filter({ hasText: /^Links/ })
+
+      at Object.ready (D:\claude-upgrade-26\nabbit\scripts\verify-large-imports.mjs:167:14)
+      at async captureSuite (D:\claude-upgrade-26\nabbit\scripts\screenshots\harness.mjs:147:33)
+      at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-large-imports.mjs:226:16 {
+    log: [
+      "  - waiting for locator('.notes-filters button').filter({ hasText: /^Links/ })"
+    ]
+  }
+}
+
+Node.js v24.22.2

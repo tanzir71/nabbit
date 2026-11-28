@@ -64,6 +64,12 @@ pub struct Host {
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Snapshot {
+    pub recovery: super::recovery::Recovery,
+    pub recovery_error: Option<String>,
+    pub session_notifications_registered: bool,
+    pub session_notification_error: Option<String>,
+    pub accessibility_names: HashMap<String, String>,
+    pub topmost_reassertions: u64,
     pub window_order: Vec<WindowOrder>,
     pub keyboard: super::keyboard::Keyboard,
     pub surfaces: HashMap<String, super::surface::Session>,
@@ -102,6 +108,11 @@ fn above_window(web: isize, native: isize) -> bool {
     false
 }
 struct State {
+    recovery: super::recovery::Recovery,
+    recovery_error: Option<String>,
+    session_notification_error: Option<String>,
+    accessibility_names: HashMap<String, String>,
+    topmost_reassertions: u64,
     keyboard: super::keyboard::Keyboard,
     keyboard_fixture: Option<super::keyboard::FixtureFocus>,
     reduced_motion: bool,
@@ -125,6 +136,8 @@ struct State {
     error: Option<String>,
 }
 pub struct Manager {
+    tooltips: Mutex<HashMap<String, super::tooltip::Tooltip>>,
+    session_notifications: Mutex<Option<super::recovery::SessionWatch>>,
     power_notifications: Mutex<Option<crate::power::windows::Registration>>,
     media_wheel: Mutex<HashMap<isize, crate::media::Wheel>>,
     started: Instant,
@@ -138,6 +151,15 @@ pub struct Manager {
     stopped: AtomicBool,
     hook: AtomicIsize,
     state: Mutex<State>,
+}
+impl State {
+    fn visibility_override(&self) -> Option<Gate> {
+        if self.recovery.blocked() {
+            Some(Gate::Hidden)
+        } else {
+            self.gate_override
+        }
+    }
 }
 
 pub fn start(app: &AppHandle, preferences: Preferences) -> Result<(), String> {
@@ -189,9 +211,13 @@ pub fn start(app: &AppHandle, preferences: Preferences) -> Result<(), String> {
             return Err(std::io::Error::last_os_error().to_string());
         }
         let power_notifications = crate::power::windows::Registration::new(control);
+        let session_notifications = super::recovery::SessionWatch::new(control as isize);
+        let session_notification_error = session_notifications.as_ref().err().cloned();
         app.state::<Arc<crate::power::Service>>()
             .notification_error(power_notifications.as_ref().err().cloned());
         let manager = Arc::new(Manager {
+            tooltips: Mutex::default(),
+            session_notifications: Mutex::new(session_notifications.ok()),
             power_notifications: Mutex::new(power_notifications.ok()),
             media_wheel: Mutex::default(),
             started: Instant::now(),
@@ -205,6 +231,11 @@ pub fn start(app: &AppHandle, preferences: Preferences) -> Result<(), String> {
             stopped: AtomicBool::new(false),
             hook: AtomicIsize::new(0),
             state: Mutex::new(State {
+                recovery: Default::default(),
+                recovery_error: None,
+                session_notification_error,
+                accessibility_names: HashMap::new(),
+                topmost_reassertions: 0,
                 keyboard: super::keyboard::Keyboard {
                     injected_focus: super::acceptance_session(),
                     ..Default::default()
@@ -286,6 +317,117 @@ pub fn start(app: &AppHandle, preferences: Preferences) -> Result<(), String> {
     }
 }
 impl Manager {
+    fn accessible_name(
+        &self,
+        label: &str,
+        hwnd: isize,
+        name: String,
+        tooltip_name: String,
+    ) -> Result<(), String> {
+        {
+            let enabled = !matches!(
+                name.as_str(),
+                "Nabbit island. Idle"
+                    | "Nabbit island. Hidden"
+                    | "Nabbit island. Expanded contents"
+            );
+            let mut tooltips = lock(&self.tooltips);
+            if enabled && !tooltips.contains_key(label) {
+                tooltips.insert(label.into(), super::tooltip::Tooltip::new(hwnd)?);
+            }
+            if let Some(tooltip) = tooltips.get_mut(label) {
+                tooltip.update(&tooltip_name, enabled);
+            }
+        }
+        if lock(&self.state).accessibility_names.get(label) == Some(&name) {
+            return Ok(());
+        }
+        let wide: Vec<_> = name.encode_utf16().chain(Some(0)).collect();
+        if unsafe { SetWindowTextW(hwnd as HWND, wide.as_ptr()) } == 0 {
+            return Err(std::io::Error::last_os_error().to_string());
+        }
+        lock(&self.state)
+            .accessibility_names
+            .insert(label.into(), name);
+        unsafe {
+            windows_sys::Win32::UI::Accessibility::NotifyWinEvent(
+                EVENT_OBJECT_NAMECHANGE,
+                hwnd as HWND,
+                OBJID_WINDOW,
+                CHILDID_SELF as i32,
+            );
+        }
+        Ok(())
+    }
+    fn system_event(&self, event: super::recovery::Event) -> Result<(), String> {
+        if self.stopped.load(Ordering::Relaxed) {
+            return Ok(());
+        }
+        let actions = lock(&self.state).recovery.event(event);
+        if actions == super::recovery::Actions::default() {
+            return Ok(());
+        }
+        // Resume services even if a transient desktop/renderer error follows.
+        if actions.clock || actions.wake_services {
+            self.app.state::<Arc<super::activity_bus::Bus>>().refresh();
+            self.app.state::<Arc<crate::timer::Service>>().wake();
+        }
+        if actions.wake_services {
+            if let Some(sync) = self.app.try_state::<crate::tack::service::Service>() {
+                sync.network_regained();
+            }
+            self.app.state::<Arc<crate::media::Service>>().resume();
+            self.app.state::<Arc<crate::privacy::Service>>().resume();
+        }
+        if actions.reset_input {
+            MOUSE_LEFT.store(false, Ordering::Relaxed);
+            MOUSE_BAND.store(false, Ordering::Relaxed);
+            for input in lock(&self.state).inputs.values_mut() {
+                input.system_reset();
+            }
+            self.update_hook(false)?;
+            let enabled = lock(&self.state).preferences.enabled;
+            self.update_hook(enabled)?;
+        }
+        if actions.desktop {
+            if lock(&self.session_notifications).is_none() {
+                let registration = super::recovery::SessionWatch::new(self.control);
+                lock(&self.state).session_notification_error = registration.as_ref().err().cloned();
+                *lock(&self.session_notifications) = registration.ok();
+            }
+            if let Some(service) = self.app.try_state::<Arc<crate::modes::Service>>() {
+                service.refresh();
+            }
+            self.reconcile()?;
+        }
+        if actions.topmost && !lock(&self.state).recovery.blocked() {
+            let hosts: Vec<_> = lock(&self.state).hosts.values().cloned().collect();
+            for host in hosts {
+                if unsafe {
+                    SetWindowPos(
+                        host.hwnd as HWND,
+                        HWND_TOPMOST,
+                        0,
+                        0,
+                        0,
+                        0,
+                        SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE,
+                    )
+                } == 0
+                {
+                    return Err(std::io::Error::last_os_error().to_string());
+                }
+                self.position_surface(&host.placement)?;
+                lock(&self.state).topmost_reassertions += 1;
+            }
+        }
+        if actions.reset_input {
+            self.sample_input(None);
+            self.apply_input();
+        }
+        self.watcher.system_changed();
+        Ok(())
+    }
     pub fn settings_intent(&self, active: bool) -> bool {
         let mut state = lock(&self.state);
         let previous = state.pending_settings;
@@ -301,6 +443,12 @@ impl Manager {
         let mut hosts: Vec<_> = state.hosts.values().cloned().collect();
         hosts.sort_by(|a, b| a.placement.label.cmp(&b.placement.label));
         Snapshot {
+            recovery: state.recovery.clone(),
+            recovery_error: state.recovery_error.clone(),
+            session_notifications_registered: lock(&self.session_notifications).is_some(),
+            session_notification_error: state.session_notification_error.clone(),
+            accessibility_names: state.accessibility_names.clone(),
+            topmost_reassertions: state.topmost_reassertions,
             window_order: hosts
                 .iter()
                 .map(|host| WindowOrder {
@@ -374,7 +522,7 @@ impl Manager {
                         .iter()
                         .find(|m| m.id == p.monitor_id)
                         .map(|m| {
-                            let base = state.gate_override.unwrap_or_else(|| {
+                            let base = state.visibility_override().unwrap_or_else(|| {
                                 super::visibility::classify(&state.foreground, m.bounds).0
                             });
                             let mode = state
@@ -404,8 +552,10 @@ impl Manager {
                 if let Some(window) = self.app.get_webview_window(label) {
                     let _ = window.destroy();
                 }
+                lock(&self.tooltips).remove(label);
                 destroy_host(host.hwnd);
                 lock(&self.state).hosts.remove(label);
+                lock(&self.state).accessibility_names.remove(label);
                 lock(&self.state).surfaces.remove(label);
                 lock(&self.state).compact_motion.remove(label);
             }
@@ -422,7 +572,7 @@ impl Manager {
                 }
             } else {
                 let state = lock(&self.state);
-                let mode = state.gate_override.unwrap_or_else(|| {
+                let mode = state.visibility_override().unwrap_or_else(|| {
                     desktop
                         .monitors
                         .iter()
@@ -436,6 +586,7 @@ impl Manager {
                     .find(|v| v.label == placement.label)
                     .map(|v| v.gate)
                     .unwrap_or(mode);
+                let mode = lock(&self.state).recovery.gate(mode);
                 create_host(&placement, mode.opacity())?
             };
             lock(&self.state)
@@ -465,7 +616,7 @@ impl Manager {
                 .applied_visibility
                 .retain(|label, _| placements.iter().any(|p| &p.label == label));
             let foreground = state.foreground.clone();
-            let gate_override = state.gate_override;
+            let gate_override = state.visibility_override();
             for placement in &placements {
                 state
                     .visibility
@@ -494,6 +645,7 @@ impl Manager {
                     .find(|v| v.label == placement.label)
                     .map(|v| v.gate)
                     .unwrap_or(report.mode);
+                report.mode = state.recovery.gate(report.mode);
                 report.opacity = report.mode.opacity();
                 if !state.scene_visibility.contains_key(&placement.label) {
                     state.visibility_revision += 1;
@@ -559,6 +711,7 @@ impl Manager {
             return;
         }
         lock(&self.power_notifications).take();
+        lock(&self.session_notifications).take();
         CONTROL.store(0, Ordering::Relaxed);
         self.watcher.stop();
         GEOMETRY_WINDOW.store(0, Ordering::Relaxed);
@@ -580,6 +733,7 @@ impl Manager {
             }
         }
         let hosts = std::mem::take(&mut lock(&self.state).hosts);
+        lock(&self.tooltips).clear();
         for host in hosts.values() {
             self.release_keyboard(&host.placement.label);
             if let Some(window) = self.app.get_webview_window(&host.placement.label) {
@@ -662,7 +816,7 @@ impl Manager {
         let mut facts = vec![];
         let mut domain = vec![];
         let foreground = state.foreground.clone();
-        let gate_override = state.gate_override;
+        let gate_override = state.visibility_override();
         let preferences = state.preferences.clone();
         let now = self.started.elapsed().as_millis() as u64;
         for placement in &placements {
@@ -762,6 +916,7 @@ impl Manager {
                 .find(|view| view.label == placement.label)
                 .map(|view| view.gate)
                 .unwrap_or(mode);
+            let mode = state.recovery.gate(mode);
             let fullscreen = state.visibility[&placement.label].base == Gate::Hidden;
             let input_gate = state
                 .inputs
@@ -887,6 +1042,9 @@ impl Manager {
     }
     pub fn wake_island(&self, label: &str) -> Result<(), String> {
         let mut state = lock(&self.state);
+        if state.recovery.blocked() {
+            return Err("Island is unavailable while the session is inactive".into());
+        }
         state
             .visibility
             .get_mut(label)
@@ -1062,8 +1220,11 @@ impl Manager {
                                     });
                                     if request.power_wake.unwrap_or(false) {unsafe{crate::power::windows::notify(&manager.app,10,0);}}
                                     if request.timer_wake.unwrap_or(false) {manager.app.state::<Arc<crate::timer::Service>>().wake();}
-                                    let outcome = preparation.and_then(|()| manager.accept(request.desktop, request.preferences, request.capture, &path));
-                                    let response = serde_json::json!({"id":request.id,"snapshot":manager.snapshot(),"media":manager.app.state::<Arc<crate::media::Service>>().snapshot(),"mediaGesture":media_gesture,"result":outcome.as_ref().ok(),"error":outcome.err()});
+                                    let outcome = preparation.and_then(|()| manager.accept(request.desktop, request.preferences, request.capture, &path)).and_then(|value| {
+                                        if let Some(event) = request.system_event { manager.acceptance_system_event(event)?; }
+                                        Ok(value)
+                                    });
+                                    let response = serde_json::json!({"id":request.id,"snapshot":manager.snapshot(),"media":manager.app.state::<Arc<crate::media::Service>>().snapshot(),"mediaFixture":crate::media::media_fixture(manager.app.state(),None,false).ok(),"privacyFixture":crate::privacy::privacy_fixture(manager.app.state(),None,None,None).ok(),"tooltipNames":lock(&manager.tooltips).iter().map(|(label,tooltip)|(label.clone(),tooltip.current_text())).collect::<HashMap<_,_>>(),"trayRect":manager.app.tray_by_id("main-tray").and_then(|tray|tray.rect().ok()).flatten(),"mediaGesture":media_gesture,"result":outcome.as_ref().ok(),"error":outcome.err()});
                                     let _ = std::fs::write(response_path, serde_json::to_vec(&response).unwrap_or_default());
                                     if request.quit.unwrap_or(false) { manager.app.exit(0); }
                                 }
@@ -1123,9 +1284,34 @@ impl Manager {
         }
         Ok(serde_json::Value::Null)
     }
+    // Isolated acceptance sends the same notification to this process's own
+    // control window. It never broadcasts, changes sessions or restarts Explorer.
+    fn acceptance_system_event(&self, event: super::recovery::Event) -> Result<(), String> {
+        use super::recovery::Event::*;
+        let (message, w) = match event {
+            DesktopChanged => (WM_DISPLAYCHANGE, 0),
+            ExplorerRestarted => (TASKBAR_CREATED.load(Ordering::Relaxed), 0),
+            SessionConnected => (WM_WTSSESSION_CHANGE, 8),
+            SessionDisconnected => (WM_WTSSESSION_CHANGE, 7),
+            Suspend => (WM_POWERBROADCAST, 4),
+            ResumeCritical => (WM_POWERBROADCAST, 6),
+            ResumeUser => (WM_POWERBROADCAST, 7),
+            ResumeAutomatic => (WM_POWERBROADCAST, 18),
+            ClockChanged => (WM_TIMECHANGE, 0),
+        };
+        if message == 0 {
+            return Err("The system notification is unavailable".into());
+        }
+        unsafe {
+            SendMessageW(self.control as HWND, message, w, 0);
+        }
+        lock(&self.state).recovery_error.clone().map_or(Ok(()), Err)
+    }
 }
 #[derive(Deserialize)]
 struct Request {
+    #[serde(rename = "systemEvent")]
+    system_event: Option<super::recovery::Event>,
     #[serde(rename = "powerWake")]
     power_wake: Option<bool>,
     #[serde(rename = "timerWake")]
@@ -1176,7 +1362,7 @@ struct Capture {
 
 fn create_host(placement: &Placement, opacity: f64) -> Result<Host, String> {
     unsafe {
-        let title: Vec<_> = format!("Nabbit island · {}", placement.label)
+        let title: Vec<_> = super::accessibility::name(None)
             .encode_utf16()
             .chain(Some(0))
             .collect();
@@ -1387,33 +1573,35 @@ unsafe extern "system" fn control_proc(hwnd: HWND, message: u32, w: WPARAM, l: L
         }
         return 0;
     }
-    if matches!(message, WM_DISPLAYCHANGE | WM_DPICHANGED | WM_SETTINGCHANGE)
-        || (message != 0 && message == TASKBAR_CREATED.load(Ordering::Relaxed))
-    {
-        if let Some(manager) = current() {
-            if let Some(service) = manager.app.try_state::<Arc<crate::modes::Service>>() {
-                service.refresh();
-            }
-            manager.refresh()
+    if let Some(manager) = current() {
+        if message == WM_POWERBROADCAST {
+            crate::power::windows::notify(&manager.app, w, l);
         }
-    }
-    if matches!(message, WM_TIMECHANGE | WM_POWERBROADCAST) {
-        if let Some(manager) = current() {
-            manager
-                .app
-                .state::<Arc<super::activity_bus::Bus>>()
-                .refresh();
-            manager.watcher.system_changed();
-            if message == WM_POWERBROADCAST {
-                crate::power::windows::notify(&manager.app, w, l);
+        let event = match message {
+            WM_DISPLAYCHANGE | WM_DPICHANGED | WM_SETTINGCHANGE => {
+                Some(super::recovery::Event::DesktopChanged)
             }
-            if message == WM_TIMECHANGE || (message == WM_POWERBROADCAST && w == 18) {
-                manager.app.state::<Arc<crate::timer::Service>>().wake();
+            WM_TIMECHANGE => Some(super::recovery::Event::ClockChanged),
+            WM_WTSSESSION_CHANGE => match w {
+                1 | 3 | 5 | 8 => Some(super::recovery::Event::SessionConnected),
+                2 | 4 | 6 | 7 => Some(super::recovery::Event::SessionDisconnected),
+                _ => None,
+            },
+            WM_POWERBROADCAST => match w {
+                4 => Some(super::recovery::Event::Suspend),
+                6 => Some(super::recovery::Event::ResumeCritical),
+                7 => Some(super::recovery::Event::ResumeUser),
+                18 => Some(super::recovery::Event::ResumeAutomatic),
+                _ => None,
+            },
+            _ if message != 0 && message == TASKBAR_CREATED.load(Ordering::Relaxed) => {
+                Some(super::recovery::Event::ExplorerRestarted)
             }
-            if message == WM_POWERBROADCAST && w == 18 {
-                manager.app.state::<Arc<crate::media::Service>>().resume();
-                manager.app.state::<Arc<crate::privacy::Service>>().resume();
-            }
+            _ => None,
+        };
+        if let Some(event) = event {
+            let error = manager.system_event(event).err();
+            lock(&manager.state).recovery_error = error;
         }
     }
     DefWindowProcW(hwnd, message, w, l)

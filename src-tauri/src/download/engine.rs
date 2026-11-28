@@ -157,6 +157,7 @@ impl Service {
         status
     }
     fn local(&self) -> EngineStatus {
+        let _engines = super::engine_lease::usage();
         let prior = self.snapshot();
         let mut status = EngineStatus {
             channel: prior.channel,
@@ -333,6 +334,7 @@ pub fn probe_version(path: &Path, name: &str) -> Result<String> {
     })
 }
 fn extract(dir: &Path) -> Extraction {
+    let _engines = super::engine_lease::usage();
     let result = (|| -> Result<ProbeOutput> {
         let ytdlp = ytdlp::resolve_engine(dir, "yt-dlp").ok_or_else(|| msg("Missing yt-dlp"))?;
         let mut args = runtime_args(ytdlp::resolve_engine(dir, "deno").as_deref())?;
@@ -524,8 +526,9 @@ fn update_sidecars(dir: &Path, channel: Channel) -> Result<bool> {
         }
     };
     let result: Result<()> = (|| {
-        atomic_replace(&deno, &engine_dir.join(executable("deno")))?;
-        atomic_replace(&yt, &engine_dir.join(executable("yt-dlp")))?;
+        let _publication = super::engine_lease::publication();
+        replace_file(&deno, &engine_dir.join(executable("deno")))?;
+        replace_file(&yt, &engine_dir.join(executable("yt-dlp")))?;
         Ok(())
     })();
     let _ = fs::remove_file(&yt);
@@ -571,6 +574,10 @@ pub(crate) fn prepare(dir: &Path, name: &str, bytes: &[u8]) -> Result<PathBuf> {
     result
 }
 pub fn atomic_replace(from: &Path, to: &Path) -> Result<()> {
+    let _publication = super::engine_lease::publication();
+    replace_file(from, to)
+}
+fn replace_file(from: &Path, to: &Path) -> Result<()> {
     #[cfg(windows)]
     {
         use std::os::windows::ffi::OsStrExt;

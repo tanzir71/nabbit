@@ -25,6 +25,15 @@ pub struct Payload {
     pub files: Vec<String>,
     pub text: Option<String>,
 }
+impl Payload {
+    fn supported(&self) -> bool {
+        !self.files.is_empty()
+            || self
+                .text
+                .as_ref()
+                .is_some_and(|text| !text.trim().is_empty())
+    }
+}
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Event {
@@ -136,19 +145,22 @@ impl IDropTarget_Impl for Target_Impl {
             }
             return Ok(());
         }
-        let data = object.as_ref().and_then(|object| payload(object).ok());
+        let data = object
+            .as_ref()
+            .and_then(|object| payload(object).ok())
+            .unwrap_or_default();
         unsafe {
-            *effect = if data.is_some() {
+            *effect = if data.supported() {
                 DROPEFFECT_COPY
             } else {
                 DROPEFFECT_NONE
             };
         }
-        if let Some(data) = &data {
-            self.send("enter", point, keys, data.clone());
-        }
+        // Even unsupported data needs a visible explanation. Never advertise a
+        // successful drop effect or manufacture a virtual file path.
+        self.send("enter", point, keys, data.clone());
         if let Ok(mut previous) = self.data.lock() {
-            *previous = data;
+            *previous = Some(data);
         }
         Ok(())
     }
@@ -166,7 +178,7 @@ impl IDropTarget_Impl for Target_Impl {
         }
         let data = self.data.lock().ok().and_then(|data| data.clone());
         unsafe {
-            *effect = if data.is_some() {
+            *effect = if data.as_ref().is_some_and(Payload::supported) {
                 DROPEFFECT_COPY
             } else {
                 DROPEFFECT_NONE
@@ -198,17 +210,18 @@ impl IDropTarget_Impl for Target_Impl {
             }
             return Ok(());
         }
-        let data = object.as_ref().and_then(|object| payload(object).ok());
+        let data = object
+            .as_ref()
+            .and_then(|object| payload(object).ok())
+            .unwrap_or_default();
         unsafe {
-            *effect = if data.is_some() {
+            *effect = if data.supported() {
                 DROPEFFECT_COPY
             } else {
                 DROPEFFECT_NONE
             };
         }
-        if let Some(data) = data {
-            self.send("drop", point, keys, data);
-        }
+        self.send("drop", point, keys, data);
         if let Ok(mut data) = self.data.lock() {
             *data = None;
         }
@@ -470,6 +483,57 @@ pub fn stop() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn unsupported_owned_data_has_no_effect_but_reports_enter_over_leave_and_drop() {
+        crate::shell::run(|| unsafe {
+            let object: IDataObject = SHCreateDataObject(None, None, None::<&IDataObject>)
+                .map_err(|e| msg(e.to_string()))?;
+            assert!(payload(&object).is_err());
+            let events = Arc::new(Mutex::new(Vec::new()));
+            let recorded = events.clone();
+            let listener: Arc<Listener> =
+                Arc::new(move |event| recorded.lock().unwrap().push(event));
+            let target: IDropTarget = Target {
+                root: 0,
+                lease: Arc::new(Lease {
+                    active: AtomicBool::new(true),
+                    targets: AtomicUsize::new(0),
+                }),
+                listener: Arc::downgrade(&listener),
+                data: Mutex::new(None),
+            }
+            .into();
+            let mut effect = DROPEFFECT_COPY;
+            let point = POINTL { x: 20, y: 30 };
+            let keys = MODIFIERKEYS_FLAGS(0);
+            target
+                .DragEnter(&object, keys, point, &mut effect)
+                .map_err(|e| msg(e.to_string()))?;
+            assert_eq!(effect, DROPEFFECT_NONE);
+            target
+                .DragOver(keys, point, &mut effect)
+                .map_err(|e| msg(e.to_string()))?;
+            assert_eq!(effect, DROPEFFECT_NONE);
+            target.DragLeave().map_err(|e| msg(e.to_string()))?;
+            target
+                .Drop(&object, keys, point, &mut effect)
+                .map_err(|e| msg(e.to_string()))?;
+            assert_eq!(effect, DROPEFFECT_NONE);
+            let events = events.lock().unwrap();
+            assert_eq!(
+                events
+                    .iter()
+                    .map(|event| event.kind.as_str())
+                    .collect::<Vec<_>>(),
+                ["enter", "over", "leave", "drop"]
+            );
+            assert!(events
+                .iter()
+                .all(|event| event.payload.files.is_empty() && event.payload.text.is_none()));
+            Ok(())
+        })
+        .unwrap();
+    }
     #[test]
     fn owned_unicode_data_objects_keep_links_and_text_without_using_the_clipboard() {
         crate::shell::run(|| unsafe {

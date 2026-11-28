@@ -85,6 +85,13 @@ impl Reader {
         self.opened.push(path.to_path_buf());
         Ok(file)
     }
+    fn bookmark_file(&mut self, path: &Path) -> Result<File> {
+        let file = self.open(path)?;
+        if file.metadata()?.len() > MAX_FILE_BYTES {
+            return Err(msg("A bookmark file exceeds the 16 MB import limit"));
+        }
+        Ok(file)
+    }
     fn copy_sqlite(&mut self, source: &Path, destination: &Path) -> Result<()> {
         // Firefox's database also contains history and can be much larger than
         // a bookmark export. Stream bytes to the private copy without loading
@@ -215,8 +222,8 @@ pub fn discover(roots: &Roots) -> Result<Discovery> {
                 files.push(path.to_string_lossy().into_owned());
                 let parsed = reader
                     .permit(&path, &root)
-                    .and_then(|()| reader.text(&path))
-                    .and_then(|text| parse::chromium(&text));
+                    .and_then(|()| reader.bookmark_file(&path))
+                    .and_then(parse::chromium_reader);
                 sources.push(source(
                     &path,
                     format!("{browser} · {}", names.get(&name).unwrap_or(&name)),
@@ -278,7 +285,7 @@ pub fn selected_html(path: &Path) -> Result<Discovery> {
         path,
         path.parent().ok_or_else(|| msg("Invalid bookmark file"))?,
     )?;
-    let parsed = parse::html(&reader.text(path)?)?;
+    let parsed = parse::html_reader(reader.bookmark_file(path)?)?;
     let name = path
         .file_name()
         .unwrap_or_default()

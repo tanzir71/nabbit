@@ -92,6 +92,72 @@ async function open() {
   return { close, user: userEvent.setup(), ui: within(screen.getByRole("dialog")) };
 }
 describe("Notes editor", () => {
+  it("preserves an open draft and blocks mouse and keyboard saves when the workspace becomes read-only", async () => {
+    const { user, ui } = await open();
+    await user.clear(ui.getByLabelText("Note title"));
+    await user.type(ui.getByLabelText("Note title"), "Keep this unsaved draft");
+    act(() => useNotesStore.setState({ readOnly: true }));
+    expect(ui.getByText("Read-only workspace")).toHaveAttribute("role", "status");
+    expect(ui.getByText("Unsaved changes")).toHaveAttribute("role", "status");
+    expect(ui.getByLabelText("Note title")).toBeDisabled();
+    expect(ui.getByLabelText("Note title")).toHaveValue("Keep this unsaved draft");
+    const save = ui.getByRole("button", { name: "Save note" });
+    expect(save).toBeDisabled();
+    fireEvent.click(save);
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Enter", ctrlKey: true });
+    expect(notesApi.saveEditor).not.toHaveBeenCalled();
+    expect(ui.getByLabelText("Note title")).toHaveValue("Keep this unsaved draft");
+  });
+  it("renders an unknown Tack colour as default and preserves its key when saving text", async () => {
+    const unknown = card();
+    unknown.value.color = "ultraviolet";
+    vi.mocked(notesApi.editor).mockResolvedValue({ ...snapshot(), note: unknown });
+    vi.mocked(notesApi.saveEditor).mockResolvedValue(unknown);
+    render(<NoteEditor card={unknown} close={vi.fn()} />);
+    await waitFor(() => expect(screen.getByLabelText("Note title")).toBeEnabled());
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-color", "default");
+    expect(screen.getByRole("button", { name: "Default colour" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    const user = userEvent.setup();
+    await user.clear(screen.getByLabelText("Note title"));
+    await user.type(screen.getByLabelText("Note title"), "Edited with a future colour");
+    await user.click(screen.getByRole("button", { name: "Save note" }));
+    await waitFor(() => expect(notesApi.saveEditor).toHaveBeenCalled());
+    const [base, patch] = vi.mocked(notesApi.saveEditor).mock.calls[0];
+    expect(base.value.color).toBe("ultraviolet");
+    expect(patch).toEqual({ title: "Edited with a future colour" });
+  });
+  it("edits the last of 10,000 virtualized items without losing offscreen values or unknown metadata", async () => {
+    const large = card();
+    large.value.items = Array.from({ length: 10000 }, (_, index) => ({
+      id: `stable-${index}`,
+      text: `Item ${index + 1}`,
+      checked: index % 2 === 0,
+      future: index,
+    }));
+    vi.mocked(notesApi.editor).mockResolvedValue({ ...snapshot(), note: large });
+    const close = vi.fn();
+    render(<NoteEditor card={large} close={close} />);
+    await waitFor(() => expect(screen.getByLabelText("Note title")).toBeEnabled());
+    const user = userEvent.setup();
+    const list = screen.getByRole("list", { name: "Checklist, 10000 items" });
+    expect(list.querySelectorAll("input").length).toBeLessThan(60);
+    act(() => list.focus());
+    await user.keyboard("{End}");
+    const last = screen.getByLabelText("Checklist item 10000");
+    expect(last).toHaveFocus();
+    fireEvent.change(last, { target: { value: "مهمة أخيرة ✨" } });
+    await user.click(screen.getByRole("button", { name: "Save note" }));
+    await waitFor(() => expect(close).toHaveBeenCalledOnce());
+    const sent = vi.mocked(notesApi.saveEditor).mock.calls[0];
+    expect(sent[0]).toEqual(large);
+    expect(sent[1].items).toHaveLength(10000);
+    expect(sent[1].items?.[0]).toEqual(large.value.items[0]);
+    expect(sent[1].items?.[9999]).toEqual({ ...large.value.items[9999], text: "مهمة أخيرة ✨" });
+    expect(Object.keys(sent[1])).toEqual(["items"]);
+  });
   it("opens a clean persisted note in a sticky and closes only after native success", async () => {
     vi.mocked(stickyApi.open).mockResolvedValue("sticky-owned");
     const { user, close, ui } = await open();

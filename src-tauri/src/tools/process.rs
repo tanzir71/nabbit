@@ -20,6 +20,7 @@ pub fn run(
     progress: &dyn Fn(f64),
     timeout: Duration,
 ) -> Result<()> {
+    let _engines = crate::download::engine_lease::usage();
     let mut command = Command::new(ffmpeg);
     command
         .args(args)

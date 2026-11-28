@@ -17,9 +17,9 @@ import {
   compactWidths,
 } from "../../lib/islandPresentation";
 import { classify, readDrag, routeDrop, type DropZone, type Payload } from "../../lib/islandDrop";
-import type { IslandAction, IslandStore } from "../../store/islandStore";
+import type { IslandAction, IslandMode, IslandStore } from "../../store/islandStore";
 import { tabs } from "../../store/islandStore";
-import { BubbleContent, CompactContent, type IslandIntent } from "./CompactContent";
+import { BubbleContent, CompactContent, MiniButton, type IslandIntent } from "./CompactContent";
 import { PeekContent } from "./PeekContent";
 import { DropContent } from "./DropContent";
 import { notesApi } from "../../features/notes/api";
@@ -56,6 +56,10 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
     [payload, setPayload] = useState<Payload>({}),
     [over, setOver] = useState<DropZone | null>(null),
     [notice, setNotice] = useState("");
+  const [dropRejection, setDropRejection] = useState<IslandMode | null>(null);
+  useEffect(() => {
+    if (["idle", "live", "hidden", "faded"].includes(model.state)) setDropRejection(null);
+  }, [model.state]);
   const fail = useCallback((reason: unknown) => setNotice(String(reason)), []);
   useEffect(() => {
     if (pill.current) return connectMediaInput(pill.current, store, fail);
@@ -338,11 +342,12 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
       )
         return;
       if (event.kind === "enter") {
+        setDropRejection(null);
         const revision = ++nativeDropRevision.current;
         setPayload({
           ...event.payload,
           modifiers,
-          types: event.payload.files?.length ? ["Files"] : ["text/plain"],
+          types: event.payload.files?.length ? ["Files"] : event.payload.text ? ["text/plain"] : [],
         });
         void invoke("island_set_drag", { active: true })
           .then(() => {
@@ -469,10 +474,14 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
     const receipt = routeDrop(data, zone ?? over ?? undefined);
     setPayload(data);
     if (receipt.message !== "Ready for review") {
-      setNotice(receipt.message);
-      dispatch({ type: "dragLeave" });
+      setDropRejection(model.dropReturn ?? model.state);
+      setOver(null);
+      // Keep a real, interactive surface for the explanation. Returning to the
+      // compact native host would destroy this WebView and its feedback.
+      dispatch({ type: "open" });
       return;
     }
+    setDropRejection(null);
     if (receipt.zone === "move" || receipt.zone.startsWith("pin:")) {
       store.getState().dispatch({ type: "filter", name: "fileTool", value: "" });
       store.getState().dispatch({ type: "filter", name: "searchOpen", value: "false" });
@@ -563,8 +572,7 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
           Array.from(event.dataTransfer.files),
         );
       } catch {
-        fail("This item has no disk file path");
-        dispatch({ type: "dragLeave" });
+        void receiveDrop({});
       }
       return;
     }
@@ -584,13 +592,16 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
     : (instruction?.shape ?? bootstrap) === "notch"
       ? 168
       : 112;
-  const width = compact
-    ? primaryWidth + (model.bubble ? 38 : 0)
-    : model.state === "peek"
-      ? 400
-      : model.state === "drop"
-        ? 640
-        : 680;
+  const showingDropRejection = model.state === "expanded" && dropRejection !== null;
+  const width = showingDropRejection
+    ? 400
+    : compact
+      ? primaryWidth + (model.bubble ? 38 : 0)
+      : model.state === "peek"
+        ? 400
+        : model.state === "drop"
+          ? 640
+          : 680;
   const targetHeight = compact
     ? model.primary
       ? 32
@@ -620,18 +631,13 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
       }}
       onDragEnter={(event) => {
         if (host.current?.dataset.shelfOutgoing === "true") return;
-        if (
-          [...(event.dataTransfer.types ?? [])].some((type) =>
-            ["Files", "text/plain", "text/uri-list"].includes(type),
-          )
-        ) {
-          const types = [...event.dataTransfer.types];
-          setPayload((previous) =>
-            previous.types?.join("|") === types.join("|") ? previous : { types },
-          );
-          if (model.state !== "drop") setOver(null);
-          dispatch({ type: "dragEnter" });
-        }
+        setDropRejection(null);
+        const types = [...event.dataTransfer.types];
+        setPayload((previous) =>
+          previous.types?.join("|") === types.join("|") ? previous : { types },
+        );
+        if (model.state !== "drop") setOver(null);
+        dispatch({ type: "dragEnter" });
       }}
       onDragOver={(event) => {
         event.preventDefault();
@@ -669,7 +675,25 @@ export function IslandApp({ suppliedStore }: { suppliedStore?: IslandStore }) {
           className={`island-content island-content--${visualState}`}
           style={{ width }}
         >
-          {compact ? (
+          {showingDropRejection ? (
+            <div className="island-drop-rejection">
+              <h1 className="island-sr-only">Drop could not be used</h1>
+              <div role="alert">
+                <h2>Can't use this here</h2>
+                <p className="island-muted">
+                  Drop files, web links or plain text into a matching destination.
+                </p>
+              </div>
+              <MiniButton
+                onClick={() => {
+                  setDropRejection(null);
+                  dispatch({ type: "present", state: dropRejection });
+                }}
+              >
+                Dismiss
+              </MiniButton>
+            </div>
+          ) : compact ? (
             <>
               <div
                 className="island-compact"

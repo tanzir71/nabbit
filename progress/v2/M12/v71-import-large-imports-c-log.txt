@@ -1,0 +1,29 @@
+file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:426
+            throw new Error(`${scenario.name} (${theme}@${scale}x): ${error.message}`, {
+                  ^
+
+Error: large-links (light@1x): Expected values to be strictly equal:
+
+0 !== 200
+
+    at captureSuite (file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:426:19)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-large-imports.mjs:226:16 {
+  [cause]: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 200
+
+      at Object.ready (file:///D:/claude-upgrade-26/nabbit/scripts/verify-large-imports.mjs:169:16)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async captureSuite (file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:147:33)
+      at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-large-imports.mjs:226:16 {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+
+Node.js v24.22.2

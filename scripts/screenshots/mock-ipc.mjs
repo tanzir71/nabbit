@@ -12,6 +12,8 @@ export function installMockIpc(seed) {
   let keyboardId = seed.responses?.get_island_surface?.keyboard?.id ?? 0;
   let shortcutRecording = null;
   const recorderLabels = new Map();
+  let holdBookmarkCommit = !!seed.holdBookmarkCommit;
+  const heldBookmarkCommits = [];
   const clone = (value) => (value === undefined ? undefined : globalThis.structuredClone(value));
   const dispatch = (event, payload) => {
     for (const [id, entry] of [...listeners]) {
@@ -43,6 +45,13 @@ export function installMockIpc(seed) {
     if (seed.failures?.[command]) {
       const failure = seed.failures[command];
       throw typeof failure === "string" ? new Error(failure) : clone(failure);
+    }
+    if (
+      command === "bookmarks_commit" &&
+      holdBookmarkCommit &&
+      Object.hasOwn(seed.responses ?? {}, command)
+    ) {
+      return new Promise((resolve) => heldBookmarkCommits.push(resolve));
     }
     switch (command) {
       case "shortcuts_recording":
@@ -720,11 +729,18 @@ export function installMockIpc(seed) {
   globalThis.__NABBIT_CAPTURE__ = {
     emit: dispatch,
     patch: (value) => Object.assign(state, clone(value)),
+    settleBookmarkCommit: (value = seed.responses?.bookmarks_commit) => {
+      holdBookmarkCommit = false;
+      const pending = heldBookmarkCommits.splice(0);
+      for (const resolve of pending) resolve(clone(value));
+      return pending.length;
+    },
     snapshot: () => ({
       calls: clone(calls),
       unsupported: [...unsupported],
       state: clone(state),
       listenerCount: listeners.size,
+      pendingBookmarkCommits: heldBookmarkCommits.length,
     }),
   };
   globalThis.localStorage.setItem("nabbit.theme.v1", state.settings.theme);

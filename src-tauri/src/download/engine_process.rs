@@ -91,6 +91,7 @@ pub fn run_bounded_with_output_limit(
     limit: Duration,
     output_limit: usize,
 ) -> Result<ProbeOutput> {
+    let _engines = super::super::engine_lease::usage();
     let mut command = Command::new(path);
     command
         .args(args)

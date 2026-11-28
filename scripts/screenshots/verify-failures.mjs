@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, writeFile } from "node:fs/promises";
+import { access, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath, URL } from "node:url";
 import { parseArgs } from "node:util";
@@ -18,6 +18,7 @@ const config = outputOptions(root, values);
 const scenario = {
   ...scenarios[0],
   name: "runtime-failure",
+  retainFailures: true,
   async ready(page) {
     await page.getByRole("heading", { name: "Nabbit", exact: true }).waitFor();
     await page.evaluate(async () => {
@@ -35,7 +36,7 @@ try {
   await captureSuite(
     root,
     { milestone: config.milestone, prefix: `${config.prefix}-failure-probe`, suite: "surfaces" },
-    [scenario],
+    [{ ...scenarios.find((item) => item.name === "island-idle"), retainFailures: true }, scenario],
   );
 } catch (error) {
   failure = error;
@@ -51,13 +52,29 @@ for (const name of [
 ]) {
   await assert.rejects(access(resolve(config.folder, name)), { code: "ENOENT" });
 }
+const partial = JSON.parse(
+  await readFile(resolve(config.folder, `${config.prefix}-failure-probe-partial.json`), "utf8"),
+);
+assert.equal(partial.complete, false);
+assert.equal(partial.captures.length, 1);
+assert.equal(partial.captures[0].scenario, "island-idle");
+for (const name of [
+  partial.captures[0].file,
+  `${config.prefix}-failure-probe-failed-runtime-failure-light@1x.png`,
+]) {
+  const bytes = await readFile(resolve(config.folder, name));
+  assert(bytes.length > 24 && bytes.length <= 300000);
+}
 await writeFile(
   resolve(config.folder, `${config.prefix}-failure-check.json`),
   JSON.stringify(
     {
       consoleErrorsRejected: true,
       outboundRequestBlockedAndRejected: true,
-      failedSuitePublishesNoEvidence: true,
+      failedSuitePublishesNoAcceptanceManifest: true,
+      retainedCompletedCaptures: partial.captures.length,
+      retainedFailedCapture: true,
+      partialManifest: `${config.prefix}-failure-probe-partial.json`,
       scenarioThemeAndScaleInError: true,
       browserContextsBrowserAndPreviewClosed: true,
     },
@@ -67,5 +84,5 @@ await writeFile(
   { flag: "wx" },
 );
 globalThis.console.log(
-  "Verified runtime/network failure propagation, no failed evidence publication and complete owned-resource cleanup.",
+  "Verified runtime/network failure propagation, retained partial/failed captures without an acceptance manifest, and complete owned-resource cleanup.",
 );

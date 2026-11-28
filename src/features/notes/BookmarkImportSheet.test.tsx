@@ -12,6 +12,7 @@ vi.mock("./linksApi", () => ({
     pickHtml: vi.fn(),
     preview: vi.fn(),
     commit: vi.fn(),
+    cancel: vi.fn(),
     history: vi.fn(),
     undo: vi.fn(),
     release: vi.fn(),
@@ -88,6 +89,7 @@ beforeEach(() => {
   };
   vi.mocked(linksApi.discover).mockResolvedValue(catalog());
   vi.mocked(linksApi.release).mockResolvedValue();
+  vi.mocked(linksApi.cancel).mockResolvedValue(true);
   vi.mocked(linksApi.preview).mockResolvedValue(preview());
   vi.mocked(linksApi.history).mockResolvedValue([]);
   vi.mocked(linksApi.commit).mockResolvedValue({
@@ -104,6 +106,61 @@ beforeEach(() => {
   vi.mocked(listen).mockResolvedValue(vi.fn());
 });
 describe("Bookmark import sheet", () => {
+  it("cancels a running plan, waits for rollback, then prepares a fresh preview without publishing notes", async () => {
+    const held = deferred<Awaited<ReturnType<typeof linksApi.commit>>>();
+    vi.mocked(linksApi.commit).mockReturnValueOnce(held.promise);
+    vi.mocked(linksApi.preview)
+      .mockResolvedValueOnce(preview())
+      .mockResolvedValue(preview("new-plan"));
+    const user = userEvent.setup(),
+      changed = vi.fn(async () => {});
+    render(<BookmarkImportSheet scope={scope} close={vi.fn()} changed={changed} />);
+    const button = await screen.findByRole("button", { name: "Import 54 links" });
+    await waitFor(() => expect(button).toBeEnabled());
+    await user.click(button);
+    await user.click(screen.getByRole("button", { name: "Cancel import" }));
+    expect(linksApi.cancel).toHaveBeenCalledWith("plan-one", scope);
+    expect(screen.getByText("Cancelling import…")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Cancel import" })).toBeDisabled();
+    held.resolve({
+      id: "plan-one",
+      imported: 0,
+      duplicates: 0,
+      skipped: 1,
+      firstCardId: null,
+      undoAvailable: false,
+      cancelled: true,
+    });
+    expect(await screen.findByText("Import cancelled. No notes were changed.")).toBeVisible();
+    await waitFor(() => expect(linksApi.preview).toHaveBeenCalledTimes(2));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Import 54 links" })).toBeEnabled(),
+    );
+    expect(changed).not.toHaveBeenCalled();
+    expect(screen.queryByRole("heading", { name: /Imported/ })).toBeNull();
+  });
+  it("reports a too-late cancellation as finishing and accepts the durable result", async () => {
+    const held = deferred<Awaited<ReturnType<typeof linksApi.commit>>>();
+    vi.mocked(linksApi.commit).mockReturnValueOnce(held.promise);
+    vi.mocked(linksApi.cancel).mockResolvedValue(false);
+    const user = userEvent.setup();
+    render(<BookmarkImportSheet scope={scope} close={vi.fn()} changed={vi.fn(async () => {})} />);
+    const button = await screen.findByRole("button", { name: "Import 54 links" });
+    await waitFor(() => expect(button).toBeEnabled());
+    await user.click(button);
+    await user.click(screen.getByRole("button", { name: "Cancel import" }));
+    expect(await screen.findByText("Finishing import…")).toBeVisible();
+    held.resolve({
+      id: "plan-one",
+      imported: 54,
+      duplicates: 2,
+      skipped: 1,
+      firstCardId: "new-card",
+      undoAvailable: true,
+    });
+    expect(await screen.findByRole("heading", { name: "Imported 54 links" })).toBeVisible();
+    expect(screen.queryByText("Import cancelled. No notes were changed.")).toBeNull();
+  });
   it("previews only selected sources, defaults to Later and exposes exactly the files read", async () => {
     const user = userEvent.setup();
     render(<BookmarkImportSheet scope={scope} close={vi.fn()} changed={vi.fn(async () => {})} />);

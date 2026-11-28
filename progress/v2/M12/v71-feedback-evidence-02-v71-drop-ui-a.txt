@@ -1,0 +1,258 @@
+> nabbit@0.1.0 typecheck
+> tsc -b
+
+
+ RUN  v3.2.7 D:/claude-upgrade-26/nabbit
+
+ ❯ src/surfaces/island/IslandApp.test.tsx (4 tests | 3 failed) 2489ms
+   × keeps unsupported native drops visible from idle, restores on dismissal and creates no work 172ms
+     → expected <div class="island-drop-rejection">…(2)</div> to be null
+   × keeps unsupported native drops visible from peek, restores on dismissal and creates no work 75ms
+     → expected <div class="island-drop-rejection">…(2)</div> to be null
+   × keeps unsupported native drops visible from expanded, restores on dismissal and creates no work 2034ms
+     → expected <div class="island-drop-rejection">…(2)</div> to be null
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<main[39m
+        [33maria-hidden[39m=[32m"false"[39m
+        [33maria-label[39m=[32m"Nabbit island"[39m
+        [33mclass[39m=[32m"island-host"[39m
+        [33mdata-island-state[39m=[32m"idle"[39m
+        [33mdata-island-visibility[39m=[32m"visible"[39m
+        [33mdata-native[39m=[32m"true"[39m
+        [33mdata-reduced-motion[39m=[32m"true"[39m
+        [33mdata-shape[39m=[32m"island"[39m
+        [33mdata-theme[39m=[32m"dark"[39m
+        [33mstyle[39m=[32m"transition: none; --native-island-opacity: 1; opacity: 1; pointer-events: auto;"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"island-sr-only"[39m
+        [36m>[39m
+          [0mNabbit island[0m
+        [36m</h1>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"island-morph is-crossfading"[39m
+          [33mdata-kind[39m=[32m"idle"[39m
+          [33mdata-motion[39m=[32m"collapse"[39m
+          [33mstyle[39m=[32m"width: 112px; height: 26px;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"island-content island-content--idle"[39m
+            [33mstyle[39m=[32m"width: 112px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"island-compact"[39m
+              [33mstyle[39m=[32m"width: 112px;"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"island-outgoing"[39m
+            [33mstyle[39m=[32m"width: 0px; height: 0px; border-radius: 28px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"island-content island-content--expanded"[39m
+              [33mstyle[39m=[32m"width: 400px;"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"island-drop-rejection"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mrole[39m=[32m"alert"[39m
+                [36m>[39m
+                  [36m<h2>[39m
+                    [0mCan't use this here[0m
+                  [36m</h2>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"island-muted"[39m
+                  [36m>[39m
+                    [0mDrop files, web links or plain text into a matching destination.[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"n-button n-button--ghost n-button--md island-mini"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mDismiss[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+   ✓ does not close an opening native Peek when the activity snapshot initializes first 207ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/surfaces/island/IslandApp.test.tsx > keeps unsupported native drops visible from idle, restores on dismissal and creates no work
+ FAIL  src/surfaces/island/IslandApp.test.tsx > keeps unsupported native drops visible from peek, restores on dismissal and creates no work
+AssertionError: expected <div class="island-drop-rejection">…(2)</div> to be null
+
+- Expected:
+null
+
++ Received:
+<div
+  class="island-drop-rejection"
+>
+  <div
+    role="alert"
+  >
+    <h2>
+      Can't use this here
+    </h2>
+    <p
+      class="island-muted"
+    >
+      Drop files, web links or plain text into a matching destination.
+    </p>
+  </div>
+  <button
+    class="n-button n-button--ghost n-button--md island-mini"
+    type="button"
+  >
+    Dismiss
+  </button>
+</div>
+
+ ❯ src/surfaces/island/IslandApp.test.tsx:139:67
+    137|     fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+    138|     await waitFor(() => expect(store.getState().state).toBe(initial));
+    139|     expect(app.container.querySelector(".island-drop-rejection")).toBe…
+       |                                                                   ^
+    140|     // A synthetic browser format follows the same rejection path.
+    141|     fireEvent.drop(screen.getByRole("main"), {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/surfaces/island/IslandApp.test.tsx > keeps unsupported native drops visible from expanded, restores on dismissal and creates no work
+AssertionError: expected <div class="island-drop-rejection">…(2)</div> to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <main
+        aria-hidden="false"
+        aria-label="Nabbit island"
+        class="island-host"
+        data-island-state="idle"
+        data-island-visibility="visible"
+        data-native="true"
+        data-reduced-motion="true"
+        data-shape="island"
+        data-theme="dark"
+        style="transition: none; --native-island-opacity: 1; opacity: 1; pointer-events: auto;"
+      >
+        <h1
+          class="island-sr-only"
+        >
+          Nabbit island
+        </h1>
+        <div
+          class="island-morph is-crossfading"
+          data-kind="idle"
+          data-motion="collapse"
+          style="width: 112px; height: 26px;"
+        >
+          <div
+            class="island-content island-content--idle"
+            style="width: 112px;"
+          >
+            <div
+              class="island-compact"
+              style="width: 112px;"
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            class="island-outgoing"
+            style="width: 0px; height: 0px; border-radius: 28px;"
+          >
+            <div
+              class="island-content island-content--expanded"
+              style="width: 400px;"
+            >
+              <div
+                class="island-drop-rejection"
+              >
+                <div
+                  role="alert"
+                >
+                  <h2>
+                    Can't use this here
+                  </h2>
+                  <p
+                    class="island-muted"
+                  >
+                    Drop files, web links or plain text into a matching destination.
+                  </p>
+                </div>
+                <button
+                  class="n-button n-button--ghost n-button--md island-mini"
+                  type="button"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+
+- Expected:
+null
+
++ Received:
+<div
+  class="island-drop-rejection"
+>
+  <div
+    role="alert"
+  >
+    <h2>
+      Can't use this here
+    </h2>
+    <p
+      class="island-muted"
+    >
+      Drop files, web links or plain text into a matching destination.
+    </p>
+  </div>
+  <button
+    class="n-button n-button--ghost n-button--md island-mini"
+    type="button"
+  >
+    Dismiss
+  </button>
+</div>
+
+ ❯ src/surfaces/island/IslandApp.test.tsx:147:87
+    145|     expect(await screen.findByRole("alert")).toHaveTextContent("Can't …
+    146|     act(() => store.getState().dispatch({ type: "escape" }));
+    147|     await waitFor(() => expect(app.container.querySelector(".island-dr…
+       |                                                                                       ^
+    148|     act(() => store.getState().dispatch({ type: "open" }));
+    149|     await waitFor(() => expect(store.getState().state).toBe("expanded"…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  21:09:34
+   Duration  5.17s (transform 1.08s, setup 93ms, collect 1.28s, tests 2.49s, environment 539ms, prepare 109ms)

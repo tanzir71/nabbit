@@ -3,6 +3,7 @@ import { api } from "../lib/ipc";
 import { useAppStore } from "../store/useAppStore";
 import { useNotesStore } from "../store/notesStore";
 import { PresetChip } from "../components/PresetChip";
+import { Button } from "../components/Button";
 import { NoteCard } from "../components/NoteCard";
 import { DesignIcon } from "../components/DesignIcon";
 import { NotesIcon } from "../features/notes/NotesIcon";
@@ -31,6 +32,7 @@ export function NotesView({ navigation }: { navigation?: NotesNavigation | null 
   const [label, setLabel] = useState("");
   const [view, setView] = useState<View>("notes");
   const [search, setSearch] = useState<string | null>(null);
+  const [page, setPage] = useState({ filter: "", limit: 200 });
   const [announcement, setAnnouncement] = useState("");
   const [editing, setEditing] = useState<StoredNote | null>(null);
   const [importing, setImporting] = useState(false);
@@ -77,8 +79,10 @@ export function NotesView({ navigation }: { navigation?: NotesNavigation | null 
     search ?? "",
     scope ? preferences : undefined,
   );
-  const pinned = found.filter((c) => c.value.pinned),
-    others = found.filter((c) => !c.value.pinned);
+  const filterKey = JSON.stringify([view, filter, label, search, scope]);
+  const limit = page.filter === filterKey ? page.limit : 200;
+  const pinned = found.filter((c) => c.value.pinned).slice(0, limit),
+    others = found.filter((c) => !c.value.pinned).slice(0, Math.max(0, limit - pinned.length));
   useEffect(() => {
     let active = true,
       stop: (() => void) | undefined;
@@ -383,6 +387,24 @@ export function NotesView({ navigation }: { navigation?: NotesNavigation | null 
                 {group(
                   pinned.length ? "Others" : view === "notes" ? "Notes" : titleCase(view),
                   others,
+                )}
+                {found.length > 200 && (
+                  <div className="notes-more">
+                    <p role="status">
+                      Showing {Math.min(limit, found.length).toLocaleString()} of{" "}
+                      {found.length.toLocaleString()} notes
+                    </p>
+                    <Button
+                      size="sm"
+                      aria-disabled={limit >= found.length}
+                      onClick={() => {
+                        if (limit < found.length)
+                          setPage({ filter: filterKey, limit: limit + 200 });
+                      }}
+                    >
+                      {limit >= found.length ? "All notes shown" : "Show more notes"}
+                    </Button>
+                  </div>
                 )}
               </>
             ) : (

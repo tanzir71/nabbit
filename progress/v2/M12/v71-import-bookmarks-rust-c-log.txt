@@ -1,0 +1,48 @@
+Compiling nabbit v0.1.0 (D:\claude-upgrade-26\nabbit\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 33s
+     Running unittests src\lib.rs (target\debug\deps\nabbit_lib-99ec4c6d7a237363.exe)
+
+running 27 tests
+test notes::links::capture::tests::a_workspace_change_during_title_fetch_preserves_both_scopes ... ok
+test notes::links::capture::tests::captured_title_is_frozen_for_retries_and_invalid_input_never_fetches ... ok
+test notes::links::control::tests::cancel_before_start_during_work_and_after_commit_have_distinct_outcomes ... ok
+test notes::links::intake::tests::selection_policy_never_reads_private_elements_and_only_accepts_web_links ... ok
+test notes::links::intake::tests::url_intent_is_unsaved_and_keeps_the_original_scope_epoch ... ok
+test notes::links::parse::tests::chromium_and_netscape_dom_preserve_same_folders_dates_and_safe_links ... ok
+test notes::links::parse::tests::normalization_is_for_identity_and_cleaning_preserves_anchor ... ok
+test notes::links::parse::tests::streaming_large_json_and_html_keep_unicode_folders_dates_and_root_order ... FAILED
+test notes::links::parse::tests::streaming_rejects_trailing_data_invalid_utf8_and_oversize_inputs ... ok
+test notes::links::parse::tests::unsafe_schemes_and_oversize_titles_never_become_cards ... ok
+test notes::links::parse::tests::unsupported_links_are_skipped_before_their_invalid_metadata_is_read ... ok
+test notes::links::sources::tests::allow_list_rejects_non_bookmark_paths_before_opening_them ... ok
+test notes::links::tests::bookmark_capture_receipt_freezes_enriched_title_and_deduped_id ... ok
+test notes::links::tests::bulk_actions_are_atomic_stale_guarded_and_preserve_full_values ... ok
+test notes::links::tests::cancellation_and_session_release_reach_a_running_import_while_it_holds_the_database ... ok
+test notes::links::tests::cancellation_at_the_final_progress_tick_still_rolls_back_the_entire_import ... ok
+test notes::links::tests::cancelling_a_large_import_rolls_back_cards_receipt_and_outbox_then_a_new_plan_retries ... ok
+test notes::links::tests::dedupe_includes_workspace_existing_links_and_can_be_disabled ... ok
+test notes::links::tests::duplicate_source_folders_are_unioned_on_one_new_card_and_remain_one_undo_group ... ok
+test notes::links::tests::firefox_live_wal_chromium_and_html_import_the_same_cards_without_other_file_reads ... ok
+test notes::links::tests::html_keeps_export_values_and_tack_numeric_add_dates ... ok
+test notes::links::tests::import_is_atomic_once_only_and_one_durable_undo_group ... ok
+test notes::links::tests::invalid_item_rolls_back_the_entire_import_and_receipt ... ok
+test notes::links::tests::preview_session_is_window_bound_rechecks_duplicates_and_replays_after_release ... ok
+test notes::links::tests::ten_thousand_links_import_in_bounded_progress_batches_and_undo_after_restart ... ok
+test notes::links::title::tests::og_title_precedes_title_entities_decode_and_utf16_limit_is_respected ... ok
+test notes::links::title_tests::local_metadata_fixture_proves_og_fallback_caps_redirects_timeout_and_no_auth_material ... ok
+
+failures:
+
+---- notes::links::parse::tests::streaming_large_json_and_html_keep_unicode_folders_dates_and_root_order stdout ----
+
+thread 'notes::links::parse::tests::streaming_large_json_and_html_keep_unicode_folders_dates_and_root_order' (49508) panicked at src\notes\links\parse.rs:242:10:
+called `Result::unwrap()` on an `Err` value: Json(Error("EOF while parsing an object", line: 1, column: 1158159))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    notes::links::parse::tests::streaming_large_json_and_html_keep_unicode_folders_dates_and_root_order
+
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 389 filtered out; finished in 16.36s
+
+error: test failed, to rerun pass `--lib`

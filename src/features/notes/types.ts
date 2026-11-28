@@ -28,7 +28,7 @@ export interface CardValue {
   trashedAt: string | null;
   completed: boolean;
   status?: "open" | "active" | "blocked" | "done";
-  color: NoteColor;
+  color: string;
   rank: string;
   projectId: string | null;
   createdAt: string;
@@ -72,14 +72,13 @@ export type NotePatch = Partial<
     | "items"
     | "labels"
     | "priority"
-    | "color"
     | "pinned"
     | "archived"
     | "trashedAt"
     | "completed"
     | "status"
   >
->;
+> & { color?: NoteColor };
 export type NotesView = "notes" | "links" | "archive" | "trash";
 export function visibleNotes(
   cards: StoredNote[],

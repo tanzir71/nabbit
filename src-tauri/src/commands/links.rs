@@ -119,13 +119,18 @@ pub async fn bookmarks_commit(
             &plan_id,
             0,
             0,
-            if result.is_ok() {
+            if result.as_ref().is_ok_and(|result| result.cancelled) {
+                JobState::Cancelled
+            } else if result.is_ok() {
                 JobState::Done
             } else {
                 JobState::Failed
             },
         );
         if let Ok(result) = &result {
+            if result.cancelled {
+                return Ok(result.clone());
+            }
             super::notes::publish(&app);
             if let Some(id) = &result.first_card_id {
                 crate::island::activity_bus::publish(
@@ -146,6 +151,16 @@ pub async fn bookmarks_commit(
     })
     .await
     .map_err(|_| msg("Bookmark import stopped; reopen Notes to check recent imports"))?
+}
+#[tauri::command]
+pub fn bookmarks_cancel(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+    plan_id: String,
+    expected_scope: Option<Context>,
+) -> Result<bool> {
+    app.state::<Service>()
+        .cancel(&owner(&window)?, &plan_id, expected_scope.as_ref())
 }
 #[tauri::command]
 pub fn bookmarks_release(

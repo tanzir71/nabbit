@@ -98,6 +98,31 @@ beforeEach(() => {
 });
 
 describe("local Notes view", () => {
+  // This large JSDOM fixture checks row bounds and full-collection search,
+  // rather than treating the test runner's default timeout as a latency budget.
+  it("bounds imported note cards while keeping all pinned cards and offscreen search reachable", async () => {
+    rows = Array.from({ length: 10001 }, (_, index) =>
+      card({
+        id: `large-${index}`,
+        title: `Imported ${index}`,
+        kind: "bookmark",
+        url: `https://example.invalid/${index}`,
+        pinned: index === 10000,
+      }),
+    );
+    const user = userEvent.setup();
+    const { container } = render(<NotesView />);
+    await waitFor(() => expect(container.querySelectorAll(".notes-card-wrap")).toHaveLength(200));
+    expect(screen.getByRole("button", { name: "Imported 10000" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Show more notes" }));
+    expect(container.querySelectorAll(".notes-card-wrap")).toHaveLength(400);
+    fireEvent(window, new CustomEvent("nabbit:focus-notes-search"));
+    fireEvent.change(await screen.findByRole("searchbox", { name: "Search notes" }), {
+      target: { value: "Imported 9999" },
+    });
+    expect(container.querySelectorAll(".notes-card-wrap")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Imported 9999" })).toBeVisible();
+  }, 15000);
   it("consumes a navigation draft without creating or reading a persisted card", async () => {
     const request = prepareCapture({
       ...blankCapture(null),

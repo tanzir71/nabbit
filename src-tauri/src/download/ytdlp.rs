@@ -81,6 +81,7 @@ pub fn probe_metadata_with_browser(
     url: &str,
     browser: Option<super::options::Browser>,
 ) -> Result<DownloadMetadata> {
+    let _engines = super::engine_lease::usage();
     let normalized = crate::capture::web_url(url)?;
     let Some(ytdlp) = resolve_engine(app_data_dir, "yt-dlp") else {
         return Ok(fallback_metadata(&normalized, "yt-dlp sidecar missing"));

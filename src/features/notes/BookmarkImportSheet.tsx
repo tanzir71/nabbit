@@ -49,6 +49,12 @@ export function BookmarkImportSheet({
     [result, setResult] = useState<BookmarkImport | null>(null),
     [history, setHistory] = useState<BookmarkImport[]>([]),
     [progress, setProgress] = useState<ImportProgress | null>(null);
+  const [importing, setImporting] = useState(false),
+    [cancellation, setCancellation] = useState<"idle" | "requesting" | "requested" | "finishing">(
+      "idle",
+    ),
+    [notice, setNotice] = useState(""),
+    [previewRevision, setPreviewRevision] = useState(0);
   const [connection, setConnection] = useState<{
       initial: TackConnection;
       profile: TackProfile;
@@ -78,6 +84,7 @@ export function BookmarkImportSheet({
     const generation = ++loadGeneration.current;
     setBusy(true);
     setError("");
+    setNotice("");
     setPreview(null);
     setResult(null);
     setDestination(scope);
@@ -161,7 +168,17 @@ export function BookmarkImportSheet({
     return () => {
       active = false;
     };
-  }, [catalog, selected, destination, options, stale, readOnly, result, fingerprint]);
+  }, [
+    catalog,
+    selected,
+    destination,
+    options,
+    stale,
+    readOnly,
+    result,
+    fingerprint,
+    previewRevision,
+  ]);
   const pick = async () => {
     if (working.current || !catalog) return;
     working.current = true;
@@ -192,9 +209,18 @@ export function BookmarkImportSheet({
     setBusy(true);
     setError("");
     committing.current = ready.planId;
+    setImporting(true);
+    setCancellation("idle");
+    setNotice("");
     try {
       const saved = await linksApi.commit(ready.planId, destination);
       if (alive.current) {
+        if (saved.cancelled) {
+          setNotice("Import cancelled. No notes were changed.");
+          setPreview(null);
+          setPreviewRevision((revision) => revision + 1);
+          return;
+        }
         setResult(saved);
         setHistory(await linksApi.history(destination));
         await changed();
@@ -208,8 +234,25 @@ export function BookmarkImportSheet({
       working.current = false;
       committing.current = null;
       if (alive.current) {
+        setImporting(false);
+        setCancellation("idle");
         setBusy(false);
         setProgress(null);
+      }
+    }
+  };
+  const cancel = async () => {
+    const id = committing.current;
+    if (!id || cancellation !== "idle") return;
+    setCancellation("requesting");
+    try {
+      const accepted = await linksApi.cancel(id, destination);
+      if (alive.current && committing.current === id)
+        setCancellation(accepted ? "requested" : "finishing");
+    } catch {
+      if (alive.current && committing.current === id) {
+        setCancellation("idle");
+        setError("Cancellation could not be requested. Try Cancel import again.");
       }
     }
   };
@@ -278,6 +321,11 @@ export function BookmarkImportSheet({
           {error && (
             <p role="alert" className="links-error">
               {error}
+            </p>
+          )}
+          {notice && (
+            <p className="bookmark-import-help" role="status">
+              {notice}
             </p>
           )}
           {result ? (
@@ -489,11 +537,20 @@ export function BookmarkImportSheet({
           )}
         </div>
         <footer>
-          <p>
-            {destination
-              ? "Read on this PC; links go only to your Tack"
-              : "Read on this PC; links stay on this PC"}
+          <p role={importing ? "status" : undefined}>
+            {importing && cancellation !== "idle"
+              ? cancellation === "finishing"
+                ? "Finishing import…"
+                : "Cancelling import…"
+              : destination
+                ? "Read on this PC; links go only to your Tack"
+                : "Read on this PC; links stay on this PC"}
           </p>
+          {importing && (
+            <Button size="sm" disabled={cancellation !== "idle"} onClick={() => void cancel()}>
+              Cancel import
+            </Button>
+          )}
           {result ? (
             <Button size="sm" variant="primary" disabled={busy} onClick={close}>
               Done

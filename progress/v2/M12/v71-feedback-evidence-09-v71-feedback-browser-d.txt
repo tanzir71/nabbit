@@ -1,0 +1,25 @@
+file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:450
+            throw new Error(`${scenario.name} (${theme}@${scale}x): ${error.message}`, {
+                  ^
+
+Error: island-edge-media-expanded (light@1x): locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('.island-morph > .island-content').locator('.island-ellipsis').first() to be visible
+
+    at captureSuite (file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:450:19)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-island-edge-feedback.mjs:290:16 {
+  [cause]: locator.waitFor: Timeout 10000ms exceeded.
+  Call log:
+    - waiting for locator('.island-morph > .island-content').locator('.island-ellipsis').first() to be visible
+
+      at Object.ready (D:\claude-upgrade-26\nabbit\scripts\verify-island-edge-feedback.mjs:212:20)
+      at async captureSuite (D:\claude-upgrade-26\nabbit\scripts\screenshots\harness.mjs:149:33)
+      at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-island-edge-feedback.mjs:290:16 {
+    log: [
+      "  - waiting for locator('.island-morph > .island-content').locator('.island-ellipsis').first() to be visible"
+    ],
+    name: 'TimeoutError'
+  }
+}
+
+Node.js v24.22.2

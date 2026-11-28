@@ -131,8 +131,13 @@ export function MediaPlayer({ peek = false }: { peek?: boolean }) {
     );
   const titles = (
     <div className="media-titles">
-      <strong className="island-ellipsis">{session.title || "Untitled media"}</strong>
-      <span className="island-muted island-ellipsis">
+      <strong className="island-ellipsis" title={session.title || "Untitled media"}>
+        {session.title || "Untitled media"}
+      </strong>
+      <span
+        className="island-muted island-ellipsis"
+        title={[session.artist, session.app].filter(Boolean).join(" · ")}
+      >
         {[session.artist, session.app].filter(Boolean).join(" · ")}
       </span>
     </div>
@@ -204,6 +209,7 @@ export function MediaPlayer({ peek = false }: { peek?: boolean }) {
               key={s.id}
               surface="island"
               selected={s.id === session.id}
+              title={s.app || "Media player"}
               onClick={() => {
                 setActionError("");
                 void mediaApi.select(s.id).catch((e) => setActionError(String(e)));

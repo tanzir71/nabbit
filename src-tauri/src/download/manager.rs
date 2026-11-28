@@ -140,8 +140,11 @@ impl DownloadManager {
             })
         };
         let job = job_from_metadata(metadata, options);
-        self.db
-            .insert_download_and_preset(&job, request.remember_for_site)?;
+        self.db.enqueue_download_batch(
+            std::slice::from_ref(&job),
+            request.remember_for_site,
+            &job.url,
+        )?;
         {
             let mut inner = self
                 .inner
@@ -185,7 +188,7 @@ impl DownloadManager {
             .lock()
             .map_err(|_| msg("download manager lock poisoned"))?;
         self.db
-            .insert_download_batch(&jobs, request.remember_for_site, &normalized)?;
+            .enqueue_download_batch(&jobs, request.remember_for_site, &normalized)?;
         for job in &jobs {
             if let Some(browser) = request.cookies_from_browser {
                 inner.browsers.insert(job.id.clone(), browser);
@@ -240,7 +243,7 @@ impl DownloadManager {
         job.error = None;
         job.failure = None;
         job.updated_at = Utc::now();
-        self.db.update_download(&job)?;
+        self.db.requeue_download(&job)?;
         inner.advance(id);
         match recovery {
             super::errors::Recovery::SignIn { browser } => {
@@ -331,7 +334,7 @@ impl DownloadManager {
         job.status = "queued".into();
         job.error = None;
         job.updated_at = Utc::now();
-        self.db.update_download(&job)?;
+        self.db.requeue_download(&job)?;
         inner.advance(id);
         if !inner.queue.contains(&job.id) {
             inner.queue.push_back(job.id.clone());
@@ -467,6 +470,7 @@ impl DownloadManager {
         if super::acceptance::fake() {
             return self.run_acceptance_fake_job(id, epoch);
         }
+        let _engines = super::engine_lease::usage();
 
         let inner = self
             .inner

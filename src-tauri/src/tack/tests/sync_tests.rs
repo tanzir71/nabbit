@@ -603,6 +603,90 @@ fn bad_page_rolls_back_mirrors_cards_outbox_and_cursor_together() {
 }
 
 #[test]
+fn newer_server_versions_win_despite_clock_rollback_and_future_colours_survive_unrelated_edits() {
+    let fake = Fake::start();
+    let (db, mut http, context) = connected(&fake);
+    create(&db, &context, "Clock fixture");
+    sync::cycle(&db, &context, &mut http).unwrap();
+    let original = note(&db);
+    let id = original.value["id"].as_str().unwrap().to_owned();
+    let mut future = original.value.clone();
+    future["color"] = json!("ultraviolet");
+    future["updatedAt"] = json!("2099-12-31T23:59:59.000Z");
+    future["body"] = json!("Future server clock");
+    future["futureColorMetadata"] = json!({"opaque":"preserve me"});
+    fake.state
+        .lock()
+        .unwrap()
+        .seed_for("personal", "cards", &id, future, true);
+    sync::cycle(&db, &context, &mut http).unwrap();
+    assert_eq!(note(&db).value["color"], "ultraviolet");
+    let old_version = http
+        .sync(0, &[])
+        .unwrap()
+        .changes
+        .into_iter()
+        .find(|r| r.id == id)
+        .unwrap()
+        .version;
+    let mut past = note(&db).value;
+    past["updatedAt"] = json!("1970-01-01T00:00:00.000Z");
+    past["body"] = json!("Newer server version after clock rollback");
+    fake.state
+        .lock()
+        .unwrap()
+        .seed_for("personal", "cards", &id, past, true);
+    sync::cycle(&db, &context, &mut http).unwrap();
+    let authoritative = note(&db);
+    assert_eq!(
+        authoritative.value["body"],
+        "Newer server version after clock rollback"
+    );
+    assert_eq!(authoritative.value["updatedAt"], "1970-01-01T00:00:00.000Z");
+    let new_version = http
+        .sync(0, &[])
+        .unwrap()
+        .changes
+        .into_iter()
+        .find(|r| r.id == id)
+        .unwrap()
+        .version;
+    assert!(new_version > old_version);
+    let edited = edit(
+        &db,
+        &authoritative,
+        json!({"title":"Local edit retains future colour"}),
+    );
+    let queued = db.tack_queue(&context).unwrap();
+    assert_eq!(queued.len(), 1);
+    assert_eq!(queued[0].mutation.base_version, new_version);
+    assert_eq!(queued[0].mutation.value["color"], "ultraviolet");
+    assert_eq!(
+        queued[0].mutation.value["futureColorMetadata"]["opaque"],
+        "preserve me"
+    );
+    sync::cycle(&db, &context, &mut http).unwrap();
+    assert!(db.tack_queue(&context).unwrap().is_empty());
+    assert_eq!(note(&db).value["color"], "ultraviolet");
+    assert!(db
+        .update_note_card_in(
+            &id,
+            edited.value["revision"].as_u64().unwrap(),
+            Some(&context),
+            Some(&note(&db).edit_token),
+            json!({"color":"another-future-key"})
+        )
+        .is_err());
+    edit(&db, &note(&db), json!({"color":"blue"}));
+    sync::cycle(&db, &context, &mut http).unwrap();
+    assert_eq!(note(&db).value["color"], "blue");
+    assert_eq!(
+        note(&db).value["futureColorMetadata"]["opaque"],
+        "preserve me"
+    );
+}
+
+#[test]
 fn status_only_sync_and_unrelated_cursor_pages_do_not_invalidate_notes() {
     let fake = Fake::start();
     let (db, mut http, context) = connected(&fake);

@@ -43,6 +43,25 @@ impl Database {
         remember: bool,
         site_url: &str,
     ) -> Result<()> {
+        self.store_download_batch(jobs, remember, site_url, false)
+    }
+    /// Only an explicit enqueue uses this guard. Imports/restoration can retain
+    /// existing history, while every manager entry point shares one transaction.
+    pub fn enqueue_download_batch(
+        &self,
+        jobs: &[DownloadJob],
+        remember: bool,
+        site_url: &str,
+    ) -> Result<()> {
+        self.store_download_batch(jobs, remember, site_url, true)
+    }
+    fn store_download_batch(
+        &self,
+        jobs: &[DownloadJob],
+        remember: bool,
+        site_url: &str,
+        check_queue: bool,
+    ) -> Result<()> {
         let job = jobs
             .first()
             .ok_or_else(|| msg("Choose at least one video."))?;
@@ -63,11 +82,15 @@ impl Database {
         } else {
             None
         };
+        let settings = check_queue.then(|| self.get_settings()).transpose()?;
         let mut conn = self
             .conn
             .lock()
             .map_err(|_| msg("database lock poisoned"))?;
-        let tx = conn.transaction()?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        if let Some(settings) = &settings {
+            check_download_queue(&tx, jobs, settings, None)?;
+        }
         for job in jobs {
             let options_json = job
                 .options
@@ -85,6 +108,60 @@ impl Database {
         tx.commit()?;
         Ok(())
     }
+    pub fn requeue_download(&self, job: &DownloadJob) -> Result<()> {
+        let settings = self.get_settings()?;
+        let mut conn = self
+            .conn
+            .lock()
+            .map_err(|_| msg("database lock poisoned"))?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        check_download_queue(&tx, std::slice::from_ref(job), &settings, Some(&job.id))?;
+        super::write_download_job(&tx, job)?;
+        tx.commit()?;
+        Ok(())
+    }
+}
+
+fn queue_key(job: &DownloadJob, settings: &super::models::AppSettings) -> Result<(String, String)> {
+    let options = match &job.options {
+        Some(options) => options.clone(),
+        None => DownloadOptions::from_legacy(
+            &job.quality,
+            &job.playlist_mode,
+            job.playlist_range.as_deref(),
+        )?,
+    }
+    .with_defaults(&settings.output_dir, &settings.filename_template)?;
+    Ok((
+        crate::capture::web_url(&job.url)?,
+        serde_json::to_string(&options)?,
+    ))
+}
+fn check_download_queue(
+    conn: &Connection,
+    jobs: &[DownloadJob],
+    settings: &super::models::AppSettings,
+    except: Option<&str>,
+) -> Result<()> {
+    let mut keys = std::collections::HashSet::new();
+    let mut statement = conn.prepare("SELECT id,url,title,thumbnail,status,progress,speed,eta,output_path,error,quality,playlist_mode,playlist_range,created_at,updated_at,options_json FROM downloads WHERE status IN ('queued','running','paused','interrupted','failed')")?;
+    for existing in statement.query_map([], super::row_to_download_job)? {
+        let existing = existing?;
+        if except == Some(existing.id.as_str())
+            || existing.status == "failed" && !crate::download::deferred::eligible(&existing)
+        {
+            continue;
+        }
+        keys.insert(queue_key(&existing, settings)?);
+    }
+    for job in jobs {
+        if !keys.insert(queue_key(job, settings)?) {
+            return Err(msg(
+                "This link is already in the queue with these options. Use its existing download.",
+            ));
+        }
+    }
+    Ok(())
 }
 
 #[cfg(test)]

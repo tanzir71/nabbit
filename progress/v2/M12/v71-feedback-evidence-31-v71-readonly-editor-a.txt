@@ -1,0 +1,226 @@
+RUN  v3.2.7 D:/claude-upgrade-26/nabbit
+
+ ❯ src/features/notes/NoteEditor.test.tsx (15 tests | 1 failed) 7278ms
+   × Notes editor > preserves an open draft and blocks mouse and keyboard saves when the workspace becomes read-only 1177ms
+     → Found multiple elements with the role "status"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<p[39m
+  [33mrole[39m=[32m"status"[39m
+[36m>[39m
+  [0mRead-only workspace[0m
+[36m</p>[39m
+
+Ignored nodes: comments, script, style
+[36m<span[39m
+  [33mrole[39m=[32m"status"[39m
+[36m>[39m
+  [0mUnsaved changes[0m
+[36m</span>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<dialog[39m
+  [33maria-labelledby[39m=[32m":r0:"[39m
+  [33mclass[39m=[32m"note-dialog note-editor"[39m
+  [33mdata-color[39m=[32m"green"[39m
+  [33mopen[39m=[32m""[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"note-sheet"[39m
+  [36m>[39m
+    [36m<header[39m
+      [33mclass[39m=[32m"note-editor-toolbar"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"note-editor-ref"[39m
+      [36m>[39m
+        [0mtck-24[0m
+      [36m</span>[39m
+      [36m<button[39m
+        [33maria-label[39m=[32m"Task properties"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"n-badge n-badge--neutral"[39m
+        [36m>[39m
+          [0mTask[0m
+        [36m</span>[39m
+      [36m</button>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"note-toolbar-spacer"[39m
+      [36m/>[39m
+      [36m<button[39m
+        [33maria-label[39m=[32m"Pop out note"[39m
+        [33mclass[39m=[32m"n-icon-button n-icon-button--ghost"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtitle[39m=[32m"Pop out note"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"n-asset"[39m
+          [33mstyle[39m=[32m"width: 18px; height: 18px; --asset: url(\"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M15.75%206.75V4.5C15.75%204.10218%2015.592%203.72064%2015.3107%203.43934C15.0294%203.15804%2014.6478%203%2014.25%203H3C2.60218%203%202.22064%203.15804%201.93934%203.43934C1.65804%203.72064%201.5%204.10218%201.5%204.5V12C1.5%2012.825%202.175%2013.5%203%2013.5H6'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M10.5%209.75H15C15.8284%209.75%2016.5%2010.4216%2016.5%2011.25V13.5C16.5%2014.3284%2015.8284%2015%2015%2015H10.5C9.67157%2015%209%2014.3284%209%2013.5V11.25C9%2010.4216%209.67157%209.75%2010.5%209.75Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e\");"[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m""[39m
+            [33mdata-asset[39m=[32m"notes-editor/2d710.svg"[39m
+            [33mdraggable[39m=[32m"false"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33msrc[39m=[32m"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M15.75%206.75V4.5C15.75%204.10218%2015.592%203.72064%2015.3107%203.43934C15.0294%203.15804%2014.6478%203%2014.25%203H3C2.60218%203%202.22064%203.15804%201.93934%203.43934C1.65804%203.72064%201.5%204.10218%201.5%204.5V12C1.5%2012.825%202.175%2013.5%203%2013.5H6'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M10.5%209.75H15C15.8284%209.75%2016.5%2010.4216%2016.5%2011.25V13.5C16.5%2014.3284%2015.8284%2015%2015%2015H10.5C9.67157%2015%209%2014.3284%209%2013.5V11.25C9%2010.4216%209.67157%209.75%2010.5%209.75Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e"[39m
+            [33mwidth[39m=[32m"18"[39m
+          [36m/>[39m
+        [36m</span>[39m
+      [36m</button>[39m
+      [36m<button[39m
+        [33maria-label[39m=[32m"Pin note"[39m
+        [33maria-pressed[39m=[32m"false"[39m
+        [33mclass[39m=[32m"n-icon-button n-icon-button--ghost"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtitle[39m=[32m"Pin note"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"n-asset"[39m
+          [33mstyle[39m=[32m"width: 18px; height: 18px; --asset: url(\"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9%2012.75V16.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M6.75%208.07C6.74985%208.34906%206.67186%208.62255%206.52479%208.85972C6.37772%209.09688%206.16741%209.28832%205.9175%209.4125L4.5825%2010.0875C4.33259%2010.2117%204.12228%2010.4031%203.97521%2010.6403C3.82814%2010.8774%203.75015%2011.1509%203.75%2011.43V12C3.75%2012.1989%203.82902%2012.3897%203.96967%2012.5303C4.11032%2012.671%204.30109%2012.75%204.5%2012.75H13.5C13.6989%2012.75%2013.8897%2012.671%2014.0303%2012.5303C14.171%2012.3897%2014.25%2012.1989%2014.25%2012V11.43C14.2499%2011.1509%2014.1719%2010.8774%2014.0248%2010.6403C13.8777%2010.4031%2013.6674%2010.2117%2013.4175%2010.0875L12.0825%209.4125C11.8326%209.28832%2011.6223%209.09688%2011.4752%208.85972C11.3281%208.62255%2011.2501%208.34906%2011.25%208.07V5.25C11.25%205.05109%2011.329%204.86032%2011.4697%204.71967C11.6103%204.57902%2011.8011%204.5%2012%204.5C12.3978%204.5%2012.7794%204.34196%2013.0607%204.06066C13.342%203.77936%2013.5%203.39782%2013.5%203C13.5%202.60218%2013.342%202.22064%2013.0607%201.93934C12.7794%201.65804%2012.3978%201.5%2012%201.5H6C5.60218%201.5%205.22064%201.65804%204.93934%201.93934C4.65804%202.22064%204.5%202.60218%204.5%203C4.5%203.39782%204.65804%203.77936%204.93934%204.06066C5.22064%204.34196%205.60218%204.5%206%204.5C6.19891%204.5%206.38968%204.57902%206.53033%204.71967C6.67098%204.86032%206.75%205.05109%206.75%205.25V8.07Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e\");"[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m""[39m
+            [33mdata-asset[39m=[32m"notes-editor/ca3cc.svg"[39m
+            [33mdraggable[39m=[32m"false"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33msrc[39m=[32m"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9%2012.75V16.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M6.75%208.07C6.74985%208.34906%206.67186%208.62255%206.52479%208.85972C6.37772%209.09688%206.16741%209.28832%205.9175%209.4125L4.5825%2010.0875C4.33259%2010.2117...
+   ✓ Notes editor > renders an unknown Tack colour as default and preserves its key when saving text  1066ms
+   ✓ Notes editor > edits the last of 10,000 virtualized items without losing offscreen values or unknown metadata  990ms
+   ✓ Notes editor > opens a clean persisted note in a sticky and closes only after native success 164ms
+   ✓ Notes editor > saves editor changes before popping out and keeps the saved note when creation fails  647ms
+   ✓ Notes editor > leaves a failed editor save open without creating a stale sticky  464ms
+   ✓ Notes editor > submits changed fields with stable checklist IDs and original scope/token  588ms
+   ✓ Notes editor > requires a decision before closing a dirty draft and preserves failed saves  679ms
+   ✓ Notes editor > saves reminders with all unedited fields and optimistic tokens  451ms
+   ✓ Notes editor > blocks a draft after a workspace switch without overwriting its text  313ms
+   ✓ Notes editor > shows attachment and conflict history text safely and supports task completion  431ms
+   ✓ Conflict decisions and sync states > uses the frozen conflict guards for keepLocal 93ms
+   ✓ Conflict decisions and sync states > uses the frozen conflict guards for useRemote 90ms
+   ✓ Conflict decisions and sync states > does not submit another choice after a stale conflict until reloaded 97ms
+   ✓ Conflict decisions and sync states > covers all protocol states and never claims unsent changes are synced 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/notes/NoteEditor.test.tsx > Notes editor > preserves an open draft and blocks mouse and keyboard saves when the workspace becomes read-only
+TestingLibraryElementError: Found multiple elements with the role "status"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<p
+  role="status"
+>
+  Read-only workspace
+</p>
+
+Ignored nodes: comments, script, style
+<span
+  role="status"
+>
+  Unsaved changes
+</span>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<dialog
+  aria-labelledby=":r0:"
+  class="note-dialog note-editor"
+  data-color="green"
+  open=""
+>
+  <div
+    class="note-sheet"
+  >
+    <header
+      class="note-editor-toolbar"
+    >
+      <span
+        class="note-editor-ref"
+      >
+        tck-24
+      </span>
+      <button
+        aria-label="Task properties"
+        type="button"
+      >
+        <span
+          class="n-badge n-badge--neutral"
+        >
+          Task
+        </span>
+      </button>
+      <span
+        class="note-toolbar-spacer"
+      />
+      <button
+        aria-label="Pop out note"
+        class="n-icon-button n-icon-button--ghost"
+        disabled=""
+        title="Pop out note"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="n-asset"
+          style="width: 18px; height: 18px; --asset: url(\"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M15.75%206.75V4.5C15.75%204.10218%2015.592%203.72064%2015.3107%203.43934C15.0294%203.15804%2014.6478%203%2014.25%203H3C2.60218%203%202.22064%203.15804%201.93934%203.43934C1.65804%203.72064%201.5%204.10218%201.5%204.5V12C1.5%2012.825%202.175%2013.5%203%2013.5H6'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M10.5%209.75H15C15.8284%209.75%2016.5%2010.4216%2016.5%2011.25V13.5C16.5%2014.3284%2015.8284%2015%2015%2015H10.5C9.67157%2015%209%2014.3284%209%2013.5V11.25C9%2010.4216%209.67157%209.75%2010.5%209.75Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e\");"
+        >
+          <img
+            alt=""
+            data-asset="notes-editor/2d710.svg"
+            draggable="false"
+            height="18"
+            src="data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M15.75%206.75V4.5C15.75%204.10218%2015.592%203.72064%2015.3107%203.43934C15.0294%203.15804%2014.6478%203%2014.25%203H3C2.60218%203%202.22064%203.15804%201.93934%203.43934C1.65804%203.72064%201.5%204.10218%201.5%204.5V12C1.5%2012.825%202.175%2013.5%203%2013.5H6'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M10.5%209.75H15C15.8284%209.75%2016.5%2010.4216%2016.5%2011.25V13.5C16.5%2014.3284%2015.8284%2015%2015%2015H10.5C9.67157%2015%209%2014.3284%209%2013.5V11.25C9%2010.4216%209.67157%209.75%2010.5%209.75Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e"
+            width="18"
+          />
+        </span>
+      </button>
+      <button
+        aria-label="Pin note"
+        aria-pressed="false"
+        class="n-icon-button n-icon-button--ghost"
+        disabled=""
+        title="Pin note"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="n-asset"
+          style="width: 18px; height: 18px; --asset: url(\"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9%2012.75V16.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M6.75%208.07C6.74985%208.34906%206.67186%208.62255%206.52479%208.85972C6.37772%209.09688%206.16741%209.28832%205.9175%209.4125L4.5825%2010.0875C4.33259%2010.2117%204.12228%2010.4031%203.97521%2010.6403C3.82814%2010.8774%203.75015%2011.1509%203.75%2011.43V12C3.75%2012.1989%203.82902%2012.3897%203.96967%2012.5303C4.11032%2012.671%204.30109%2012.75%204.5%2012.75H13.5C13.6989%2012.75%2013.8897%2012.671%2014.0303%2012.5303C14.171%2012.3897%2014.25%2012.1989%2014.25%2012V11.43C14.2499%2011.1509%2014.1719%2010.8774%2014.0248%2010.6403C13.8777%2010.4031%2013.6674%2010.2117%2013.4175%2010.0875L12.0825%209.4125C11.8326%209.28832%2011.6223%209.09688%2011.4752%208.85972C11.3281%208.62255%2011.2501%208.34906%2011.25%208.07V5.25C11.25%205.05109%2011.329%204.86032%2011.4697%204.71967C11.6103%204.57902%2011.8011%204.5%2012%204.5C12.3978%204.5%2012.7794%204.34196%2013.0607%204.06066C13.342%203.77936%2013.5%203.39782%2013.5%203C13.5%202.60218%2013.342%202.22064%2013.0607%201.93934C12.7794%201.65804%2012.3978%201.5%2012%201.5H6C5.60218%201.5%205.22064%201.65804%204.93934%201.93934C4.65804%202.22064%204.5%202.60218%204.5%203C4.5%203.39782%204.65804%203.77936%204.93934%204.06066C5.22064%204.34196%205.60218%204.5%206%204.5C6.19891%204.5%206.38968%204.57902%206.53033%204.71967C6.67098%204.86032%206.75%205.05109%206.75%205.25V8.07Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e\");"
+        >
+          <img
+            alt=""
+            data-asset="notes-editor/ca3cc.svg"
+            draggable="false"
+            height="18"
+            src="data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9%2012.75V16.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M6.75%208.07C6.74985%208.34906%206.67186%208.62255%206.52479%208.85972C6.37772%209.09688%206.16741%209.28832%205.9175%209.4125L4.5825%2010.0875C4.33259%2010.2117...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/notes/NoteEditor.test.tsx:100:15
+     98|     await user.type(ui.getByLabelText("Note title"), "Keep this unsave…
+     99|     act(() => useNotesStore.setState({ readOnly: true }));
+    100|     expect(ui.getByRole("status")).toHaveTextContent("Read-only worksp…
+       |               ^
+    101|     expect(ui.getByLabelText("Note title")).toBeDisabled();
+    102|     expect(ui.getByLabelText("Note title")).toHaveValue("Keep this uns…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  21:21:52
+   Duration  11.38s (transform 946ms, setup 161ms, collect 1.40s, tests 7.28s, environment 1.05s, prepare 161ms)

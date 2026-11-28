@@ -11,7 +11,7 @@ use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use sha2::{Digest, Sha256};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use uuid::Uuid;
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -49,6 +49,21 @@ pub struct ImportResult {
     pub skipped: usize,
     pub undo_available: bool,
     pub first_card_id: Option<String>,
+    #[serde(default)]
+    pub cancelled: bool,
+}
+impl ImportResult {
+    pub fn cancelled(plan: &Plan) -> Self {
+        Self {
+            id: plan.id.clone(),
+            imported: 0,
+            duplicates: 0,
+            skipped: plan.skipped,
+            undo_available: false,
+            first_card_id: None,
+            cancelled: true,
+        }
+    }
 }
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -206,9 +221,31 @@ impl Database {
             duplicates,
         ))
     }
+    #[cfg(test)]
     pub(crate) fn import_bookmarks(
         &self,
         plan: &Plan,
+        progress: impl FnMut(usize, usize),
+    ) -> Result<ImportResult> {
+        self.import_bookmarks_cancellable(plan, &super::control::Control::default(), progress)
+    }
+    pub(crate) fn import_bookmarks_cancellable(
+        &self,
+        plan: &Plan,
+        control: &super::control::Control,
+        progress: impl FnMut(usize, usize),
+    ) -> Result<ImportResult> {
+        if !control.start()? {
+            return Ok(ImportResult::cancelled(plan));
+        }
+        let result = self.write_bookmarks(plan, control, progress);
+        control.finish(result.as_ref().is_ok_and(|result| !result.cancelled));
+        result
+    }
+    fn write_bookmarks(
+        &self,
+        plan: &Plan,
+        control: &super::control::Control,
         mut progress: impl FnMut(usize, usize),
     ) -> Result<ImportResult> {
         valid(plan)?;
@@ -238,23 +275,49 @@ impl Database {
             return Ok(result);
         }
         let mut known = known_urls(&tx, plan.scope.as_ref())?;
+        // One new card represents every source folder for the same address.
+        // Already-existing cards obey the user's Skip duplicates choice.
+        let identities = plan
+            .bookmarks
+            .iter()
+            .map(|item| parse::normalized_url(&item.url))
+            .collect::<Result<Vec<_>>>()?;
+        let mut unions: HashMap<&str, (Vec<String>, HashSet<&str>)> = HashMap::new();
+        if plan.options.skip_duplicates && plan.options.folders_as_labels {
+            for (item, identity) in plan.bookmarks.iter().zip(&identities) {
+                let (labels, seen) = unions.entry(identity).or_default();
+                for label in &item.labels {
+                    if seen.insert(label) {
+                        labels.push(label.clone());
+                    }
+                }
+            }
+        }
         let mut ids = Vec::new();
         let mut duplicates = 0;
+        let mut first: Option<String> = tx.query_row("SELECT json_extract(value,'$.rank') FROM note_cards WHERE scope=?1 ORDER BY json_extract(value,'$.rank') COLLATE BINARY,id LIMIT 1", [key], |row| row.get(0)).optional()?;
         for (i, item) in plan.bookmarks.iter().enumerate() {
-            let duplicate = !known.insert(parse::normalized_url(&item.url)?);
+            if control.cancelled() {
+                return Ok(ImportResult::cancelled(plan));
+            }
+            let duplicate = !known.insert(identities[i].clone());
             if duplicate {
                 duplicates += 1;
             }
             if !duplicate || !plan.options.skip_duplicates {
                 let id = Uuid::new_v4().to_string();
-                store::insert_note_card_dated(
+                let rank = crate::notes::rank::with_nonce(None, first.as_deref(), &id)?;
+                store::insert_note_card_ranked(
                     &tx,
                     NoteDraft {
                         title: item.title.clone(),
                         kind: Some("bookmark".into()),
                         url: item.url.clone(),
                         labels: if plan.options.folders_as_labels {
-                            item.labels.clone()
+                            unions
+                                .get(identities[i].as_str())
+                                .map(|(labels, _)| labels.clone())
+                                .unwrap_or_else(|| item.labels.clone())
                         } else {
                             vec![]
                         },
@@ -265,7 +328,9 @@ impl Database {
                     &id,
                     &json!({}),
                     item.created_at.as_deref(),
+                    &rank,
                 )?;
+                first = Some(rank);
                 ids.push(id);
             }
             if (i + 1) % 50 == 0 || i + 1 == plan.bookmarks.len() {
@@ -279,6 +344,7 @@ impl Database {
             skipped: plan.skipped,
             undo_available: !ids.is_empty(),
             first_card_id: ids.first().cloned(),
+            cancelled: false,
         };
         tx.execute(
             "INSERT INTO note_imports(id,scope,digest,ids,result) VALUES(?1,?2,?3,?4,?5)",
@@ -290,6 +356,9 @@ impl Database {
                 serde_json::to_string(&result)?
             ],
         )?;
+        if !control.seal() {
+            return Ok(ImportResult::cancelled(plan));
+        }
         tx.commit()?;
         Ok(result)
     }

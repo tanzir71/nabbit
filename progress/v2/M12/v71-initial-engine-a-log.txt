@@ -1,0 +1,29 @@
+Compiling nabbit v0.1.0 (D:\claude-upgrade-26\nabbit\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 05s
+     Running unittests src\lib.rs (target\debug\deps\nabbit_lib-ba0c4850971c5025.exe)
+
+running 16 tests
+test download::engine::tests::actual_process_timeout_reaps_the_owned_tree ... ok
+test download::engine::tests::atomic_swap_and_invalid_candidate_preserve_working_file ... ok
+test download::engine::tests::checksum_rejects_corrupt_or_missing_digest ... ok
+test download::engine::tests::daily_schedule_handles_boundaries_bad_dates_and_clock_rollback ... ok
+test download::engine::tests::engine_publication_waits_for_running_jobs_and_releases_after_replace_failure ... ok
+test download::engine::tests::explicit_runtime_path_is_one_argument_and_missing_helper_is_typed ... ok
+test download::engine::tests::extraction_reports_pass_failure_and_non_gating_offline_timeout ... ok
+test download::engine::tests::health_cache_round_trips_and_legacy_status_survives ... ok
+test download::engine::tests::health_error_is_one_reserved_activity_and_recovers_without_jobs ... ok
+test download::engine::tests::online_engine_smoke ... ignored, online-only engine probe; network is not an acceptance gate
+test download::engine::tests::persisted_health_survives_restart_and_getter_creates_no_jobs ... ok
+test download::engine::tests::target_assets_do_not_ship_x64_under_an_arm_name ... ok
+test download::engine::tests::version_fixtures_validate_identity_and_minimums ... ok
+test download::engine_lease::tests::nested_and_parallel_users_finish_before_publication_and_new_jobs_wait_during_swap ... ok
+test island::presentation_tests::engine_health_error_draws_its_own_copy_and_fix_then_clears ... ok
+test tools::media::tests::gpu_probe_order_requires_a_real_success_and_cache_tracks_driver_and_engine ... ok
+
+test result: ok. 15 passed; 0 failed; 1 ignored; 0 measured; 392 filtered out; finished in 0.39s
+
+     Running unittests src\main.rs (target\debug\deps\nabbit-cbb3993db2366d59.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,48 @@
+RUN  v3.2.7 D:/claude-upgrade-26/nabbit
+
+ ❯ src/features/notes/LinksPanel.test.tsx (8 tests | 1 failed) 4528ms
+   × Links collection > bounds the initial rows of a large import and searches the entire collection 2572ms
+     → expected <article …(3)>…(3)</article>
+…(399) to have a length of 200 but got 400
+   ✓ Links collection > combines domain search, folder label chips and Later while keeping bookmark addresses  499ms
+   ✓ Links collection > uses frozen card guards for bulk labels and clears selection only after acknowledgement  650ms
+   ✓ Links collection > does not carry a selection into another workspace even when card IDs collide 115ms
+   ✓ Links collection > keeps stale selections recoverable after a rejected write and permits read-only open/copy  314ms
+   ✓ Links collection > retains a Download action for supported video links 64ms
+   ✓ Copied link actions > saves with an idempotent scoped packet, cleans a copy and preserves the original URL 250ms
+   ✓ Copied link actions > does not apply an old save acknowledgement to a newer clipboard item 63ms
+ ✓ src/views/NotesView.test.tsx (13 tests) 5585ms
+   ✓ local Notes view > bounds imported note cards while keeping all pinned cards and offscreen search reachable  2866ms
+   ✓ local Notes view > groups pinned cards and filters by priority, label and search across all card content  874ms
+   ✓ local Notes view > removing one checklist row does not reassign another row's ID or checked state  647ms
+   ✓ local Notes view > archives and trashes softly and restores through the view menu  621ms
+ ✓ src/features/notes/BookmarkImportSheet.test.tsx (8 tests) 1469ms
+   ✓ Bookmark import sheet > cancels a running plan, waits for rollback, then prepares a fresh preview without publishing notes  383ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/notes/LinksPanel.test.tsx > Links collection > bounds the initial rows of a large import and searches the entire collection
+AssertionError: expected <article …(3)>…(3)</article>
+…(399) to have a length of 200 but got 400
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ src/features/notes/LinksPanel.test.tsx:100:53
+     98|       target: { value: "" },
+     99|     });
+    100|     expect(container.querySelectorAll(".link-row")).toHaveLength(200);
+       |                                                     ^
+    101|   });
+    102|   it("combines domain search, folder label chips and Later while keepi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 28 passed (29)
+   Start at  19:07:17
+   Duration  8.96s (transform 1.00s, setup 281ms, collect 2.21s, tests 11.58s, environment 1.51s, prepare 562ms)

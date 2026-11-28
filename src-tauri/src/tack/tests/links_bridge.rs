@@ -151,6 +151,15 @@ pub(super) fn route(
                     .preview(db, owner, decode(&mut args, "request")?)?,
             )
         }
+        "bookmarks_cancel" => {
+            let scope: Option<crate::notes::sync_store::Context> =
+                decode(&mut args, "expectedScope")?;
+            encode(f.imports.cancel(
+                owner,
+                args.get("planId").and_then(Value::as_str).unwrap_or(""),
+                scope.as_ref(),
+            )?)
+        }
         "bookmarks_release" => {
             f.imports.release(
                 owner,

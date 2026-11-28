@@ -153,7 +153,9 @@ export function MoveTo({
               {suggestions.map((path) => (
                 <MiniButton key={path} disabled={busy} onClick={() => void run(path)}>
                   {pinName({ path, label: null })}
-                  <span className="island-muted island-ellipsis">{path}</span>
+                  <span className="island-muted island-ellipsis" title={path}>
+                    {path}
+                  </span>
                 </MiniButton>
               ))}
             </div>

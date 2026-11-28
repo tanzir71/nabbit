@@ -239,6 +239,9 @@ impl Manager {
             return false;
         }
         let state = lock(&self.state);
+        if state.recovery.blocked() {
+            return false;
+        }
         let foreground = state
             .foreground_fixture
             .clone()

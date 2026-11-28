@@ -116,6 +116,14 @@ impl Default for Session {
     }
 }
 impl Session {
+    pub fn request_explicit(&mut self, next: Mode) {
+        // Releasing the drag must not replace an explicit review/feedback
+        // destination with the surface that happened to precede the drag.
+        if self.state == Mode::Drop && next != Mode::Drop {
+            self.before_drag = Some(next);
+        }
+        self.pending = Some(next);
+    }
     pub fn can_allocate(&self, registered: bool) -> bool {
         !self.state.compact() && !self.web_allocated && !self.opening && !registered
     }
@@ -220,6 +228,21 @@ impl Session {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn explicit_drop_outcomes_survive_release_and_still_obey_hidden_policy() {
+        for initial in [Mode::Idle, Mode::Live, Mode::Peek, Mode::Expanded] {
+            let mut s = Session::default();
+            s.request(initial);
+            s.sample(true, true, true, 0, Mode::Live);
+            s.request(Mode::Drop);
+            s.request_explicit(Mode::Expanded);
+            s.sample(true, false, false, 1, Mode::Live);
+            assert_eq!(s.pending, Some(Mode::Expanded));
+            s.sample(true, false, false, 2, Mode::Hidden);
+            assert_eq!(s.pending, Some(Mode::Hidden));
+            assert_eq!(s.before_drag, None);
+        }
+    }
     #[test]
     fn configured_hover_delay_and_off_leave_drag_and_explicit_open_working() {
         let mut s = Session::default();

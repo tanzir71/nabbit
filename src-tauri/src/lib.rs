@@ -215,6 +215,7 @@ pub fn run() {
             commands::links::bookmarks_pick_html,
             commands::links::bookmarks_preview,
             commands::links::bookmarks_commit,
+            commands::links::bookmarks_cancel,
             commands::links::bookmarks_release,
             commands::links::bookmarks_history,
             commands::links::bookmarks_undo,
@@ -535,6 +536,9 @@ pub fn run() {
                 }
                 if let Some(files) = app.try_state::<Arc<files::Service>>() {
                     files.watches.close(label, None);
+                }
+                if let Some(imports) = app.try_state::<notes::links::service::Service>() {
+                    let _ = imports.close_owner(label);
                 }
                 #[cfg(windows)]
                 files::drop::close(label);

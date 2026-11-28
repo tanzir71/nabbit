@@ -260,6 +260,66 @@ try {
     }
   }, subscriptions);
   assert.deepEqual(errors, []);
+  // Owned WebView DOM input only. A rejected drop must keep an actual native
+  // hit surface after OLE/DOM drag release, rather than lose a detached toast.
+  const unsupported = await page.evaluateHandle(() => {
+    const data = new globalThis.DataTransfer();
+    data.setData("application/x-nabbit-owned-fixture", "Owned unsupported drag");
+    return data;
+  });
+  await page.dispatchEvent(".island-host", "dragenter", { dataTransfer: unsupported });
+  await wait(
+    async () => (await snapshot()).surfaces.island.state === "drop",
+    "unsupported native drop surface",
+  );
+  await page.dispatchEvent(".island-host", "drop", { dataTransfer: unsupported });
+  await unsupported.dispose();
+  const rejection = page.locator(".island-morph > .island-content .island-drop-rejection");
+  await rejection.waitFor();
+  assert((await rejection.getByRole("alert").textContent()).includes("Can't use this here"));
+  const rejected = await wait(async () => {
+    const value = await snapshot();
+    return (
+      value.surfaces.island.state === "expanded" &&
+      value.surfaces.island.webOwner &&
+      !value.input[0].decision.dragging &&
+      value.input[0].hitrect.w === 416 &&
+      value
+    );
+  }, "rejected drop keeps a real 400px WebView after drag release");
+  await setTimeout(500);
+  assert.equal(
+    (await snapshot()).surfaces.island.state,
+    "expanded",
+    "Drag release closed the explanation",
+  );
+  const box = await rejection.getByRole("button", { name: "Dismiss", exact: true }).boundingBox();
+  const rect = rejected.input[0].hitrect;
+  assert(
+    box &&
+      box.x >= rect.x &&
+      box.y >= rect.y &&
+      box.x + box.width <= rect.x + rect.w &&
+      box.y + box.height <= rect.y + rect.h,
+  );
+  records.push({
+    case: "unsupported-drop-feedback-after-release",
+    snapshot: rejected,
+    buttonWithinNativeHitRect: true,
+  });
+  const feedbackPng = await page.screenshot({ omitBackground: true, scale: "device" });
+  assert(feedbackPng.length <= 300000);
+  const feedbackFile = `${prefix}-unsupported-drop-native.png`;
+  await writeFile(resolve(folder, feedbackFile), feedbackPng, { flag: "wx" });
+  await rejection
+    .getByRole("button", { name: "Dismiss", exact: true })
+    .evaluate((element) => element.click());
+  await wait(
+    async () => !(await rejection.count()) && (await snapshot()).input[0].hitrect.w === 696,
+    "dismiss restores the original native expanded surface",
+  );
+  assert.equal((await snapshot()).inputWatcher.ownForegroundEvents, 0);
+  assert.deepEqual(errors, []);
   await writeFile(
     resolve(folder, `${prefix}-web-input-checks.json`),
     JSON.stringify(
@@ -278,6 +338,11 @@ try {
         entryAsset: entryAsset.file,
         entrySha256,
         runtimeErrors: errors,
+        unsupportedDropCapture: {
+          file: feedbackFile,
+          bytes: feedbackPng.length,
+          sha256: createHash("sha256").update(feedbackPng).digest("hex"),
+        },
       },
       null,
       2,
@@ -286,6 +351,30 @@ try {
   process.stdout.write(
     `Passed actual WebView2 input bridge, caller validation, drag lifetimes, and ${farSamples} far / ${nearSamples} near samples per 1100ms.\n`,
   );
+} catch (error) {
+  const pages = browser.contexts().flatMap((context) => context.pages());
+  const candidate = pages.find((value) => value.url().includes("island.html"));
+  const diagnostics = { error: String(error), snapshot: null, screenshot: null };
+  if (candidate) {
+    diagnostics.snapshot = await candidate
+      .evaluate(() => globalThis.__TAURI_INTERNALS__?.invoke("get_island_snapshot"))
+      .catch(() => null);
+    const bytes = await candidate.screenshot({ omitBackground: true, scale: "device" });
+    assert(bytes.length <= 300000);
+    const file = `${prefix}-native-input-failed.png`;
+    await writeFile(resolve(folder, file), bytes, { flag: "wx" });
+    diagnostics.screenshot = {
+      file,
+      bytes: bytes.length,
+      sha256: createHash("sha256").update(bytes).digest("hex"),
+    };
+  }
+  await writeFile(
+    resolve(folder, `${prefix}-native-input-exception.json`),
+    JSON.stringify(diagnostics, null, 2) + "\n",
+    { flag: "wx" },
+  );
+  throw error;
 } finally {
   await browser.close();
 }

@@ -1,0 +1,777 @@
+RUN  v3.2.7 D:/claude-upgrade-26/nabbit
+
+ ❯ src/features/notes/NoteEditor.test.tsx (14 tests | 1 failed) 4458ms
+   × Notes editor > renders an unknown Tack colour as default and preserves its key when saving text 1260ms
+     → Unable to find an accessible element with the role "button" and name "Save"
+
+Here are the accessible roles:
+
+  dialog:
+
+  Name "Note editor":
+  [36m<dialog[39m
+    [33maria-labelledby[39m=[32m":r0:"[39m
+    [33mclass[39m=[32m"note-dialog note-editor"[39m
+    [33mdata-color[39m=[32m"default"[39m
+    [33mopen[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"note-editor-toolbar"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Task properties":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Task properties"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Pop out note":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Pop out note"[39m
+    [33mclass[39m=[32m"n-icon-button n-icon-button--ghost"[39m
+    [33mtitle[39m=[32m"Pop out note"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Pin note":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Pin note"[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"n-icon-button n-icon-button--ghost"[39m
+    [33mtitle[39m=[32m"Pin note"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Edit reminders":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Edit reminders"[39m
+    [33mclass[39m=[32m"n-icon-button n-icon-button--ghost"[39m
+    [33mtitle[39m=[32m"Edit reminders"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Archive note":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Archive note"[39m
+    [33mclass[39m=[32m"n-icon-button n-icon-button--ghost"[39m
+    [33mtitle[39m=[32m"Archive note"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Move note to Trash":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Move note to Trash"[39m
+    [33mclass[39m=[32m"n-icon-button n-icon-button--ghost"[39m
+    [33mtitle[39m=[32m"Move note to Trash"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Close editor":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Close editor"[39m
+    [33mclass[39m=[32m"n-icon-button n-icon-button--ghost"[39m
+    [33mtitle[39m=[32m"Close editor"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Remove item 1":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Remove item 1"[39m
+    [33mclass[39m=[32m"n-icon-button n-icon-button--ghost n-icon-button--small"[39m
+    [33mtitle[39m=[32m"Remove item 1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "List item":
+  [36m<button[39m
+    [33mclass[39m=[32m"note-editor-add"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Inbox":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"n-preset n-preset--light"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Now":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"true"[39m
+    [33mclass[39m=[32m"n-preset n-preset--light is-selected"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Next":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"n-preset n-preset--light"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Later":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"n-preset n-preset--light"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Default colour":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Default colour"[39m
+    [33maria-pressed[39m=[32m"true"[39m
+    [33mclass[39m=[32m"note-colour"[39m
+    [33mdata-color[39m=[32m"default"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Blue colour":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Blue colour"[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"note-colour"[39m
+    [33mdata-color[39m=[32m"blue"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Purple colour":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Purple colour"[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"note-colour"[39m
+    [33mdata-color[39m=[32m"purple"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Green colour":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Green colour"[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"note-colour"[39m
+    [33mdata-color[39m=[32m"green"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Pink colour":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Pink colour"[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"note-colour"[39m
+    [33mdata-color[39m=[32m"pink"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Gray colour":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Gray colour"[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"note-colour"[39m
+    [33mdata-color[39m=[32m"gray"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Remove label build":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Remove label build"[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"n-preset n-preset--light"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Add":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"n-preset n-preset--light"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Add reminder":
+  [36m<button[39m
+    [33mclass[39m=[32m"note-reminder-summary"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Save note":
+  [36m<button[39m
+    [33mclass[39m=[32m"n-button n-button--primary n-button--sm"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "History":
+  [36m<button[39m
+    [33mclass[39m=[32m"note-history-toggle"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Note editor":
+  [36m<h2[39m
+    [33mclass[39m=[32m"sr-only"[39m
+    [33mid[39m=[32m":r0:"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Note title":
+  [36m<input[39m
+    [33maria-label[39m=[32m"Note title"[39m
+    [33mclass[39m=[32m"note-editor-title"[39m
+    [33mdir[39m=[32m"auto"[39m
+    [33mmaxlength[39m=[32m"300"[39m
+    [33mplaceholder[39m=[32m"Untitled note"[39m
+    [33mvalue[39m=[32m"Edited with a future colour"[39m
+  [36m/>[39m
+
+  Name "Note body":
+  [36m<textarea[39m
+    [33maria-label[39m=[32m"Note body"[39m
+    [33mclass[39m=[32m"note-editor-body-input"[39m
+    [33mdir[39m=[32m"auto"[39m
+    [33mmaxlength[39m=[32m"200000"[39m
+    [33mplaceholder[39m=[32m"Take a note…"[39m
+    [33mrows[39m=[32m"2"[39m
+  [36m/>[39m
+
+  Name "Checklist item 1":
+  [36m<input[39m
+    [33maria-label[39m=[32m"Checklist item 1"[39m
+    [33mdir[39m=[32m"auto"[39m
+    [33mmaxlength[39m=[32m"200000"[39m
+    [33mvalue[39m=[32m"Verify DPI"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Complete checklist item 1":
+  [36m<input[39m
+    [33maria-label[39m=[32m"Complete checklist item 1"[39m
+    [33mchecked[39m=[32m""[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "Note priority":
+  [36m<div[39m
+    [33maria-label[39m=[32m"Note priority"[39m
+    [33mrole[39m=[32m"group"[39m
+  [36m/>[39m
+
+  Name "Note colour":
+  [36m<div[39m
+    [33maria-label[39m=[32m"Note colour"[39m
+    [33mclass[39m=[32m"note-colours"[39m
+    [33mdata-original[39m=[32m"false"[39m
+    [33mrole[39m=[32m"group"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  [36m<span[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  contentinfo:
+
+  Name "":
+  [36m<footer[39m
+    [33mclass[39m=[32m"note-editor-footer"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<dialog[39m
+      [33maria-labelledby[39m=[32m":r0:"[39m
+      [33mclass[39m=[32m"note-dialog note-editor"[39m
+      [33mdata-color[39m=[32m"default"[39m
+      [33mopen[39m=[32m""[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"note-sheet"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"note-editor-toolbar"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"note-editor-ref"[39m
+          [36m>[39m
+            [0mtck-24[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Task properties"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"n-badge n-badge--neutral"[39m
+            [36m>[39m
+              [0mTask[0m
+            [36m</span>[39m
+          [36m</button>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"note-toolbar-spacer"[39m
+          [36m/>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Pop out note"[39m
+            [33mclass[39m=[32m"n-icon-button n-icon-button--ghost"[39m
+            [33mtitle[39m=[32m"Pop out note"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"n-asset"[39m
+              [33mstyle[39m=[32m"width: 18px; height: 18px; --asset: url(\"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M15.75%206.75V4.5C15.75%204.10218%2015.592%203.72064%2015.3107%203.43934C15.0294%203.15804%2014.6478%203%2014.25%203H3C2.60218%203%202.22064%203.15804%201.93934%203.43934C1.65804%203.72064%201.5%204.10218%201.5%204.5V12C1.5%2012.825%202.175%2013.5%203%2013.5H6'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M10.5%209.75H15C15.8284%209.75%2016.5%2010.4216%2016.5%2011.25V13.5C16.5%2014.3284%2015.8284%2015%2015%2015H10.5C9.67157%2015%209%2014.3284%209%2013.5V11.25C9%2010.4216%209.67157%209.75%2010.5%209.75Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e\");"[39m
+            [36m>[39m
+              [36m<img[39m
+                [33malt[39m=[32m""[39m
+                [33mdata-asset[39m=[32m"notes-editor/2d710.svg"[39m
+                [33mdraggable[39m=[32m"false"[39m
+                [33mheight[39m=[32m"18"[39m
+                [33msrc[39m=[32m"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M15.75%206.75V4.5C15.75%204.10218%2015.592%203.72064%2015.3107%203.43934C15.0294%203.15804%2014.6478%203%2014.25%203H3C2.60218%203%202.22064%203.15804%201.93934%203.43934C1.65804%203.72064%201.5%204.10218%201.5%204.5V12C1.5%2012.825%202.175%2013.5%203%2013.5H6'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M10.5%209.75H15C15.8284%209.75%2016.5%2010.4216%2016.5%2011.25V13.5C16.5%2014.3284%2015.8284%2015%2015%2015H10.5C9.67157%2015%209%2014.3284%209%2013.5V11.25C9%2010.4216%209.67157%209.75%2010.5%209.75Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e"[39m
+                [33mwidth[39m=[32m"18"[39m
+              [36m/>[39m
+            [36m</span>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Pin note"[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mclass[39m=[32m"n-icon-button n-icon-button--ghost"[39m
+            [33mtitle[39m=[32m"Pin note"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"n-asset"[39m
+              [33mstyle[39m=[32m"width: 18px; height: 18px; --asset: url(\"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9%2012.75V16.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M6.75%208.07C6.74985%208.34906%206.67186%208.62255%206.52479%208.85972C6.37772%209.09688%206.16741%209.28832%205.9175%209.4125L4.5825%2010.0875C4.33259%2010.2117%204.12228%2010.4031%203.97521%2010.6403C3.82814%2010.8774%203.75015%2011.1509%203.75%2011.43V12C3.75%2012.1989%203.82902%2012.3897%203.96967%2012.5303C4.11032%2012.671%204.30109%2012.75%204.5%2012.75H13.5C13.6989%2012.75%2013.8897%2012.671%2014.0303%2012.5303C14.171%2012.3897%2014.25%2012.1989%2014.25%2012V11.43C14.2499%2011.1509%2014.1719%2010.8774%2014.0248%2010.6403C13.8777%2010.4031%2013.6674%2010.2117%2013.4175%2010.0875L12.0825%209.4125C11.8326%209.28832%2011.6223%209.09688%2011.4752%208.85972C11.3281%208.62255%2011.2501%208.34906%2011.25%208.07V5.25C11.25%205.05109%2011.329%204.86032%2011.4697%204.71967C11.6103%204.57902%2011.8011%204.5%2012%204.5C12.3978%204.5%2012.7794%204.34196%2013.0607%204.06066C13.342%203.77936%2013.5%203.39782%2013.5%203C13.5%202.60218%2013.342%202.22064%2013.0607%201.93934C12.7794%201.65804%2012.3978%201.5%2012%201.5H6C5.60218%201.5%205.22064%201.65804%204.93934%201.93934C4.65804%202.22064%204.5%202.60218%204.5%203C4.5%203.39782%204.65804%203.77936%204.93934%204.06066C5.22064%204.34196%205.60218%204.5%206%204.5C6.19891%204.5%206.38968%204.57902%206.53033%204.71967C6.67098%204.86032%206.75%205.05109%206.75%205.25V8.07Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e\");"[39m
+            [36m>[39m
+              [36m<img[39m
+                [33malt[39m=[32m""[39m
+                [33mdata-asset[39m=[32m"notes-editor/ca3cc.svg"[39m
+                [33mdraggable[39m=[32m"false"[39m
+                [33mheight[39m=[32m"18"[39m
+                [33msrc[39m=[32m"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9%2012.75V16.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20strok...
+   ✓ Notes editor > edits the last of 10,000 virtualized items without losing offscreen values or unknown metadata  488ms
+   ✓ Notes editor > opens a clean persisted note in a sticky and closes only after native success 107ms
+   ✓ Notes editor > saves editor changes before popping out and keeps the saved note when creation fails 270ms
+   ✓ Notes editor > leaves a failed editor save open without creating a stale sticky 180ms
+   ✓ Notes editor > submits changed fields with stable checklist IDs and original scope/token  523ms
+   ✓ Notes editor > requires a decision before closing a dirty draft and preserves failed saves  558ms
+   ✓ Notes editor > saves reminders with all unedited fields and optimistic tokens 263ms
+   ✓ Notes editor > blocks a draft after a workspace switch without overwriting its text 248ms
+   ✓ Notes editor > shows attachment and conflict history text safely and supports task completion  311ms
+   ✓ Conflict decisions and sync states > uses the frozen conflict guards for keepLocal 79ms
+   ✓ Conflict decisions and sync states > uses the frozen conflict guards for useRemote 77ms
+   ✓ Conflict decisions and sync states > does not submit another choice after a stale conflict until reloaded 80ms
+   ✓ Conflict decisions and sync states > covers all protocol states and never claims unsent changes are synced 9ms
+ ✓ src/views/NotesView.test.tsx (13 tests) 7569ms
+   ✓ local Notes view > bounds imported note cards while keeping all pinned cards and offscreen search reachable  4380ms
+   ✓ local Notes view > groups pinned cards and filters by priority, label and search across all card content  1229ms
+   ✓ local Notes view > removing one checklist row does not reassign another row's ID or checked state  726ms
+   ✓ local Notes view > archives and trashes softly and restores through the view menu  678ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/notes/NoteEditor.test.tsx > Notes editor > renders an unknown Tack colour as default and preserves its key when saving text
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Save"
+
+Here are the accessible roles:
+
+  dialog:
+
+  Name "Note editor":
+  <dialog
+    aria-labelledby=":r0:"
+    class="note-dialog note-editor"
+    data-color="default"
+    open=""
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="note-editor-toolbar"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Task properties":
+  <button
+    aria-label="Task properties"
+    type="button"
+  />
+
+  Name "Pop out note":
+  <button
+    aria-label="Pop out note"
+    class="n-icon-button n-icon-button--ghost"
+    title="Pop out note"
+    type="button"
+  />
+
+  Name "Pin note":
+  <button
+    aria-label="Pin note"
+    aria-pressed="false"
+    class="n-icon-button n-icon-button--ghost"
+    title="Pin note"
+    type="button"
+  />
+
+  Name "Edit reminders":
+  <button
+    aria-label="Edit reminders"
+    class="n-icon-button n-icon-button--ghost"
+    title="Edit reminders"
+    type="button"
+  />
+
+  Name "Archive note":
+  <button
+    aria-label="Archive note"
+    class="n-icon-button n-icon-button--ghost"
+    title="Archive note"
+    type="button"
+  />
+
+  Name "Move note to Trash":
+  <button
+    aria-label="Move note to Trash"
+    class="n-icon-button n-icon-button--ghost"
+    title="Move note to Trash"
+    type="button"
+  />
+
+  Name "Close editor":
+  <button
+    aria-label="Close editor"
+    class="n-icon-button n-icon-button--ghost"
+    title="Close editor"
+    type="button"
+  />
+
+  Name "Remove item 1":
+  <button
+    aria-label="Remove item 1"
+    class="n-icon-button n-icon-button--ghost n-icon-button--small"
+    title="Remove item 1"
+    type="button"
+  />
+
+  Name "List item":
+  <button
+    class="note-editor-add"
+    type="button"
+  />
+
+  Name "Inbox":
+  <button
+    aria-pressed="false"
+    class="n-preset n-preset--light"
+    type="button"
+  />
+
+  Name "Now":
+  <button
+    aria-pressed="true"
+    class="n-preset n-preset--light is-selected"
+    type="button"
+  />
+
+  Name "Next":
+  <button
+    aria-pressed="false"
+    class="n-preset n-preset--light"
+    type="button"
+  />
+
+  Name "Later":
+  <button
+    aria-pressed="false"
+    class="n-preset n-preset--light"
+    type="button"
+  />
+
+  Name "Default colour":
+  <button
+    aria-label="Default colour"
+    aria-pressed="true"
+    class="note-colour"
+    data-color="default"
+    type="button"
+  />
+
+  Name "Blue colour":
+  <button
+    aria-label="Blue colour"
+    aria-pressed="false"
+    class="note-colour"
+    data-color="blue"
+    type="button"
+  />
+
+  Name "Purple colour":
+  <button
+    aria-label="Purple colour"
+    aria-pressed="false"
+    class="note-colour"
+    data-color="purple"
+    type="button"
+  />
+
+  Name "Green colour":
+  <button
+    aria-label="Green colour"
+    aria-pressed="false"
+    class="note-colour"
+    data-color="green"
+    type="button"
+  />
+
+  Name "Pink colour":
+  <button
+    aria-label="Pink colour"
+    aria-pressed="false"
+    class="note-colour"
+    data-color="pink"
+    type="button"
+  />
+
+  Name "Gray colour":
+  <button
+    aria-label="Gray colour"
+    aria-pressed="false"
+    class="note-colour"
+    data-color="gray"
+    type="button"
+  />
+
+  Name "Remove label build":
+  <button
+    aria-label="Remove label build"
+    aria-pressed="false"
+    class="n-preset n-preset--light"
+    type="button"
+  />
+
+  Name "Add":
+  <button
+    aria-pressed="false"
+    class="n-preset n-preset--light"
+    type="button"
+  />
+
+  Name "Add reminder":
+  <button
+    class="note-reminder-summary"
+    type="button"
+  />
+
+  Name "Save note":
+  <button
+    class="n-button n-button--primary n-button--sm"
+    type="button"
+  />
+
+  Name "History":
+  <button
+    class="note-history-toggle"
+    type="button"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Note editor":
+  <h2
+    class="sr-only"
+    id=":r0:"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Note title":
+  <input
+    aria-label="Note title"
+    class="note-editor-title"
+    dir="auto"
+    maxlength="300"
+    placeholder="Untitled note"
+    value="Edited with a future colour"
+  />
+
+  Name "Note body":
+  <textarea
+    aria-label="Note body"
+    class="note-editor-body-input"
+    dir="auto"
+    maxlength="200000"
+    placeholder="Take a note…"
+    rows="2"
+  />
+
+  Name "Checklist item 1":
+  <input
+    aria-label="Checklist item 1"
+    dir="auto"
+    maxlength="200000"
+    value="Verify DPI"
+  />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Complete checklist item 1":
+  <input
+    aria-label="Complete checklist item 1"
+    checked=""
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "Note priority":
+  <div
+    aria-label="Note priority"
+    role="group"
+  />
+
+  Name "Note colour":
+  <div
+    aria-label="Note colour"
+    class="note-colours"
+    data-original="false"
+    role="group"
+  />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <span
+    role="status"
+  />
+
+  --------------------------------------------------
+  contentinfo:
+
+  Name "":
+  <footer
+    class="note-editor-footer"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <dialog
+      aria-labelledby=":r0:"
+      class="note-dialog note-editor"
+      data-color="default"
+      open=""
+    >
+      <div
+        class="note-sheet"
+      >
+        <header
+          class="note-editor-toolbar"
+        >
+          <span
+            class="note-editor-ref"
+          >
+            tck-24
+          </span>
+          <button
+            aria-label="Task properties"
+            type="button"
+          >
+            <span
+              class="n-badge n-badge--neutral"
+            >
+              Task
+            </span>
+          </button>
+          <span
+            class="note-toolbar-spacer"
+          />
+          <button
+            aria-label="Pop out note"
+            class="n-icon-button n-icon-button--ghost"
+            title="Pop out note"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="n-asset"
+              style="width: 18px; height: 18px; --asset: url(\"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M15.75%206.75V4.5C15.75%204.10218%2015.592%203.72064%2015.3107%203.43934C15.0294%203.15804%2014.6478%203%2014.25%203H3C2.60218%203%202.22064%203.15804%201.93934%203.43934C1.65804%203.72064%201.5%204.10218%201.5%204.5V12C1.5%2012.825%202.175%2013.5%203%2013.5H6'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M10.5%209.75H15C15.8284%209.75%2016.5%2010.4216%2016.5%2011.25V13.5C16.5%2014.3284%2015.8284%2015%2015%2015H10.5C9.67157%2015%209%2014.3284%209%2013.5V11.25C9%2010.4216%209.67157%209.75%2010.5%209.75Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e\");"
+            >
+              <img
+                alt=""
+                data-asset="notes-editor/2d710.svg"
+                draggable="false"
+                height="18"
+                src="data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M15.75%206.75V4.5C15.75%204.10218%2015.592%203.72064%2015.3107%203.43934C15.0294%203.15804%2014.6478%203%2014.25%203H3C2.60218%203%202.22064%203.15804%201.93934%203.43934C1.65804%203.72064%201.5%204.10218%201.5%204.5V12C1.5%2012.825%202.175%2013.5%203%2013.5H6'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M10.5%209.75H15C15.8284%209.75%2016.5%2010.4216%2016.5%2011.25V13.5C16.5%2014.3284%2015.8284%2015%2015%2015H10.5C9.67157%2015%209%2014.3284%209%2013.5V11.25C9%2010.4216%209.67157%209.75%2010.5%209.75Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e"
+                width="18"
+              />
+            </span>
+          </button>
+          <button
+            aria-label="Pin note"
+            aria-pressed="false"
+            class="n-icon-button n-icon-button--ghost"
+            title="Pin note"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="n-asset"
+              style="width: 18px; height: 18px; --asset: url(\"data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9%2012.75V16.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3cpath%20id='Vector_2'%20d='M6.75%208.07C6.74985%208.34906%206.67186%208.62255%206.52479%208.85972C6.37772%209.09688%206.16741%209.28832%205.9175%209.4125L4.5825%2010.0875C4.33259%2010.2117%204.12228%2010.4031%203.97521%2010.6403C3.82814%2010.8774%203.75015%2011.1509%203.75%2011.43V12C3.75%2012.1989%203.82902%2012.3897%203.96967%2012.5303C4.11032%2012.671%204.30109%2012.75%204.5%2012.75H13.5C13.6989%2012.75%2013.8897%2012.671%2014.0303%2012.5303C14.171%2012.3897%2014.25%2012.1989%2014.25%2012V11.43C14.2499%2011.1509%2014.1719%2010.8774%2014.0248%2010.6403C13.8777%2010.4031%2013.6674%2010.2117%2013.4175%2010.0875L12.0825%209.4125C11.8326%209.28832%2011.6223%209.09688%2011.4752%208.85972C11.3281%208.62255%2011.2501%208.34906%2011.25%208.07V5.25C11.25%205.05109%2011.329%204.86032%2011.4697%204.71967C11.6103%204.57902%2011.8011%204.5%2012%204.5C12.3978%204.5%2012.7794%204.34196%2013.0607%204.06066C13.342%203.77936%2013.5%203.39782%2013.5%203C13.5%202.60218%2013.342%202.22064%2013.0607%201.93934C12.7794%201.65804%2012.3978%201.5%2012%201.5H6C5.60218%201.5%205.22064%201.65804%204.93934%201.93934C4.65804%202.22064%204.5%202.60218%204.5%203C4.5%203.39782%204.65804%203.77936%204.93934%204.06066C5.22064%204.34196%205.60218%204.5%206%204.5C6.19891%204.5%206.38968%204.57902%206.53033%204.71967C6.67098%204.86032%206.75%205.05109%206.75%205.25V8.07Z'%20stroke-width='1.3125'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2366666D'/%3e%3c/g%3e%3c/svg%3e\");"
+            >
+              <img
+                alt=""
+                data-asset="notes-editor/ca3cc.svg"
+                draggable="false"
+                height="18"
+                src="data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Icon'%3e%3cpath%20id='Vector'%20d='M9%2012.75V16.5'%20stroke-width='1.3125'%20stroke-linecap='round'%20strok...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/notes/NoteEditor.test.tsx:110:29
+    108|     await user.clear(screen.getByLabelText("Note title"));
+    109|     await user.type(screen.getByLabelText("Note title"), "Edited with …
+    110|     await user.click(screen.getByRole("button", { name: "Save", exact:…
+       |                             ^
+    111|     await waitFor(() => expect(notesApi.saveEditor).toHaveBeenCalled()…
+    112|     const [base, patch] = vi.mocked(notesApi.saveEditor).mock.calls[0];
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 26 passed (27)
+   Start at  20:24:14
+   Duration  11.28s (transform 1.48s, setup 243ms, collect 2.94s, tests 12.03s, environment 1.20s, prepare 199ms)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

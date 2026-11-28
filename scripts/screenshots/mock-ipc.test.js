@@ -16,6 +16,33 @@ const install = (extra = {}) =>
   installMockIpc({ theme: "dark", label: "settings", data: fixtureData("settings"), ...extra });
 
 describe("screenshot IPC through the actual Tauri JS client", () => {
+  it("keeps a bookmark commit pending while cancellation and progress use the real Tauri client", async () => {
+    const receipt = { id: "fixture-plan", imported: 0, cancelled: true };
+    install({
+      holdBookmarkCommit: true,
+      responses: { bookmarks_commit: receipt, bookmarks_cancel: true },
+    });
+    const seen = [];
+    const stop = await listen("notes:import-progress", ({ payload }) => seen.push(payload));
+    const pending = invoke("bookmarks_commit", { planId: "fixture-plan", expectedScope: null });
+    expect(globalThis.__NABBIT_CAPTURE__.snapshot().pendingBookmarkCommits).toBe(1);
+    globalThis.__NABBIT_CAPTURE__.emit("notes:import-progress", {
+      id: "fixture-plan",
+      done: 50,
+      total: 10001,
+      state: "running",
+    });
+    expect(seen[0].done).toBe(50);
+    expect(await invoke("bookmarks_cancel", { planId: "fixture-plan", expectedScope: null })).toBe(
+      true,
+    );
+    expect(globalThis.__NABBIT_CAPTURE__.settleBookmarkCommit()).toBe(1);
+    const result = await pending;
+    expect(result).toEqual(receipt);
+    expect(result).not.toBe(receipt);
+    expect(globalThis.__NABBIT_CAPTURE__.snapshot().unsupported).toEqual([]);
+    await stop();
+  });
   it("logs stable recorder labels while retaining real session matching in the fixture", async () => {
     install();
     await invoke("shortcuts_recording", { token: "owned-first", active: true });

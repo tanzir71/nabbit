@@ -1,0 +1,23 @@
+{
+  "taskComplete": false,
+  "exitCode": 0,
+  "retained": [
+    {
+      "source": ".tools/v71-edge-checkpoint-output-a.log",
+      "canonical": "v71-edge-checkpoint-completed-output.txt",
+      "canonicalSha256": "daef8b94258fc1413b51a3fdecb77e006b5cb16b1693a5556cb0134cb83a6b64",
+      "originalArchive": "v71-edge-checkpoint-completed-output.txt.original.gz",
+      "originalSha256": "b4b75798cacc4c5591257eb33deb3c08692552910ee9a123a2befc3764ff27bd",
+      "originalBytes": 7203
+    },
+    {
+      "source": "progress/v2/M12/v71-native-acceptance-a-compositor-trace.json",
+      "canonical": "v71-edge-compositor-trace-log.txt",
+      "canonicalSha256": "cc998256f6584a935463590671fa248e0301fa470a72366cb3d0f92dd715f69a",
+      "originalArchive": "v71-edge-compositor-trace-log.txt.original.gz",
+      "originalSha256": "cc998256f6584a935463590671fa248e0301fa470a72366cb3d0f92dd715f69a",
+      "originalBytes": 1024690
+    }
+  ],
+  "note": "The checkpoint does not read its own running output. This supplement preserves the completed output and exact original compositor trace after all processes exited."
+}

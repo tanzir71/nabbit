@@ -65,7 +65,8 @@ export async function captureSuite(root, options, cases = scenarios) {
   }
 
   const results = [],
-    captures = [];
+    captures = [],
+    writtenCaptures = new Set();
   let server, browser;
   try {
     server = await preview({
@@ -92,6 +93,7 @@ export async function captureSuite(root, options, cases = scenarios) {
             serviceWorkers: "block",
             acceptDownloads: false,
           });
+          let page;
           try {
             const problems = [];
             await context.route("**/*", (route) => {
@@ -114,7 +116,7 @@ export async function captureSuite(root, options, cases = scenarios) {
               ...scenario.fixture?.(theme, scale),
             };
             await context.addInitScript(installMockIpc, seed);
-            const page = await context.newPage();
+            page = await context.newPage();
             page.setDefaultTimeout(10000);
             page.on("pageerror", (error) => problems.push(`Page error: ${error.message}`));
             page.on("console", (message) => {
@@ -423,6 +425,28 @@ export async function captureSuite(root, options, cases = scenarios) {
               runtimeAndNetworkProblems: problems,
             });
           } catch (error) {
+            if (scenario.retainFailures) {
+              await mkdir(config.folder, { recursive: true });
+              if (page && !page.isClosed()) {
+                const failed = await page.screenshot({
+                  scale: "device",
+                  omitBackground: scenario.transparent ?? false,
+                });
+                pngInfo(
+                  failed,
+                  Math.round(scenario.viewport.width * scale),
+                  Math.round(scenario.viewport.height * scale),
+                );
+                await writeFile(
+                  resolve(
+                    config.folder,
+                    `${config.prefix}-failed-${scenario.name}-${theme}@${scale}x.png`,
+                  ),
+                  failed,
+                  { flag: "wx" },
+                );
+              }
+            }
             throw new Error(`${scenario.name} (${theme}@${scale}x): ${error.message}`, {
               cause: error,
             });
@@ -453,12 +477,36 @@ export async function captureSuite(root, options, cases = scenarios) {
     };
     // Publish only once every scenario passes. Never overwrite historical evidence.
     await mkdir(config.folder, { recursive: true });
-    for (const capture of captures)
+    for (const capture of captures) {
       await writeFile(resolve(config.folder, capture.file), capture.bytes, { flag: "wx" });
+      writtenCaptures.add(capture.file);
+    }
     await writeFile(resolve(config.folder, reportName), JSON.stringify(report, null, 2) + "\n", {
       flag: "wx",
     });
     return report;
+  } catch (error) {
+    // Earlier captures must survive a later scenario failure too.
+    await mkdir(config.folder, { recursive: true });
+    for (const capture of captures)
+      if (!writtenCaptures.has(capture.file))
+        await writeFile(resolve(config.folder, capture.file), capture.bytes, { flag: "wx" });
+    await writeFile(
+      resolve(config.folder, `${config.prefix}-partial.json`),
+      JSON.stringify(
+        {
+          milestone: config.milestone,
+          prefix: config.prefix,
+          complete: false,
+          error: String(error),
+          captures: results,
+        },
+        null,
+        2,
+      ) + "\n",
+      { flag: "wx" },
+    );
+    throw error;
   } finally {
     try {
       if (browser) await browser.close();

@@ -1,0 +1,18 @@
+RUN  v3.2.7 D:/claude-upgrade-26/nabbit
+
+ ✓ src/features/notes/NoteEditor.test.tsx (14 tests) 4034ms
+   ✓ Notes editor > renders an unknown Tack colour as default and preserves its key when saving text  977ms
+   ✓ Notes editor > submits changed fields with stable checklist IDs and original scope/token  506ms
+   ✓ Notes editor > requires a decision before closing a dirty draft and preserves failed saves  557ms
+   ✓ Notes editor > shows attachment and conflict history text safely and supports task completion  333ms
+ ✓ src/views/NotesView.test.tsx (13 tests) 5218ms
+   ✓ local Notes view > bounds imported note cards while keeping all pinned cards and offscreen search reachable  2613ms
+   ✓ local Notes view > groups pinned cards and filters by priority, label and search across all card content  900ms
+   ✓ local Notes view > removing one checklist row does not reassign another row's ID or checked state  598ms
+   ✓ local Notes view > archives and trashes softly and restores through the view menu  682ms
+ ✓ src/features/notes/useStickyDraft.test.tsx (16 tests) 1504ms
+
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+   Start at  20:25:03
+   Duration  8.78s (transform 1.26s, setup 253ms, collect 2.60s, tests 10.76s, environment 1.54s, prepare 280ms)

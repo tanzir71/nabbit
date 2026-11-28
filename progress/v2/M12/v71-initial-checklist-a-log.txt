@@ -1,0 +1,42 @@
+RUN  v3.2.7 D:/claude-upgrade-26/nabbit
+
+ ✓ src/components/Components.test.tsx (8 tests) 1003ms
+stderr | src/components/ChecklistRows.test.tsx > Tabs across the virtual boundary in both directions without skipping IDs or trapping focus
+Warning: An update to VirtualRows inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at VirtualRows (D:\claude-upgrade-26\nabbit\src\components\ChecklistRows.tsx:25:24)
+    at ChecklistRows (D:\claude-upgrade-26\nabbit\src\components\ChecklistRows.tsx:11:16)
+
+stderr | src/components/ChecklistRows.test.tsx > reveals a newly added stable ID once, without stealing focus again when other items change
+Warning: An update to VirtualRows inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at VirtualRows (D:\claude-upgrade-26\nabbit\src\components\ChecklistRows.tsx:25:24)
+    at ChecklistRows (D:\claude-upgrade-26\nabbit\src\components\ChecklistRows.tsx:11:16)
+
+ ✓ src/components/ChecklistRows.test.tsx (5 tests) 929ms
+   ✓ Tabs across the virtual boundary in both directions without skipping IDs or trapping focus  487ms
+ ✓ src/features/notes/NoteEditor.test.tsx (12 tests) 3078ms
+   ✓ Notes editor > submits changed fields with stable checklist IDs and original scope/token  508ms
+   ✓ Notes editor > requires a decision before closing a dirty draft and preserves failed saves  588ms
+   ✓ Notes editor > shows attachment and conflict history text safely and supports task completion  332ms
+
+ Test Files  3 passed (3)
+      Tests  25 passed (25)
+   Start at  18:32:38
+   Duration  4.56s (transform 581ms, setup 259ms, collect 1.23s, tests 5.01s, environment 1.51s, prepare 288ms)

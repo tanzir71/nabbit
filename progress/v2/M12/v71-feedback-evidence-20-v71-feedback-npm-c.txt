@@ -1,0 +1,262 @@
+> nabbit@0.1.0 verify
+> npm run verify:icons && npm run verify:fonts && npm run verify:tokens && npm run verify:licenses && npm run typecheck && npm run lint && npm test -- --run && npm run build
+
+
+> nabbit@0.1.0 verify:icons
+> node scripts/generate-brand-icons.mjs --check
+
+Verified desktop app icons, optical tray glyphs and site favicons.
+
+> nabbit@0.1.0 verify:fonts
+> node scripts/verify-font-assets.mjs
+
+Verified 5 pinned Geist 1.9.2 assets and OFL.
+
+> nabbit@0.1.0 verify:tokens
+> node scripts/generate-tokens.mjs --check
+
+Verified 36 light/dark tokens for app and site.
+
+> nabbit@0.1.0 verify:licenses
+> node scripts/verify-licenses.mjs
+
+bans ok, licenses ok
+{"cargoDeny":"cargo-deny 0.22.2","generatedNotices":true,"corePolicyPassed":true,"negativeFixtures":[{"name":"gpl-fixture","license":"GPL-3.0-only","rejected":true},{"name":"agpl-fixture","license":"AGPL-3.0-only","rejected":true},{"name":"lgpl-fixture","license":"LGPL-2.1-only","rejected":true},{"name":"ffmpeg-next","license":"MIT","rejected":true}]}
+
+> nabbit@0.1.0 typecheck
+> tsc -b
+
+
+> nabbit@0.1.0 lint
+> eslint .
+
+
+> nabbit@0.1.0 test
+> vitest --run
+
+
+ RUN  v3.2.7 D:/claude-upgrade-26/nabbit
+
+stderr | src/views/NotesView.test.tsx > local Notes view > consumes a navigation draft without creating or reading a persisted card
+Warning: A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() => {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+
+stderr | src/views/NotesView.test.tsx > local Notes view > consumes a navigation draft without creating or reading a persisted card
+Warning: An update to NoteEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at NoteEditor (D:\claude-upgrade-26\nabbit\src\features\notes\NoteEditor.tsx:46:3)
+    at Suspense
+    at section
+    at NotesView (D:\claude-upgrade-26\nabbit\src\views\NotesView.tsx:28:22)
+Warning: An update to NoteEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at NoteEditor (D:\claude-upgrade-26\nabbit\src\features\notes\NoteEditor.tsx:46:3)
+    at Suspense
+    at section
+    at NotesView (D:\claude-upgrade-26\nabbit\src\views\NotesView.tsx:28:22)
+
+ ❯ src/features/notes/LinksPanel.test.tsx (8 tests | 1 failed) 10338ms
+   × Links collection > bounds the initial rows of a large import and searches the entire collection 6984ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ Links collection > combines domain search, folder label chips and Later while keeping bookmark addresses  864ms
+   ✓ Links collection > uses frozen card guards for bulk labels and clears selection only after acknowledgement  1124ms
+   ✓ Links collection > does not carry a selection into another workspace even when card IDs collide 257ms
+   ✓ Links collection > keeps stale selections recoverable after a rejected write and permits read-only open/copy  500ms
+   ✓ Links collection > retains a Download action for supported video links 226ms
+   ✓ Copied link actions > saves with an idempotent scoped packet, cleans a copy and preserves the original URL 273ms
+   ✓ Copied link actions > does not apply an old save acknowledgement to a newer clipboard item 108ms
+ ❯ src/views/NotesView.test.tsx (13 tests | 1 failed) 10859ms
+   × local Notes view > bounds imported note cards while keeping all pinned cards and offscreen search reachable 6855ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ local Notes view > consumes a navigation draft without creating or reading a persisted card  650ms
+   ✓ local Notes view > dismisses menus with Escape or outside focus and restores the summary focus  341ms
+   ✓ local Notes view > groups pinned cards and filters by priority, label and search across all card content  1279ms
+   ✓ local Notes view > checks an item with its stable ID, revision and unknown fields intact 157ms
+   ✓ local Notes view > removing one checklist row does not reassign another row's ID or checked state  749ms
+   ✓ local Notes view > archives and trashes softly and restores through the view menu  813ms
+   ✓ Notes state races and filtering > keeps the workspace context paired with the latest atomic card snapshot 1ms
+   ✓ Notes state races and filtering > submits the editor's scope and edit token even after another workspace becomes active 3ms
+   ✓ Notes state races and filtering > captures creation scope before awaiting IPC and refreshes the current workspace 1ms
+   ✓ Notes state races and filtering > a late list cannot overwrite a newer snapshot 3ms
+   ✓ Notes state races and filtering > a duplicate pending mutation does not issue a stale second write 1ms
+   ✓ Notes state races and filtering > task and bookmark content stays searchable while archive/trash stay separate 1ms
+ ✓ src/surfaces/island/IslandApp.test.tsx (4 tests) 3778ms
+   ✓ keeps unsupported native drops visible from idle, restores on dismissal and creates no work  719ms
+   ✓ keeps unsupported native drops visible from expanded, restores on dismissal and creates no work  2419ms
+   ✓ does not close an opening native Peek when the activity snapshot initializes first  434ms
+ ✓ src/features/notes/TackConnectionSheet.test.tsx (10 tests) 7305ms
+   ✓ Tack connection > requires HTTPS and workspace confirmation, clears the password before awaiting, and uploads only by choice  2558ms
+   ✓ Tack connection > requires saved recovery confirmation and keeps the code confined to the mounted dialog  1034ms
+   ✓ Tack connection > ignores late workspace preferences and preserves comma-separated label input  1562ms
+   ✓ Tack connection > prevents local uploads to a read-only workspace and labels v2.1 options  301ms
+   ✓ Tack connection > sanitizes untrusted errors and disables repeated actions during Retry-After  504ms
+   ✓ Tack connection > keeps a pending login inside the dialog until it completes  444ms
+   ✓ Tack connection > clears a stale recovery code and returns to a password-free sign-in form  832ms
+ ✓ src/features/settings/SettingsPanel.test.tsx (7 tests) 6706ms
+   ✓ navigates all nine sections and returns keyboard focus to the page heading  2439ms
+   ✓ keeps keyboard focus on a mode choice while saving and ignores another activation until it completes  316ms
+   ✓ sends only changed fields and exposes a failed save before a successful retry  487ms
+   ✓ edits a complete path before saving and preserves an unrelated concurrent preference  941ms
+   ✓ reorders and disables activities through independent nested patches  616ms
+   ✓ cancels a dirty field with Escape and keeps a failed edit available for retry  1397ms
+   ✓ requires an explicit confirmation before clearing clipboard history  503ms
+ ✓ src/features/notes/NoteEditor.test.tsx (14 tests) 6381ms
+   ✓ Notes editor > renders an unknown Tack colour as default and preserves its key when saving text  1885ms
+   ✓ Notes editor > edits the last of 10,000 virtualized items without losing offscreen values or unknown metadata  736ms
+   ✓ Notes editor > saves editor changes before popping out and keeps the saved note when creation fails  312ms
+   ✓ Notes editor > submits changed fields with stable checklist IDs and original scope/token  677ms
+   ✓ Notes editor > requires a decision before closing a dirty draft and preserves failed saves  842ms
+   ✓ Notes editor > saves reminders with all unedited fields and optimistic tokens  311ms
+   ✓ Notes editor > blocks a draft after a workspace switch without overwriting its text  322ms
+   ✓ Notes editor > shows attachment and conflict history text safely and supports task completion  378ms
+ ✓ src/features/downloads/downloadSheets.test.tsx (22 tests) 4373ms
+   ✓ download sheet workflows > finishes an older enqueue using its original intent id while a newer review stays open  339ms
+   ✓ download sheet workflows > wires every options control, remembered site choice and job-scoped browser into the explicit request  588ms
+   ✓ download sheet workflows > accepts custom subtitle codes and converts embedding to a sidecar for audio  360ms
+   ✓ download sheet workflows > clears browser choice and unsaved edits on a new sheet intent  396ms
+ ✓ src/features/clipboard/IslandClipboard.test.tsx (8 tests) 3969ms
+   ✓ Clipboard island > reuses fuzzy search and all six type/pin filters without requesting OS clipboard access  1317ms
+   ✓ Clipboard island > routes bare number pick before global search, then Enter pastes the selected item  447ms
+   ✓ Clipboard island > Ctrl+F focuses search; numeric queries and IME/modifiers never pick an item  542ms
+   ✓ Clipboard island > arrows select within filtered results; Ctrl+C copies, Del removes and pinning updates Pinned  667ms
+   ✓ Clipboard island > keeps source and selection after failure, and avoids duplicate or repeated paste requests  535ms
+ ✓ src/features/notes/BookmarkImportSheet.test.tsx (8 tests) 3954ms
+   ✓ Bookmark import sheet > cancels a running plan, waits for rollback, then prepares a fresh preview without publishing notes  1260ms
+   ✓ Bookmark import sheet > reports a too-late cancellation as finishing and accepts the durable result  403ms
+   ✓ Bookmark import sheet > previews only selected sources, defaults to Later and exposes exactly the files read  392ms
+   ✓ Bookmark import sheet > retries the frozen plan after a lost acknowledgement and keeps one undo group  827ms
+   ✓ Bookmark import sheet > blocks duplicate submissions and dismissal while a commit is pending  548ms
+ ✓ src/features/tools/RegistryAcceptance.test.tsx (44 tests) 4458ms
+   ✓ discovers every native registry entry in Search without starting work  1337ms
+ ✓ src/features/notes/useStickyDraft.test.tsx (16 tests) 1674ms
+ ✓ src/features/settings/ShortcutsSettings.test.tsx (10 tests) 2547ms
+   ✓ shows every configurable action, and records a chord without saving until explicitly confirmed  685ms
+   ✓ supports explicit disable and a typed combination for keys another app consumes  753ms
+   ✓ shows a startup Conflict badge and keeps a rejected draft available for retry  507ms
+ ✓ src/features/timer/FocusTimer.test.tsx (7 tests) 2168ms
+   ✓ renders actual remaining time and round/link data with functioning Pause/Stop and deferred logging  530ms
+   ✓ custom form preserves empty numeric input and a rejected draft  682ms
+ ✓ src/features/shelf/IslandShelf.test.tsx (8 tests) 2275ms
+   ✓ Shelf island > shows file names, real sizes, an unavailable row and a functional Remove without reading OS clipboard  465ms
+   ✓ Shelf island > selects a subset, copies exactly its IDs, and removes only those references  448ms
+   ✓ Shelf island > Ctrl+A/C/Delete route from the tab before global search and preserve IME/modifier editing  300ms
+   ✓ Shelf island > dragging a selected file builds the group, while another file drags alone  341ms
+ ✓ src/views/ClipboardList.test.tsx (5 tests) 2632ms
+   ✓ ClipboardList acceptance behavior > filters instantly, copies by click, and supports keyboard copy/delete/focus shortcuts  1274ms
+   ✓ ClipboardList acceptance behavior > filters every payload type and pinned items without mutating history  873ms
+ ✓ src/features/clipboard/context.test.tsx (8 tests) 1686ms
+   ✓ clipboard context > does not act until clicked, offers keyboard case navigation and retries the same frozen request  808ms
+ ✓ src/components/Components.test.tsx (8 tests) 1156ms
+ ✓ src/features/tools/MediaReview.test.tsx (9 tests) 2111ms
+   ✓ defaults to Exact without a GPU test and submits edited limits only after the explicit click  499ms
+   ✓ keeps Exact available when every GPU probe fails  308ms
+ ✓ src/components/ChecklistRows.test.tsx (5 tests) 1631ms
+   ✓ scrolls to distant rows and retains the focused editor and its unsaved input  444ms
+   ✓ Tabs across the virtual boundary in both directions without skipping IDs or trapping focus  835ms
+ ✓ src/features/downloads/downloads.test.tsx (17 tests) 1682ms
+ ✓ src/features/files/Files.test.tsx (13 tests) 1741ms
+   ✓ only plans and executes after an explicit destination choice  321ms
+ ✓ src/views/IslandSettings.test.tsx (3 tests) 1401ms
+   ✓ persists independent shape, size, monitor and enabled changes without overwriting other settings  705ms
+   ✓ keeps the chosen monitor when disconnected and cleans up the event subscription  350ms
+   ✓ reports save failures and prevents overlapping preference writes  345ms
+ ✓ src/features/tools/ImageDocumentReview.test.tsx (8 tests) 1077ms
+   ✓ keeps defaults and reuses request IDs after partial batch submission fails  503ms
+ ✓ src/features/media/MediaPlayer.test.tsx (4 tests) 1303ms
+   ✓ renders recorded metadata, timeline and supported controls and sends exact typed actions  1001ms
+ ✓ src/surfaces/island/SearchContent.test.tsx (7 tests) 1286ms
+   ✓ searches current notes, saved links, pins, Shelf and clipboard with guarded actions  386ms
+ ✓ src/features/downloads/downloadErrors.test.tsx (25 tests) 930ms
+ ✓ src/features/notes/capture.test.tsx (187 tests) 1144ms
+ ✓ src/features/clipboard/explorer.test.tsx (4 tests) 727ms
+   ✓ integration options are off by default and change the backend only after Save  469ms
+ ✓ spikes/island/IslandSpike.test.tsx (4 tests) 930ms
+   ✓ island synthetic HTML5 drag events > routes link to the first matching zone and keeps it as a review candidate  353ms
+ ✓ src/views/EngineHealthCard.test.tsx (6 tests) 346ms
+ ✓ src/features/tools/ToolQueue.test.tsx (5 tests) 517ms
+ ✓ src/views/IslandShortcutField.test.tsx (3 tests) 196ms
+ ✓ src/features/notes/IslandNotesSync.test.tsx (2 tests) 235ms
+ ✓ src/surfaces/island/PrivacyContent.test.tsx (3 tests) 162ms
+ ✓ src/lib/islandDrop.test.tsx (4 tests) 192ms
+ ✓ src/features/media/input.test.ts (3 tests) 94ms
+ ✓ src/surfaces/island/PowerContent.test.tsx (3 tests) 91ms
+ ✓ src/lib/islandInput.test.ts (7 tests) 28ms
+ ✓ src/lib/islandKeyboard.test.ts (4 tests) 38ms
+ ✓ src/lib/islandVisibility.test.ts (5 tests) 24ms
+ ✓ src/lib/islandMotion.test.ts (2 tests) 25ms
+ ✓ scripts/screenshots/policy.test.js (2 tests) 30ms
+ ✓ src/features/tools/mediaLayout.test.ts (2 tests) 24ms
+ ✓ scripts/island-frame-metrics.test.js (6 tests) 21ms
+ ✓ src/lib/downloadPresets.test.ts (5 tests) 24ms
+ ✓ src/lib/islandActivity.test.ts (6 tests) 28ms
+ ✓ scripts/entry-bundles.test.js (4 tests) 21ms
+ ✓ scripts/screenshots/mock-ipc.test.js (7 tests) 19ms
+ ✓ src/lib/islandSurface.test.ts (2 tests) 16ms
+ ✓ src/features/shelf/api.test.ts (2 tests) 12ms
+ ✓ src/lib/theme.test.ts (4 tests) 15ms
+ ✓ src/store/islandStore.test.ts (16 tests) 17ms
+ ✓ spikes/island/drop.test.ts (3 tests) 10ms
+ ✓ src/store/capture.test.ts (4 tests) 10ms
+ ✓ src/store/settingsBootstrap.test.ts (3 tests) 11ms
+ ✓ src/lib/search.test.ts (3 tests) 9ms
+ ✓ src/features/clipboard/model.test.ts (1 test) 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/views/NotesView.test.tsx > local Notes view > bounds imported note cards while keeping all pinned cards and offscreen search reachable
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/views/NotesView.test.tsx:101:3
+     99|
+    100| describe("local Notes view", () => {
+    101|   it("bounds imported note cards while keeping all pinned cards and of…
+       |   ^
+    102|     rows = Array.from({ length: 10001 }, (_, index) =>
+    103|       card({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/notes/LinksPanel.test.tsx > Links collection > bounds the initial rows of a large import and searches the entire collection
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/notes/LinksPanel.test.tsx:73:3
+     71| });
+     72| describe("Links collection", () => {
+     73|   it("bounds the initial rows of a large import and searches the entir…
+       |   ^
+     74|     const user = userEvent.setup();
+     75|     const cards = Array.from({ length: 10001 }, (_, index) =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 55 passed (57)
+      Tests  2 failed | 601 passed (603)
+   Start at  21:20:33
+   Duration  119.78s (transform 9.24s, setup 9.55s, collect 25.88s, tests 94.44s, environment 70.29s, prepare 11.23s)

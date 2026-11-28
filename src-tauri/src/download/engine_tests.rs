@@ -124,6 +124,41 @@ fn atomic_swap_and_invalid_candidate_preserve_working_file() {
     fs::remove_dir_all(dir).unwrap();
 }
 #[test]
+fn engine_publication_waits_for_running_jobs_and_releases_after_replace_failure() {
+    use std::sync::mpsc;
+    let dir = std::env::temp_dir().join(format!("nabbit-engine-{}", uuid::Uuid::new_v4()));
+    fs::create_dir_all(&dir).unwrap();
+    let destination = dir.join(executable("yt-dlp"));
+    let staged = dir.join("candidate");
+    fs::write(&destination, b"old engine").unwrap();
+    fs::write(&staged, b"new engine").unwrap();
+    let job = crate::download::engine_lease::usage();
+    let (started_tx, started_rx) = mpsc::channel();
+    let (done_tx, done_rx) = mpsc::channel();
+    let target = destination.clone();
+    let source = staged.clone();
+    let update = std::thread::spawn(move || {
+        started_tx.send(()).unwrap();
+        let result = atomic_replace(&source, &target);
+        done_tx.send(result.is_ok()).unwrap();
+    });
+    started_rx.recv_timeout(Duration::from_secs(2)).unwrap();
+    assert!(done_rx.recv_timeout(Duration::from_millis(50)).is_err());
+    assert_eq!(fs::read(&destination).unwrap(), b"old engine");
+    assert!(staged.exists());
+    drop(job);
+    assert!(done_rx.recv_timeout(Duration::from_secs(2)).unwrap());
+    update.join().unwrap();
+    assert_eq!(fs::read(&destination).unwrap(), b"new engine");
+    assert!(atomic_replace(&dir.join("absent"), &destination).is_err());
+    drop(crate::download::engine_lease::usage());
+    assert!(dir
+        .canonicalize()
+        .unwrap()
+        .starts_with(std::env::temp_dir().canonicalize().unwrap()));
+    fs::remove_dir_all(dir).unwrap();
+}
+#[test]
 fn target_assets_do_not_ship_x64_under_an_arm_name() {
     assert_eq!(
         ytdlp_asset("aarch64-pc-windows-msvc"),

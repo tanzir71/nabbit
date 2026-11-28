@@ -1,0 +1,69 @@
+Compiling nabbit v0.1.0 (D:\claude-upgrade-26\nabbit\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 07s
+     Running unittests src\lib.rs (target\debug\deps\nabbit_lib-d598af1d0abdf37a.exe)
+
+running 28 tests
+test files::drop::tests::owned_sta_window_registers_revokes_and_stale_target_rejects_data ... ok
+test files::drop::tests::owned_unicode_data_objects_keep_links_and_text_without_using_the_clipboard ... ok
+test files::stability::tests::a_batch_has_one_quiet_interval_and_temporary_sources_never_reach_the_probe ... ok
+test files::stability::tests::an_owned_file_growing_during_the_quiet_interval_is_rejected_by_metadata ... FAILED
+test files::stability::tests::metadata_guard_rejects_writers_allows_rename_and_releases_its_sharing_restriction ... FAILED
+test files::tests::collision_reference_journal_preserves_both_original_shelf_and_pin_identities ... ok
+test files::tests::completed_tool_output_locations_and_identities_follow_move_and_undo ... ok
+test files::tests::confirmation_and_changed_source_are_checked_before_any_file_mutation ... ok
+test files::tests::copy_undo_preserves_original_and_changed_results_are_rejected ... ok
+test files::tests::explorer_volume_rules_and_explicit_modifier_overrides ... ok
+test files::tests::file_work_lease_covers_queued_and_running_work_and_releases_on_error ... ok
+test files::tests::interrupted_operations_never_rerun_and_recorded_results_remain_undoable ... ok
+test files::tests::late_preview_open_cannot_replace_a_newer_watch_for_the_same_surface ... ok
+test files::tests::local_peek_lists_only_six_newest_and_watch_is_revoked ... ok
+test files::tests::mocked_second_volume_executes_a_copy_by_default_and_network_peek_never_watches ... FAILED
+test files::tests::move_updates_shelf_and_pin_references_and_undo_restores_them ... ok
+test files::tests::open_writers_block_prepare_and_execute_without_consuming_the_plan ... FAILED
+test files::tests::over_fifty_files_requires_confirmation_and_preserves_all_inputs ... ok
+test files::tests::owned_backend_rejects_paths_outside_its_canonical_root ... ok
+test files::tests::owned_moves_clashes_dates_restart_undo_and_duplicate_execute ... ok
+test files::tests::owned_ole_data_object_preserves_paths_modifiers_and_never_mutates_the_source ... ok
+test files::tests::owned_shell_move_and_journal_undo_after_restart ... ignored, Runs real IFileOperation only on owned temporary files; no conflict dialog or Recycle Bin
+test files::tests::pins_edit_swap_slots_dedupe_remove_and_persist_without_touching_files ... ok
+test files::tests::placeholder_cloud_move_policy_and_long_paths_do_not_read_file_contents ... ok
+test files::tests::replacement_backup_keeps_dates_attributes_and_alternate_streams_without_overwrite ... ok
+test files::tests::replacement_backups_and_partial_undo_resume_after_restart ... ok
+test files::tests::successful_copy_undo_and_extension_suggestions_use_the_journal ... ok
+test files::tests::temporary_downloads_never_create_a_file_operation_or_read_tool_input ... ok
+
+failures:
+
+---- files::stability::tests::an_owned_file_growing_during_the_quiet_interval_is_rejected_by_metadata stdout ----
+
+thread 'files::stability::tests::an_owned_file_growing_during_the_quiet_interval_is_rejected_by_metadata' (21112) panicked at src\files\stability.rs:129:9:
+assertion `left == right` failed
+  left: 36
+ right: 35
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- files::stability::tests::metadata_guard_rejects_writers_allows_rename_and_releases_its_sharing_restriction stdout ----
+
+thread 'files::stability::tests::metadata_guard_rejects_writers_allows_rename_and_releases_its_sharing_restriction' (25716) panicked at src\files\stability.rs:142:9:
+assertion failed: std::fs::OpenOptions::new().write(true).share_mode(7).open(&path).is_err()
+
+---- files::tests::mocked_second_volume_executes_a_copy_by_default_and_network_peek_never_watches stdout ----
+
+thread 'files::tests::mocked_second_volume_executes_a_copy_by_default_and_network_peek_never_watches' (22052) panicked at src\files\tests.rs:571:10:
+called `Result::unwrap()` on an `Err` value: Message("A source file is still changing. Wait for it to finish, then choose it again.")
+
+---- files::tests::open_writers_block_prepare_and_execute_without_consuming_the_plan stdout ----
+
+thread 'files::tests::open_writers_block_prepare_and_execute_without_consuming_the_plan' (36012) panicked at src\files\tests.rs:268:10:
+called `Result::unwrap_err()` on an `Ok` value: Operation { id: "f118b063-ac62-4b5d-92ae-edae063060a9", destination: Facts { path: "C:\\Users\\tanzir\\AppData\\Local\\Temp\\nabbit-files-1ebd11bd-e6fb-49d2-837a-33052bced85d\\dest", directory: true, bytes: 0, modified: 1795875529362118500, attributes: 16, volume: "\\\\?\\volume{16b049d3-3d24-44a7-8895-cee379be79b8}\\", network: false, cloud: false }, entries: [Entry { source: Facts { path: "C:\\Users\\tanzir\\AppData\\Local\\Temp\\nabbit-files-1ebd11bd-e6fb-49d2-837a-33052bced85d\\source\\writing.txt", directory: false, bytes: 19, modified: 1795875529396417600, attributes: 32, volume: "\\\\?\\volume{16b049d3-3d24-44a7-8895-cee379be79b8}\\", network: false, cloud: false }, source_identity: None, restored_identity: None, verb: Move, output: None, fingerprint: None, backup: None, backup_fingerprint: None, restored: false, backup_restored: false, replaced: false, undone: false, references: References { shelf: [], displaced: [], pins: [], downloads: [], tools: [] } }], reasons: [], bytes: 19, status: "prepared", created_at: "2026-11-28T14:18:49.584333800+00:00", error: None, site: None }
+
+
+failures:
+    files::stability::tests::an_owned_file_growing_during_the_quiet_interval_is_rejected_by_metadata
+    files::stability::tests::metadata_guard_rejects_writers_allows_rename_and_releases_its_sharing_restriction
+    files::tests::mocked_second_volume_executes_a_copy_by_default_and_network_peek_never_watches
+    files::tests::open_writers_block_prepare_and_execute_without_consuming_the_plan
+
+test result: FAILED. 23 passed; 4 failed; 1 ignored; 0 measured; 405 filtered out; finished in 6.80s
+
+error: test failed, to rerun pass `--lib`

@@ -1,0 +1,138 @@
+{
+  "recordedAtUtc": "2026-11-28T12:48:13.269861+00:00",
+  "task": "V7.1",
+  "taskComplete": false,
+  "uncommittedWorkInProgress": true,
+  "baseCommit": "a392b060c92700de17d70935f5c0d8a4898b24f6",
+  "counts": {
+    "frontendTests": 591,
+    "frontendFiles": 57,
+    "rustPassed": 400,
+    "rustIgnoredExistingOptIn": 8,
+    "longListBrowserViews": 12,
+    "allCurrentPngsIncludingFailure": 13,
+    "islandInitialGzipBytes": 104180
+  },
+  "checks": {
+    "npmVerify": true,
+    "fmt": true,
+    "strictDefaultAllTargetsClippy": true,
+    "serialRustTests": true,
+    "longListExactRepeatViews": true,
+    "capturedManifestMatchesCurrentBuild": true,
+    "spikeClippy": "Not rerun in this partial checkpoint",
+    "nativeReleaseAcceptance": "Pending after all V7.1 edge-case changes"
+  },
+  "buildManifestSha256": "9b42b12f65bfb66a6ee1323a2a3eab461681baa82dbefe2893f6361d6d29fdd7",
+  "workingCodeInputs": [
+    {
+      "file": "scripts/verify-long-checklists.mjs",
+      "bytes": 6982,
+      "workingFileSha256": "cfd54e10b4945e3852e1bf4e3389c0b570d6e373a0e54ee07695ce5ee9221e3f"
+    },
+    {
+      "file": "src-tauri/src/download/engine.rs",
+      "bytes": 21461,
+      "workingFileSha256": "7b0852e89daa8fd32da6fabb28f8b2449d8062cc3bd27b395532fdafdfcf3c06"
+    },
+    {
+      "file": "src-tauri/src/download/engine_lease.rs",
+      "bytes": 3155,
+      "workingFileSha256": "df36398288ca6b44c317b4d9d5b93f9738d4db03c36f21c664aff647d34c5bd8"
+    },
+    {
+      "file": "src-tauri/src/download/engine_process.rs",
+      "bytes": 4786,
+      "workingFileSha256": "65714e7d8d4758a0b6db1495ff0abe022383b925709150ccb3e4bd6ecee7c2d8"
+    },
+    {
+      "file": "src-tauri/src/download/engine_tests.rs",
+      "bytes": 10185,
+      "workingFileSha256": "4bb091228c526ea6fb40f4278aa8b06c51c015aaa07fddea80921c4b69f993b1"
+    },
+    {
+      "file": "src-tauri/src/download/manager.rs",
+      "bytes": 35331,
+      "workingFileSha256": "5d40ed0044059f105d776e6cda0f6acb19c753ae4ea6e29a9258f87de4871b72"
+    },
+    {
+      "file": "src-tauri/src/download/mod.rs",
+      "bytes": 249,
+      "workingFileSha256": "ea997f6c2fb41e8ecef59b58571ca9c79be1bd994a42aeb111f48e6a143a421d"
+    },
+    {
+      "file": "src-tauri/src/download/ytdlp.rs",
+      "bytes": 12093,
+      "workingFileSha256": "109c9d93a44381394d48e6daf4806f39fefd7dbd535a0d7762f4c20483f6d965"
+    },
+    {
+      "file": "src-tauri/src/tack/endpoint.rs",
+      "bytes": 1900,
+      "workingFileSha256": "707996dc4e09f39333a622bdd6721210089b48be1fd5886d1e13374ea5a1fc17"
+    },
+    {
+      "file": "src-tauri/src/tack/tests/mod.rs",
+      "bytes": 23441,
+      "workingFileSha256": "b2e1d3ffc15435709d05ae3d24093fd6b86634cf82bc955f3c1048d3ad1c1203"
+    },
+    {
+      "file": "src-tauri/src/tools/mod.rs",
+      "bytes": 30476,
+      "workingFileSha256": "61b17b5f749e7ef221f3a9870afbc857bd17aff729c2986f6ebefca171a475d6"
+    },
+    {
+      "file": "src-tauri/src/tools/process.rs",
+      "bytes": 4179,
+      "workingFileSha256": "8854ee7b258e69171865a72f3f478d8ee4707cef3a69bf68523748690396ce6e"
+    },
+    {
+      "file": "src/components/ChecklistRows.test.tsx",
+      "bytes": 4691,
+      "workingFileSha256": "ae954c98548e5658b31c18409f3961b6947c7b596d0e6eeeb5ffdbb95ba8a271"
+    },
+    {
+      "file": "src/components/ChecklistRows.tsx",
+      "bytes": 7982,
+      "workingFileSha256": "090d9585d0020ce6c2cd69883a8f7aa877a9d8e17f38c74fc4ff68e1f40d9de2"
+    },
+    {
+      "file": "src/components/NoteCard.tsx",
+      "bytes": 4491,
+      "workingFileSha256": "ddc74a618f379853d97ff3b2357276ffc6c472ac9ca833327e46d8444776adb2"
+    },
+    {
+      "file": "src/components/checklistRows.css",
+      "bytes": 388,
+      "workingFileSha256": "989be5562e55ec21cb09e588e822f6ca5a7e1e8069df7fbcee1921e10819682f"
+    },
+    {
+      "file": "src/features/notes/NoteEditor.test.tsx",
+      "bytes": 14271,
+      "workingFileSha256": "faed4f1053a0ea8d242c5b267c5d37a78e18889e8df0c7654cfb546e8630906d"
+    },
+    {
+      "file": "src/features/notes/NoteEditor.tsx",
+      "bytes": 27963,
+      "workingFileSha256": "8cb0fea64c7ff25f3a0a7389f9b6ddb44588127c1a7a8ea7f1c31b65cfae3297"
+    },
+    {
+      "file": "src/surfaces/sticky/StickyApp.tsx",
+      "bytes": 17996,
+      "workingFileSha256": "c2f7160191e88613d4be6cce9e2db61c54ddc0d4fea767b8890db3f46f907388"
+    },
+    {
+      "file": "src/surfaces/sticky/sticky.css",
+      "bytes": 5997,
+      "workingFileSha256": "a4df4036569384d3419fa4b01b0cadf44fd0399d08933cc76ef3cf0a7023ed6e"
+    }
+  ],
+  "log": {
+    "source": ".tools/v71-npm-verify-b.log",
+    "log": "v71-npm-verify-b-log.txt",
+    "canonicalSha256": "6d0f0762e2af89f4e9c81937c97691e1c11ea9ac6ce717df317eb270666afd0b",
+    "originalArchive": "v71-npm-verify-b-log.txt.original.gz",
+    "originalSha256": "def1e3ab740f3cd5a3a781392008dd644c8f12cb04c4fbd3349b5b1620aec10f",
+    "originalBytes": 16395
+  },
+  "next": "Implement/test large bookmark streaming and cancellation and folder-label union; resolve all pending rows in v71-edge-audit.md, rerun current full gates and native acceptance, then make the single V7.1 skip-ci task commit. No milestone push until M12."
+}

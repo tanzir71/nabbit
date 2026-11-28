@@ -36,12 +36,13 @@ export interface BookmarkImport {
   skipped: number;
   undoAvailable: boolean;
   firstCardId: string | null;
+  cancelled?: boolean;
 }
 export interface ImportProgress {
   id: string;
   done: number;
   total: number;
-  state: "running" | "done" | "failed";
+  state: "running" | "done" | "failed" | "cancelled";
 }
 export type LinkAction = { kind: "label"; labels: string[] } | { kind: "later" | "archive" };
 const guards = (cards: StoredNote[]) =>
@@ -62,6 +63,8 @@ export const linksApi = {
     }),
   commit: (planId: string, expectedScope: NotesContext | null) =>
     invoke<BookmarkImport>("bookmarks_commit", { planId, expectedScope }),
+  cancel: (planId: string, expectedScope: NotesContext | null) =>
+    invoke<boolean>("bookmarks_cancel", { planId, expectedScope }),
   release: (sessionId: string) => invoke<void>("bookmarks_release", { sessionId }),
   history: (expectedScope: NotesContext | null) =>
     invoke<BookmarkImport[]>("bookmarks_history", { expectedScope }),

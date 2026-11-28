@@ -1,6 +1,7 @@
 pub mod acceptance;
 pub mod deferred;
 pub mod engine;
+pub(crate) mod engine_lease;
 pub mod errors;
 pub mod ffmpeg;
 pub mod format_sizes;

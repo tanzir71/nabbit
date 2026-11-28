@@ -127,6 +127,126 @@ fn dedupe_includes_workspace_existing_links_and_can_be_disabled() {
     );
 }
 #[test]
+fn duplicate_source_folders_are_unioned_on_one_new_card_and_remain_one_undo_group() {
+    let db = db();
+    let mut p = plan(None, 1);
+    p.bookmarks[0].labels = vec!["Design".into()];
+    let mut duplicate = p.bookmarks[0].clone();
+    duplicate.url.push_str("/?utm_source=other#section");
+    duplicate.labels = vec!["Design".into(), "Research".into()];
+    p.bookmarks.push(duplicate);
+    let result = db.import_bookmarks(&p, |_, _| {}).unwrap();
+    assert_eq!((result.imported, result.duplicates), (1, 1));
+    let rows = db.list_note_cards().unwrap();
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0].value["labels"], json!(["Design", "Research"]));
+    assert_eq!(db.undo_bookmark_import(&p.id, None).unwrap(), 1);
+    assert!(!db.list_note_cards().unwrap()[0].value["trashedAt"].is_null());
+}
+#[test]
+fn cancelling_a_large_import_rolls_back_cards_receipt_and_outbox_then_a_new_plan_retries() {
+    use super::control::Control;
+    let db = db();
+    let p = plan(None, 10_001);
+    let control = Control::default();
+    let mut progress = Vec::new();
+    let result = db
+        .import_bookmarks_cancellable(&p, &control, |done, total| {
+            progress.push((done, total));
+            assert!(control.cancel());
+        })
+        .unwrap();
+    assert!(result.cancelled);
+    assert_eq!(result.imported, 0);
+    assert!(!result.undo_available);
+    assert_eq!(progress, [(50, 10_001)]);
+    assert!(db.list_note_cards().unwrap().is_empty());
+    assert!(db.bookmark_imports(None).unwrap().is_empty());
+    let conn = db.conn.lock().unwrap();
+    assert_eq!(
+        conn.query_row("SELECT COUNT(*) FROM tack_outbox", [], |row| row
+            .get::<_, i64>(0))
+            .unwrap(),
+        0
+    );
+    drop(conn);
+    assert!(
+        db.import_bookmarks_cancellable(&p, &control, |_, _| panic!(
+            "Cancelled plans never restart"
+        ))
+        .unwrap()
+        .cancelled
+    );
+    let mut retry = p.clone();
+    retry.id = Uuid::new_v4().to_string();
+    retry.bookmarks.truncate(1);
+    assert_eq!(db.import_bookmarks(&retry, |_, _| {}).unwrap().imported, 1);
+}
+#[test]
+fn cancellation_at_the_final_progress_tick_still_rolls_back_the_entire_import() {
+    let db = db();
+    let p = plan(None, 51);
+    let control = super::control::Control::default();
+    let result = db
+        .import_bookmarks_cancellable(&p, &control, |done, total| {
+            if done == total {
+                assert!(control.cancel());
+            }
+        })
+        .unwrap();
+    assert!(result.cancelled && db.list_note_cards().unwrap().is_empty());
+    assert!(db.bookmark_imports(None).unwrap().is_empty());
+}
+#[test]
+fn ten_thousand_links_import_in_bounded_progress_batches_and_undo_after_restart() {
+    let db = db();
+    let p = plan(None, 10_001);
+    let control = super::control::Control::default();
+    let mut ticks = Vec::new();
+    let saved = db
+        .import_bookmarks_cancellable(&p, &control, |done, total| ticks.push((done, total)))
+        .unwrap();
+    assert_eq!(saved.imported, 10_001);
+    assert!(!saved.cancelled && saved.undo_available);
+    assert!(!control.cancel());
+    assert_eq!(ticks.len(), 201);
+    assert_eq!(ticks.last(), Some(&(10_001, 10_001)));
+    let mut previous = 0;
+    for (done, total) in ticks {
+        assert_eq!(total, 10_001);
+        assert!((1..=50).contains(&(done - previous)));
+        previous = done;
+    }
+    let rows = db.list_note_cards().unwrap();
+    assert_eq!(rows.len(), 10_001);
+    assert!(rows
+        .iter()
+        .all(|note| note.value["labels"] == json!(["Design", "Fonts"])
+            && note.value["createdAt"] == "2024-01-01T00:00:00.000Z"));
+    let ranks = rows
+        .iter()
+        .map(|note| note.value["rank"].as_str().unwrap())
+        .collect::<std::collections::HashSet<_>>();
+    assert_eq!(ranks.len(), 10_001);
+    let root = db.path().parent().unwrap().to_path_buf();
+    drop(rows);
+    drop(db);
+    let reopened = Database::open(&root).unwrap();
+    assert_eq!(reopened.bookmark_imports(None).unwrap()[0].id, p.id);
+    assert_eq!(reopened.undo_bookmark_import(&p.id, None).unwrap(), 10_001);
+    assert_eq!(reopened.undo_bookmark_import(&p.id, None).unwrap(), 0);
+    let conn = reopened.conn.lock().unwrap();
+    assert_eq!(
+        conn.query_row(
+            "SELECT COUNT(*) FROM note_cards WHERE json_extract(value,'$.trashedAt') IS NULL",
+            [],
+            |row| row.get::<_, i64>(0)
+        )
+        .unwrap(),
+        0
+    );
+}
+#[test]
 fn bulk_actions_are_atomic_stale_guarded_and_preserve_full_values() {
     let db = db();
     db.import_bookmarks(&plan(None, 2), |_, _| {}).unwrap();
@@ -340,6 +460,30 @@ fn preview_session_is_window_bound_rechecks_duplicates_and_replays_after_release
         expected_scope: None,
         options: Options::default(),
     };
+    let cancelled = service.preview(&db, "main", request()).unwrap();
+    assert!(service
+        .cancel("settings", &cancelled.plan_id, None)
+        .is_err());
+    assert!(service
+        .cancel(
+            "main",
+            &cancelled.plan_id,
+            Some(&crate::notes::sync_store::Context {
+                key: "other".into(),
+                epoch: 1
+            })
+        )
+        .is_err());
+    assert!(service.cancel("main", &cancelled.plan_id, None).unwrap());
+    assert!(
+        service
+            .commit(&db, "main", &cancelled.plan_id, None, |_, _| panic!(
+                "Queued cancellation must not write"
+            ))
+            .unwrap()
+            .cancelled
+    );
+    assert!(db.list_note_cards().unwrap().is_empty());
     assert!(service.preview(&db, "settings", request()).is_err());
     let error = service
         .add_html(
@@ -363,6 +507,7 @@ fn preview_session_is_window_bound_rechecks_duplicates_and_replays_after_release
         .commit(&db, "main", &preview.plan_id, None, |_, _| {})
         .unwrap();
     assert_eq!((saved.imported, saved.duplicates), (1, 1));
+    assert!(!service.cancel("main", &preview.plan_id, None).unwrap());
     service.release("settings", &catalog.session_id).unwrap();
     assert!(service.preview(&db, "main", request()).is_ok());
     service.release("main", &catalog.session_id).unwrap();
@@ -377,6 +522,70 @@ fn preview_session_is_window_bound_rechecks_duplicates_and_replays_after_release
         1
     );
     assert_eq!(db.list_note_cards().unwrap().len(), 2);
+}
+#[test]
+fn cancellation_and_session_release_reach_a_running_import_while_it_holds_the_database() {
+    use super::service::{PreviewRequest, Service};
+    use std::{
+        sync::{mpsc, Arc},
+        time::Duration,
+    };
+    for release in [false, true] {
+        let root = directory();
+        let profile = root.join("Google/Chrome/User Data/Default");
+        fs::create_dir_all(&profile).unwrap();
+        let children=(0..51).map(|i|json!({"type":"url","name":format!("Link {i}"),"url":format!("https://example.invalid/{i}")})).collect::<Vec<_>>();
+        fs::write(
+            profile.join("Bookmarks"),
+            json!({"roots":{"bookmark_bar":{"children":children}}}).to_string(),
+        )
+        .unwrap();
+        let service = Arc::new(Service::default());
+        let db = db();
+        let catalog = service
+            .discover(
+                "main",
+                &Roots {
+                    local: Some(root),
+                    roaming: None,
+                },
+            )
+            .unwrap();
+        let preview = service
+            .preview(
+                &db,
+                "main",
+                PreviewRequest {
+                    session_id: catalog.session_id.clone(),
+                    source_ids: catalog.sources.iter().map(|s| s.id.clone()).collect(),
+                    expected_scope: None,
+                    options: Options::default(),
+                },
+            )
+            .unwrap();
+        let (progress_tx, progress_rx) = mpsc::channel();
+        let (continue_tx, continue_rx) = mpsc::channel();
+        let worker_service = service.clone();
+        let worker_db = db.clone();
+        let id = preview.plan_id.clone();
+        let worker = std::thread::spawn(move || {
+            worker_service.commit(&worker_db, "main", &id, None, |done, _| {
+                assert_eq!(done, 50);
+                progress_tx.send(()).unwrap();
+                continue_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+            })
+        });
+        progress_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+        if release {
+            service.release("main", &catalog.session_id).unwrap();
+        } else {
+            assert!(service.cancel("main", &preview.plan_id, None).unwrap());
+        }
+        continue_tx.send(()).unwrap();
+        assert!(worker.join().unwrap().unwrap().cancelled);
+        assert!(db.list_note_cards().unwrap().is_empty());
+        assert!(db.bookmark_imports(None).unwrap().is_empty());
+    }
 }
 #[test]
 fn html_keeps_export_values_and_tack_numeric_add_dates() {

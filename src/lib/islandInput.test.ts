@@ -142,14 +142,12 @@ it("tracks URL, file and text OLE lifetimes without consuming payloads or starti
   const { host, pill, transport, event } = setup();
   const input = observeIslandInput(pill, host, { transport });
   await tick();
-  for (const type of ["text/uri-list", "Files", "text/plain"]) {
+  for (const type of ["text/uri-list", "Files", "text/plain", "application/unsupported"]) {
     event("dragenter", [type]);
     event("dragenter", [type]);
     event("drop", [type]);
   }
-  expect(transport.drag).toHaveBeenCalledTimes(6);
-  event("dragenter", ["application/unsupported"]);
-  expect(transport.drag).toHaveBeenCalledTimes(6);
+  expect(transport.drag).toHaveBeenCalledTimes(8);
   event("dragenter", ["Files"]);
   event("dragleave", [], pill);
   expect(transport.drag).toHaveBeenLastCalledWith(true);

@@ -1,0 +1,23 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /runtime-failure \(light@1x\)/. Input:
+
+'tray-downloads (light@1x): locator.waitFor: Timeout 10000ms exceeded.\n' +
+  'Call log:\n' +
+  "\x1B[2m  - waiting for getByText('68% - 4.2 MiB/s - ETA 00:12', { exact: true }) to be visible\x1B[22m\n"
+
+    at file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/verify-failures.mjs:45:8
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'tray-downloads (light@1x): locator.waitFor: Timeout 10000ms exceeded.\n' +
+    'Call log:\n' +
+    "\x1B[2m  - waiting for getByText('68% - 4.2 MiB/s - ETA 00:12', { exact: true }) to be visible\x1B[22m\n",
+  expected: /runtime-failure \(light@1x\)/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.22.2

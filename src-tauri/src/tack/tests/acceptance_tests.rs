@@ -83,14 +83,15 @@ fn service_errors_keep_queue_and_never_persist_password_or_untrusted_error_text(
             .unwrap();
         wait(|| service.sync_snapshot().unwrap().state == SyncStatus::UpToDate);
         let scope = db.notes_context().unwrap().unwrap();
-        db.create_note_card_in(
-            NoteDraft {
-                title: format!("Keep queued on {status}"),
-                ..Default::default()
-            },
-            Some(&scope),
-        )
-        .unwrap();
+        let retained = db
+            .create_note_card_in(
+                NoteDraft {
+                    title: format!("Keep queued on {status}"),
+                    ..Default::default()
+                },
+                Some(&scope),
+            )
+            .unwrap();
         fake.fault(
             status,
             if access {
@@ -119,6 +120,20 @@ fn service_errors_keep_queue_and_never_persist_password_or_untrusted_error_text(
             )
             .unwrap();
         assert_eq!(count, 1);
+        let stored: String = db
+            .conn
+            .lock()
+            .unwrap()
+            .query_row(
+                "SELECT value FROM note_cards WHERE scope=?1 AND id=?2",
+                rusqlite::params![scope.key, retained.value["id"].as_str().unwrap()],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(
+            serde_json::from_str::<serde_json::Value>(&stored).unwrap(),
+            retained.value
+        );
         for secrets in vault.values.lock().unwrap().values() {
             let value: serde_json::Value =
                 serde_json::from_slice(&secrets.encode().unwrap()).unwrap();
@@ -133,6 +148,27 @@ fn service_errors_keep_queue_and_never_persist_password_or_untrusted_error_text(
             );
         }
         service.stop();
+        if status == 413 {
+            let reopened = Database::open(&directory).unwrap();
+            let pending = reopened.tack_queue(&scope).unwrap();
+            assert_eq!(pending.len(), 1);
+            assert_eq!(pending[0].mutation.value, retained.value);
+            assert!(reopened
+                .create_note_card_in(
+                    NoteDraft {
+                        title: "Oversized local draft".into(),
+                        kind: Some("checklist".into()),
+                        items: (0..10_000).map(|_| "x".repeat(300)).collect(),
+                        ..Default::default()
+                    },
+                    Some(&scope)
+                )
+                .unwrap_err()
+                .to_string()
+                .contains("too large"));
+            assert_eq!(reopened.tack_queue(&scope).unwrap().len(), 1);
+            assert_eq!(reopened.list_note_cards().unwrap()[0].value, retained.value);
+        }
         for entry in std::fs::read_dir(&directory).unwrap() {
             let path = entry.unwrap().path();
             if path.is_file() {

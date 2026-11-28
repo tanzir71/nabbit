@@ -218,6 +218,77 @@ fn confirmation_and_changed_source_are_checked_before_any_file_mutation() {
         .is_err());
 }
 #[test]
+fn temporary_downloads_never_create_a_file_operation_or_read_tool_input() {
+    let f = Fixture::new();
+    for name in [
+        "movie.mp4.crdownload",
+        "archive.PART",
+        "draft.TMP",
+        "movie.mp4.part-Frag12",
+    ] {
+        let path = f.file(name);
+        assert!(f
+            .service
+            .prepare(
+                vec![path.clone()],
+                paths::display(&f.dest),
+                Modifiers::default(),
+                false,
+                None
+            )
+            .unwrap_err()
+            .to_string()
+            .contains("still downloading"));
+        assert!(crate::tools::files::input(Path::new(&path)).is_err());
+        assert_eq!(std::fs::metadata(&path).unwrap().len(), 19);
+    }
+    assert!(f.service.history().unwrap().is_empty());
+    assert!(f.dest.read_dir().unwrap().next().is_none());
+}
+#[cfg(windows)]
+#[test]
+fn open_writers_block_prepare_and_execute_without_consuming_the_plan() {
+    use std::os::windows::fs::OpenOptionsExt;
+    let f = Fixture::new();
+    let path = f.file("writing.txt");
+    let writer = std::fs::OpenOptions::new()
+        .write(true)
+        .share_mode(7)
+        .open(&path)
+        .unwrap();
+    assert!(f
+        .service
+        .prepare(
+            vec![path.clone()],
+            paths::display(&f.dest),
+            Modifiers::default(),
+            false,
+            None
+        )
+        .unwrap_err()
+        .to_string()
+        .contains("open for writing"));
+    assert!(f.service.history().unwrap().is_empty());
+    drop(writer);
+    let plan = f.plan(vec![path.clone()]);
+    let writer = std::fs::OpenOptions::new()
+        .write(true)
+        .share_mode(7)
+        .open(&path)
+        .unwrap();
+    assert!(f.service.execute(&plan.id, false, &f.backend()).is_err());
+    assert_eq!(f.service.get(&plan.id).unwrap().status, "prepared");
+    assert!(f.dest.read_dir().unwrap().next().is_none());
+    drop(writer);
+    let completed = f.service.execute(&plan.id, false, &f.backend()).unwrap();
+    assert_eq!(completed.status, "completed");
+    assert_eq!(
+        f.service.undo(&plan.id, &f.backend()).unwrap().status,
+        "undone"
+    );
+    assert!(Path::new(&path).is_file());
+}
+#[test]
 fn interrupted_operations_never_rerun_and_recorded_results_remain_undoable() {
     let f = Fixture::new();
     let path = f.file("file.txt");

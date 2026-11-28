@@ -33,6 +33,7 @@ function OtherPeekContent({
   );
   return (
     <div className="island-peek-content">
+      <h1 className="island-sr-only">{activityTitle(item)}</h1>
       <div className="island-row island-peek-header">
         {(e.kind === "linkDetected" || e.kind === "downloadProgress") && (
           <div className="island-thumbnail" />
@@ -46,7 +47,7 @@ function OtherPeekContent({
         {e.kind === "timerTick" && <IslandAsset group="peek" name="iconTimer" />}
         {e.kind === "downloadDone" && <IslandAsset group="peek" name="iconCircleCheck" />}
         <div className="island-text-stack island-spacer">
-          <strong className="island-ellipsis">
+          <strong className="island-ellipsis" title={activityTitle(item)}>
             {e.kind === "downloadDone" ? "Saved to Downloads" : activityTitle(item)}
           </strong>
           <span className={`island-muted${e.kind === "downloadProgress" ? " island-mono" : ""}`}>
@@ -204,7 +205,10 @@ export function PeekContent(props: { item: ActivityItem; act: (intent: IslandInt
         <h1 className="island-sr-only">{e.kind === "toolResult" ? "Tool result" : "Tool job"}</h1>
         <div className="island-row">
           <IslandAsset name="iconFileVideo" />
-          <strong className="island-spacer island-ellipsis">
+          <strong
+            className="island-spacer island-ellipsis"
+            title={e.kind === "toolResult" ? e.path : e.label}
+          >
             {e.kind === "toolResult" ? basename(e.path) : e.label}
           </strong>
         </div>

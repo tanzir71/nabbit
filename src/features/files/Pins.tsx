@@ -462,7 +462,7 @@ export function Pins({ query: globalQuery = "" }: { query?: string }) {
               aria-description={`${pin.kind}${pin.slot ? ` · Alt+${pin.slot}` : ""}`}
               title={pin.path}
               draggable={pin.available}
-              disabled={disconnected}
+              disabled={disconnected || !pin.available}
               onDragStart={(event) => {
                 event.preventDefault();
                 event.stopPropagation();

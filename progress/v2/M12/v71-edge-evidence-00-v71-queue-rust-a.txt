@@ -1,0 +1,19 @@
+Compiling nabbit v0.1.0 (D:\claude-upgrade-26\nabbit\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.41s
+     Running unittests src\lib.rs (target\debug\deps\nabbit_lib-d598af1d0abdf37a.exe)
+
+running 12 tests
+test db::download_presets::tests::a_duplicate_in_a_playlist_batch_rolls_back_new_rows_and_the_remembered_preset ... ok
+test db::download_presets::tests::concurrent_enqueues_across_connections_accept_one_normalized_link_and_options ... ok
+test db::download_presets::tests::defaults_and_reading_saving_presets_never_enqueue_downloads ... ok
+test db::download_presets::tests::enqueue_and_remember_are_atomic_and_invalid_options_leave_no_rows ... ok
+test db::download_presets::tests::host_keys_reject_non_http_inputs_and_default_choice_stays_unmodified ... ok
+test db::download_presets::tests::large_playlist_queue_keeps_every_actionable_item_and_caps_only_finished_history ... ok
+test db::download_presets::tests::migrating_a_v01_database_preserves_jobs_and_is_idempotent ... ok
+test db::download_presets::tests::paused_interrupted_and_auto_retry_jobs_block_duplicates_while_terminal_rows_and_distinct_options_do_not ... ok
+test db::download_presets::tests::per_site_preset_survives_restart_and_youtube_aliases_share_it ... ok
+test db::download_presets::tests::playlist_batch_is_atomic_remembers_source_site_and_preserves_per_item_retry_options ... ok
+test db::download_presets::tests::requeue_excludes_itself_but_rejects_colliding_recovery_options_without_losing_the_old_job ... ok
+test db::download_presets::tests::snapshots_retain_trim_and_queue_updates_cannot_change_them ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 416 filtered out; finished in 0.58s

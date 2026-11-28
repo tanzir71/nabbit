@@ -31,7 +31,12 @@ const modes = [
 ].filter((mode) => !process.argv[3] || mode === process.argv[3]);
 const report = await captureSuite(
   root,
-  { milestone: "M10", prefix: process.argv[2] ?? "v58-files", suite: "all", repeatCheck: true },
+  {
+    milestone: process.argv[4] ?? "M10",
+    prefix: process.argv[2] ?? "v58-files",
+    suite: "all",
+    repeatCheck: true,
+  },
   modes.map((mode) => ({
     name: `files-${mode}`,
     suite: "files",

@@ -1,0 +1,27 @@
+file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:426
+            throw new Error(`${scenario.name} (${theme}@${scale}x): ${error.message}`, {
+                  ^
+
+Error: long-sticky-tail (light@1x): The expression evaluated to a falsy value:
+
+  assert(geometry.mountedRows < 40 && geometry.scrollWidth <= geometry.clientWidth + 1)
+
+    at captureSuite (file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:426:19)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-long-checklists.mjs:162:16 {
+  [cause]: AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(geometry.mountedRows < 40 && geometry.scrollWidth <= geometry.clientWidth + 1)
+
+      at Object.ready (file:///D:/claude-upgrade-26/nabbit/scripts/verify-long-checklists.mjs:134:7)
+      at async captureSuite (file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:147:33)
+      at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-long-checklists.mjs:162:16 {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+}
+
+Node.js v24.22.2

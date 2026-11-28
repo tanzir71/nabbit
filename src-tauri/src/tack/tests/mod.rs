@@ -123,6 +123,18 @@ fn endpoint_is_https_only_and_separates_installations() {
     let first = Endpoint::new("https://EXAMPLE.test/tack").unwrap();
     let normalized = Endpoint::new("https://example.test/tack/").unwrap();
     assert_eq!(first.scope(), normalized.scope());
+    for path in ["/tack/index.html", "/tack/index.html/"] {
+        let document = Endpoint::new(&format!("https://example.test{path}")).unwrap();
+        assert_eq!(document.scope(), normalized.scope());
+        assert_eq!(document.action("status"), normalized.action("status"));
+    }
+    assert_eq!(
+        Endpoint::new("https://example.test/index.html")
+            .unwrap()
+            .base()
+            .as_str(),
+        "https://example.test/"
+    );
     assert_eq!(
         first.action("status").as_str(),
         "https://example.test/tack/api/index.php?action=status"

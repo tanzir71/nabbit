@@ -32,6 +32,7 @@ export function LinksPanel({
   const [query, setQuery] = useState(""),
     [label, setLabel] = useState(""),
     [later, setLater] = useState(false);
+  const [page, setPage] = useState({ filter: "", limit: 200 });
   const [selection, setSelection] = useState<{ scope: NotesContext | null; cards: StoredNote[] }>({
     scope,
     cards: [],
@@ -65,6 +66,8 @@ export function LinksPanel({
           .toLocaleLowerCase()
           .includes(query.trim().toLocaleLowerCase())),
   );
+  const filterKey = JSON.stringify([query, label, later, scope]);
+  const limit = page.filter === filterKey ? page.limit : 200;
   const toggle = (note: StoredNote) => {
     setError("");
     setSelection({
@@ -182,7 +185,7 @@ export function LinksPanel({
         </p>
       )}
       <div className="links-rows" role="group" aria-label="Links">
-        {visible.map((note) => {
+        {visible.slice(0, limit).map((note) => {
           const c = note.value,
             host = domain(c.url),
             checked = selected.some((n) => n.value.id === c.id),
@@ -254,6 +257,24 @@ export function LinksPanel({
           </p>
         )}
       </div>
+      {visible.length > 200 && (
+        <div className="links-more">
+          <p role="status">
+            Showing {Math.min(limit, visible.length).toLocaleString()} of{" "}
+            {visible.length.toLocaleString()} links
+          </p>
+          <Button
+            size="sm"
+            disabled={busy}
+            aria-disabled={limit >= visible.length}
+            onClick={() => {
+              if (limit < visible.length) setPage({ filter: filterKey, limit: limit + 200 });
+            }}
+          >
+            {limit >= visible.length ? "All links shown" : "Show more links"}
+          </Button>
+        </div>
+      )}
       {selected.length > 0 && (
         <div className="links-bulk" role="group" aria-label="Selected link actions">
           <strong>{selected.length} selected</strong>

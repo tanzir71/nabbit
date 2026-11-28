@@ -40,6 +40,14 @@ export function DropContent({
         <FileDropContent payload={payload} over={over} setOver={setOver} />
       </Suspense>
     );
+  if (kind === "unsupported")
+    return (
+      <div className="island-drop-content" role="alert">
+        <h1 className="island-sr-only">Unsupported drop</h1>
+        <h2>Can't use this here</h2>
+        <p className="island-muted">Drop files, web links or plain text.</p>
+      </div>
+    );
   return (
     <div className="island-drop-content">
       <div className="island-row">

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTheme } from "../../lib/useTheme";
 import { NoteCard } from "../../components/NoteCard";
+import { noteColor } from "../../lib/noteColor";
 import { IconButton } from "../../components/IconButton";
 import { Button } from "../../components/Button";
 import { DesignIcon } from "../../components/DesignIcon";
@@ -161,7 +162,7 @@ export function StickyApp() {
     <main
       ref={paper}
       className="sticky-surface"
-      data-color={c?.color ?? "default"}
+      data-color={noteColor(c?.color)}
       aria-label="Sticky note"
       style={
         s && !s.snapshot.nativeOpacity ? { opacity: s.snapshot.profile.opacity / 100 } : undefined
@@ -283,11 +284,13 @@ export function StickyApp() {
               title={c.title || "Untitled note"}
               color={c.color}
               className="sticky-card"
+              revealItemId={itemFocus.current}
               titleEditor={
                 <textarea
                   className="sticky-heading"
                   rows={1}
                   aria-label="Note title"
+                  dir="auto"
                   placeholder="Untitled note"
                   maxLength={300}
                   value={c.title}
@@ -302,6 +305,7 @@ export function StickyApp() {
                     className="sticky-body-input"
                     rows={1}
                     aria-label="Note body"
+                    dir="auto"
                     placeholder="Take a note…"
                     maxLength={200000}
                     value={c.body}
@@ -317,7 +321,9 @@ export function StickyApp() {
                   <textarea
                     rows={1}
                     aria-label={`Checklist item ${index + 1}`}
+                    dir="auto"
                     data-sticky-item={item.id}
+                    data-checklist-autosize
                     placeholder="List item"
                     maxLength={200000}
                     value={item.text}

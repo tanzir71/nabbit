@@ -6,6 +6,7 @@ import { tackApi, type TackSyncSnapshot } from "./tackApi";
 import type { CardValue, NotePatch, StoredNote } from "./types";
 import type { ThemePreference } from "../../lib/theme";
 import { sameScope } from "./captureDraft";
+import { noteColor } from "../../lib/noteColor";
 const fields = ["title", "body", "items"] as const;
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 export const stickyPatch = (base: CardValue, value: CardValue): NotePatch =>
@@ -395,7 +396,7 @@ export function useStickyDraft() {
                 url: c.url,
                 labels: c.labels,
                 priority: c.priority,
-                color: c.color,
+                color: noteColor(c.color),
               },
               patch: {
                 items: c.items,

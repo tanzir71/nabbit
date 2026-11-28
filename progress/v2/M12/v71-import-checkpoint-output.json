@@ -1,0 +1,10 @@
+{
+  "source": ".tools/v71-import-checkpoint-a.log",
+  "exitCode": 0,
+  "log": "v71-import-checkpoint-completed-log.txt",
+  "canonicalSha256": "ab2c10d8170c60bdce2436c84524d5d92933550d5d1c98da1597f6e70177bb06",
+  "originalArchive": "v71-import-checkpoint-completed-log.txt.original.gz",
+  "originalSha256": "182be032e6b3e0984404b89d0f99c2bf4ce04d9d69684abdda0e9a673ef7420a",
+  "originalBytes": 4835,
+  "correction": "The aggregation inventory observed its own output while it was still being written. That earlier prefix is retained unchanged. This separate record preserves the complete terminal output and supersedes the prefix for complete-log verification. No product assertion changed."
+}

@@ -87,6 +87,26 @@ fn registry_and_presets_are_unique_and_match_supported_inputs() {
         registry::validate_preset(&p).unwrap();
     }
 }
+#[cfg(windows)]
+#[test]
+fn a_source_open_for_writing_never_enters_the_tool_queue() {
+    use std::os::windows::fs::OpenOptionsExt;
+    let f = Fixture::new();
+    let service = f.service();
+    let path = f.image();
+    let writer = fs::OpenOptions::new()
+        .write(true)
+        .share_mode(7)
+        .open(&path)
+        .unwrap();
+    assert!(service.submit(f.request(&path)).is_err());
+    assert!(service.jobs().unwrap().is_empty());
+    drop(writer);
+    let job = service.submit(f.request(&path)).unwrap();
+    assert_eq!(finished(&service, &job.id).status, "completed");
+    assert!(path.is_file());
+    service.stop();
+}
 #[test]
 fn registry_contract_fixture_matches_native_metadata() {
     let actual =

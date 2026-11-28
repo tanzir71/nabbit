@@ -98,6 +98,14 @@ impl HostInput {
             self.model.cancel_drag();
         }
     }
+    pub fn system_reset(&mut self) {
+        self.model.ole_drag = false;
+        self.model.cancel_drag();
+        self.left_down = false;
+        self.gated_drag_armed = false;
+        self.decision.dragging = false;
+        self.dirty = true;
+    }
     pub fn gate_for_sample(
         &mut self,
         placement: &Placement,
@@ -299,6 +307,39 @@ mod tests {
         step(&mut input, 80.0, 300.0, false);
         assert!(!input.decision.dragging && !input.decision.interactive);
         assert_eq!(input.model.hitrect, Some(native_rect(&p)));
+    }
+    #[test]
+    fn system_recovery_cancels_drag_without_losing_the_web_hitrect() {
+        let p = placement();
+        let mut input = HostInput::new(&p);
+        let rect = Rect {
+            x: 20.,
+            y: 0.,
+            w: 680.,
+            h: 420.,
+        };
+        input.web = true;
+        input.model.hitrect = Some(rect);
+        input.model.ole_drag = true;
+        input.left_down = true;
+        input.gated_drag_armed = true;
+        input.decision.dragging = true;
+        input.system_reset();
+        assert!(!input.model.ole_drag && !input.left_down && !input.gated_drag_armed);
+        assert!(!input.decision.dragging && input.dirty && input.web);
+        assert_eq!(input.model.hitrect, Some(rect));
+        input.step(&p, None);
+        assert!(!input.decision.interactive);
+        input.gate = Gate::Visible;
+        input.step(
+            &p,
+            Some(Sample {
+                x: -1800. + 600. * 1.725,
+                y: 60. + 200. * 1.725,
+                left_down: false,
+            }),
+        );
+        assert!(input.decision.interactive && !input.decision.dragging);
     }
     #[test]
     fn web_teardown_does_not_cancel_a_new_held_native_drag() {

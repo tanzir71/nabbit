@@ -65,6 +65,9 @@ impl Manager {
             .state::<Arc<crate::island::activity_bus::Bus>>()
             .snapshot();
         let mut state = lock(&self.state);
+        if state.recovery.blocked() {
+            return Ok(false);
+        }
         let monitor = state
             .desktop
             .monitors
@@ -144,6 +147,11 @@ impl Manager {
             .state::<Arc<crate::island::activity_bus::Bus>>()
             .snapshot();
         let mut state = lock(&self.state);
+        let compact = if state.recovery.blocked() {
+            Mode::Hidden
+        } else {
+            base(snapshot.views.iter().find(|view| view.label == label))
+        };
         let Some(surface) = state.surfaces.get_mut(label) else {
             return;
         };
@@ -164,7 +172,7 @@ impl Manager {
         surface.web_allocated = false;
         surface.web_owner = false;
         surface.opening = false;
-        surface.request(base(snapshot.views.iter().find(|view| view.label == label)));
+        surface.request(compact);
         let host = state.hosts.get(label).cloned();
         if let Some(input) = state.inputs.get_mut(label) {
             input.web = false;
@@ -227,10 +235,17 @@ impl Manager {
             }
         }
         let mut state = lock(&self.state);
+        if state.recovery.blocked() && !next.compact() {
+            return Err("Island is unavailable while the session is inactive".into());
+        }
         if !state.hosts.contains_key(label) {
             return Err("Only an active island can request a surface".into());
         }
-        state.surfaces.entry(label.into()).or_default().pending = Some(next);
+        state
+            .surfaces
+            .entry(label.into())
+            .or_default()
+            .request_explicit(next);
         if let Some(input) = state.inputs.get_mut(label) {
             input.dirty = true;
         }
@@ -240,10 +255,11 @@ impl Manager {
     }
     pub fn file_surface_active(&self, label: &str) -> bool {
         let state = lock(&self.state);
-        let open = state.surfaces.get(label).is_some_and(|surface| {
-            surface.web_allocated
-                && matches!(surface.state, Mode::Peek | Mode::Expanded | Mode::Drop)
-        });
+        let open = !state.recovery.blocked()
+            && state.surfaces.get(label).is_some_and(|surface| {
+                surface.web_allocated
+                    && matches!(surface.state, Mode::Peek | Mode::Expanded | Mode::Drop)
+            });
         drop(state);
         open && self
             .app
@@ -354,7 +370,11 @@ impl Manager {
         now: u64,
         view: Option<&View>,
     ) -> bool {
-        let mode = base(view);
+        let mode = if state.recovery.blocked() {
+            Mode::Hidden
+        } else {
+            base(view)
+        };
         let surface = state.surfaces.entry(label.into()).or_default();
         surface.sample_with_hover(
             inside,
@@ -380,7 +400,8 @@ impl Manager {
             let label = &host.placement.label;
             let registered = self.app.get_webview_window(label).is_some();
             let view = snapshot.views.iter().find(|view| &view.label == label);
-            let compact = base(view);
+            let blocked = lock(&self.state).recovery.blocked();
+            let compact = if blocked { Mode::Hidden } else { base(view) };
             let (changed, open, allocated, native_owner, closing, pin_view) = {
                 let mut state = lock(&self.state);
                 let surface = state.surfaces.entry(label.clone()).or_default();
@@ -411,7 +432,7 @@ impl Manager {
                     changed,
                     open,
                     surface.web_allocated,
-                    !surface.web_owner,
+                    blocked || !surface.web_owner,
                     closing,
                     desired == Mode::Expanded,
                 )
@@ -421,7 +442,33 @@ impl Manager {
                     files.watches.close(label, None);
                 }
             }
+            // The inactive desktop cannot be relied on to acknowledge a CSS
+            // transition. Tear down its web content without waiting for JS.
+            if blocked && allocated {
+                self.release_keyboard(label);
+                if let Some(window) = self.app.get_webview_window(label) {
+                    window.destroy().map_err(|e| e.to_string())?;
+                }
+            }
             let scene = presentation::compact(view, host.placement.shape);
+            self.accessible_name(
+                label,
+                host.hwnd,
+                if blocked {
+                    "Nabbit island. Hidden".into()
+                } else if native_owner {
+                    super::super::accessibility::name(view)
+                } else {
+                    "Nabbit island. Expanded contents".into()
+                },
+                if blocked {
+                    "Nabbit island. Hidden".into()
+                } else if !native_owner {
+                    "Nabbit island. Expanded contents".into()
+                } else {
+                    super::super::accessibility::tooltip(view)
+                },
+            )?;
             if closing {
                 self.release_keyboard(label);
                 if let Some(visibility) = lock(&self.state).visibility.get_mut(label) {
@@ -579,7 +626,8 @@ impl Manager {
             .run_on_main_thread(move || {
                 let result = (|| -> Result<(), String> {
                     let mut state = lock(&this.state);
-                    if !state.hosts.contains_key(&label)
+                    if state.recovery.blocked()
+                        || !state.hosts.contains_key(&label)
                         || state
                             .surfaces
                             .get(&label)

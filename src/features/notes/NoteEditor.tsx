@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "../../components/Button";
 import { IconButton } from "../../components/IconButton";
+import { ChecklistRows } from "../../components/ChecklistRows";
 import { PresetChip } from "../../components/PresetChip";
 import { Badge } from "../../components/Badge";
 import { useNotesStore } from "../../store/notesStore";
@@ -17,6 +18,7 @@ import { EditorIcon } from "./EditorIcon";
 import { editorAssets } from "./editorAssets";
 import { TackSettings } from "./TackSettings";
 import { tackApi } from "./tackApi";
+import { noteColor } from "../../lib/noteColor";
 import "./editor.css";
 
 const colors = ["default", "blue", "purple", "green", "pink", "gray"] as const;
@@ -71,6 +73,7 @@ export function NoteEditor({
     [labelsOpen, setLabelsOpen] = useState(false),
     [label, setLabel] = useState("");
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [revealItemId, setRevealItemId] = useState<string>();
   const [taskOptions, setTaskOptions] = useState(false);
   const [created, setCreated] = useState(false);
   const creating = !!creation && !created;
@@ -183,7 +186,7 @@ export function NoteEditor({
                 kind: draft.kind,
                 labels: draft.labels,
                 priority: draft.priority,
-                color: draft.color,
+                color: noteColor(draft.color),
               },
               patch: {
                 ...creation.patch,
@@ -287,7 +290,7 @@ export function NoteEditor({
     <dialog
       ref={dialog}
       className="note-dialog note-editor"
-      data-color={draft.color}
+      data-color={noteColor(draft.color)}
       aria-labelledby={title}
       onCancel={(e) => {
         e.preventDefault();
@@ -379,6 +382,7 @@ export function NoteEditor({
           <input
             className="note-editor-title"
             aria-label="Note title"
+            dir="auto"
             value={draft.title}
             placeholder="Untitled note"
             maxLength={300}
@@ -388,6 +392,7 @@ export function NoteEditor({
           <textarea
             className="note-editor-body-input"
             aria-label="Note body"
+            dir="auto"
             value={draft.body}
             placeholder="Take a note…"
             maxLength={200000}
@@ -409,64 +414,68 @@ export function NoteEditor({
           ) : null}
           {draft.kind === "task" || draft.kind === "checklist" ? (
             <div className="note-editor-items">
-              {draft.items.map((item, index) => (
-                <div key={item.id} className="note-editor-item" data-checked={item.checked}>
-                  <label className="note-editor-check">
+              <ChecklistRows
+                items={draft.items}
+                revealItemId={revealItemId}
+                render={(item, index) => (
+                  <div key={item.id} className="note-editor-item" data-checked={item.checked}>
+                    <label className="note-editor-check">
+                      <input
+                        type="checkbox"
+                        aria-label={`Complete checklist item ${index + 1}`}
+                        checked={item.checked}
+                        disabled={disabled}
+                        onChange={(e) =>
+                          update(
+                            "items",
+                            draft.items.map((i) =>
+                              i.id === item.id ? { ...i, checked: e.target.checked } : i,
+                            ),
+                          )
+                        }
+                      />
+                      <span>{item.checked ? <EditorIcon name="check" /> : null}</span>
+                    </label>
                     <input
-                      type="checkbox"
-                      aria-label={`Complete checklist item ${index + 1}`}
-                      checked={item.checked}
+                      aria-label={`Checklist item ${index + 1}`}
+                      dir="auto"
+                      value={item.text}
                       disabled={disabled}
+                      maxLength={200000}
                       onChange={(e) =>
                         update(
                           "items",
                           draft.items.map((i) =>
-                            i.id === item.id ? { ...i, checked: e.target.checked } : i,
+                            i.id === item.id ? { ...i, text: e.target.value } : i,
                           ),
                         )
                       }
                     />
-                    <span>{item.checked ? <EditorIcon name="check" /> : null}</span>
-                  </label>
-                  <input
-                    aria-label={`Checklist item ${index + 1}`}
-                    value={item.text}
-                    disabled={disabled}
-                    maxLength={200000}
-                    onChange={(e) =>
-                      update(
-                        "items",
-                        draft.items.map((i) =>
-                          i.id === item.id ? { ...i, text: e.target.value } : i,
-                        ),
-                      )
-                    }
-                  />
-                  <IconButton
-                    label={`Remove item ${index + 1}`}
-                    size={28}
-                    disabled={disabled}
-                    onClick={() =>
-                      update(
-                        "items",
-                        draft.items.filter((i) => i.id !== item.id),
-                      )
-                    }
-                  >
-                    <EditorIcon name="close" />
-                  </IconButton>
-                </div>
-              ))}
+                    <IconButton
+                      label={`Remove item ${index + 1}`}
+                      size={28}
+                      disabled={disabled}
+                      onClick={() =>
+                        update(
+                          "items",
+                          draft.items.filter((i) => i.id !== item.id),
+                        )
+                      }
+                    >
+                      <EditorIcon name="close" />
+                    </IconButton>
+                  </div>
+                )}
+              />
               <button
                 className="note-editor-add"
                 type="button"
                 disabled={disabled}
-                onClick={() =>
-                  update("items", [
-                    ...draft.items,
-                    { id: crypto.randomUUID(), text: "", checked: false },
-                  ])
-                }
+                onClick={() => {
+                  const id = crypto.randomUUID();
+                  update("items", [...draft.items, { id, text: "", checked: false }]);
+                  setRevealItemId(id);
+                }}
               >
                 <EditorIcon name="plus" />
                 List item
@@ -569,7 +578,7 @@ export function NoteEditor({
                   className="note-colour"
                   data-color={color}
                   aria-label={`${color[0].toUpperCase() + color.slice(1)} colour`}
-                  aria-pressed={draft.color === color}
+                  aria-pressed={noteColor(draft.color) === color}
                   disabled={disabled}
                   onClick={() => update("color", color)}
                 />

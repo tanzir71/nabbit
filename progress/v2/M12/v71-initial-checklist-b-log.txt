@@ -1,0 +1,15 @@
+RUN  v3.2.7 D:/claude-upgrade-26/nabbit
+
+ ✓ src/components/Components.test.tsx (8 tests) 994ms
+ ✓ src/components/ChecklistRows.test.tsx (5 tests) 964ms
+   ✓ Tabs across the virtual boundary in both directions without skipping IDs or trapping focus  511ms
+ ✓ src/features/notes/NoteEditor.test.tsx (13 tests) 3107ms
+   ✓ Notes editor > edits the last of 10,000 virtualized items without losing offscreen values or unknown metadata  390ms
+   ✓ Notes editor > submits changed fields with stable checklist IDs and original scope/token  462ms
+   ✓ Notes editor > requires a decision before closing a dirty draft and preserves failed saves  573ms
+   ✓ Notes editor > shows attachment and conflict history text safely and supports task completion  342ms
+
+ Test Files  3 passed (3)
+      Tests  26 passed (26)
+   Start at  18:33:21
+   Duration  4.82s (transform 655ms, setup 259ms, collect 1.33s, tests 5.06s, environment 1.53s, prepare 580ms)

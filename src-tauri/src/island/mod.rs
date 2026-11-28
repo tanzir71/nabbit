@@ -1,4 +1,6 @@
 #[cfg_attr(not(windows), allow(dead_code))]
+pub mod accessibility;
+#[cfg_attr(not(windows), allow(dead_code))]
 pub mod artwork;
 #[cfg(windows)]
 mod assets;
@@ -29,10 +31,14 @@ pub mod motion;
 mod native;
 #[cfg_attr(not(windows), allow(dead_code))]
 pub mod presentation;
+#[cfg_attr(not(windows), allow(dead_code))]
+pub mod recovery;
 #[cfg(windows)]
 mod renderer;
 #[cfg_attr(not(windows), allow(dead_code))]
 pub mod surface;
+#[cfg(windows)]
+mod tooltip;
 #[cfg_attr(not(windows), allow(dead_code))]
 pub mod visibility;
 

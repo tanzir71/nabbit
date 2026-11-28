@@ -1,0 +1,1475 @@
+{
+  "executableSha256": "99d30f2b585613f179550539f5cf0248edde0cc32c374b4ac3ffb15b1f5e013a",
+  "appLogs": [
+    "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\initial-stderr.log",
+    "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\restart-stderr.log"
+  ],
+  "failure": null,
+  "scope": "Owned disposable app/SQLite, typed acceptance file RPC, fake metadata/process-result provider and injected cursor/clipboard only; explicit starts; no real profile, system clipboard, global input, public download, protocol registration, real disk-full condition, installer or signing.",
+  "checks": [
+    {
+      "case": "capture-only-stages",
+      "state": {
+        "captured": {
+          "channel": "Fixture",
+          "details": {
+            "chapters": [],
+            "entries": [],
+            "thumbnails": [],
+            "truncated": false
+          },
+          "duration": 30.0,
+          "extractor": "acceptance",
+          "isPlaylist": false,
+          "livePending": false,
+          "normalizedUrl": "https://www.youtube.com/watch?v=edge_duplicate",
+          "playlistCount": null,
+          "qualities": [],
+          "thumbnail": null,
+          "title": "Owned duplicate fixture",
+          "url": "https://www.youtube.com/watch?v=edge_duplicate"
+        },
+        "engine": {
+          "busy": false,
+          "channel": "stable",
+          "checkedAt": null,
+          "denoPath": null,
+          "denoVersion": null,
+          "extraction": {
+            "checkedAt": null,
+            "detail": null,
+            "result": ""
+          },
+          "failure": null,
+          "ffmpegPath": null,
+          "ffmpegVersion": null,
+          "lastUpdateCheck": null,
+          "missing": [],
+          "updateError": null,
+          "updatedAt": null,
+          "ytdlpPath": null,
+          "ytdlpVersion": null
+        },
+        "jobs": [],
+        "queue": {
+          "activeWorkers": 0,
+          "attempts": {},
+          "browserJobIds": [],
+          "epochs": {},
+          "queuedIds": []
+        },
+        "windows": []
+      }
+    },
+    {
+      "case": "running-explicit-download",
+      "state": {
+        "captured": null,
+        "engine": {
+          "busy": false,
+          "channel": "stable",
+          "checkedAt": null,
+          "denoPath": null,
+          "denoVersion": null,
+          "extraction": {
+            "checkedAt": null,
+            "detail": null,
+            "result": ""
+          },
+          "failure": null,
+          "ffmpegPath": null,
+          "ffmpegVersion": null,
+          "lastUpdateCheck": null,
+          "missing": [],
+          "updateError": null,
+          "updatedAt": null,
+          "ytdlpPath": null,
+          "ytdlpVersion": null
+        },
+        "jobs": [
+          {
+            "createdAt": "2026-11-28T14:37:16.643529400Z",
+            "error": null,
+            "eta": "00:02",
+            "failure": null,
+            "id": "08291034-812f-4685-b4fe-f09f070912bd",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-08291034-812f-4685-b4fe-f09f070912bd.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 62.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "running",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:17.147926Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          }
+        ],
+        "queue": {
+          "activeWorkers": 1,
+          "attempts": {
+            "08291034-812f-4685-b4fe-f09f070912bd": 1
+          },
+          "browserJobIds": [
+            "08291034-812f-4685-b4fe-f09f070912bd"
+          ],
+          "epochs": {},
+          "queuedIds": []
+        },
+        "windows": []
+      }
+    },
+    {
+      "case": "duplicate-alias-does-not-create-work",
+      "state": {
+        "captured": null,
+        "engine": {
+          "busy": false,
+          "channel": "stable",
+          "checkedAt": null,
+          "denoPath": null,
+          "denoVersion": null,
+          "extraction": {
+            "checkedAt": null,
+            "detail": null,
+            "result": ""
+          },
+          "failure": null,
+          "ffmpegPath": null,
+          "ffmpegVersion": null,
+          "lastUpdateCheck": null,
+          "missing": [],
+          "updateError": null,
+          "updatedAt": null,
+          "ytdlpPath": null,
+          "ytdlpVersion": null
+        },
+        "jobs": [
+          {
+            "createdAt": "2026-11-28T14:37:16.643529400Z",
+            "error": null,
+            "eta": "00:02",
+            "failure": null,
+            "id": "08291034-812f-4685-b4fe-f09f070912bd",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-08291034-812f-4685-b4fe-f09f070912bd.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 62.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "running",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:17.147926Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          }
+        ],
+        "queue": {
+          "activeWorkers": 1,
+          "attempts": {
+            "08291034-812f-4685-b4fe-f09f070912bd": 1
+          },
+          "browserJobIds": [
+            "08291034-812f-4685-b4fe-f09f070912bd"
+          ],
+          "epochs": {},
+          "queuedIds": []
+        },
+        "windows": []
+      }
+    },
+    {
+      "case": "different-options-are-explicit-work",
+      "state": {
+        "captured": null,
+        "engine": {
+          "busy": false,
+          "channel": "stable",
+          "checkedAt": null,
+          "denoPath": null,
+          "denoVersion": null,
+          "extraction": {
+            "checkedAt": null,
+            "detail": null,
+            "result": ""
+          },
+          "failure": null,
+          "ffmpegPath": null,
+          "ffmpegVersion": null,
+          "lastUpdateCheck": null,
+          "missing": [],
+          "updateError": null,
+          "updatedAt": null,
+          "ytdlpPath": null,
+          "ytdlpVersion": null
+        },
+        "jobs": [
+          {
+            "createdAt": "2026-11-28T14:37:17.611746500Z",
+            "error": null,
+            "eta": null,
+            "failure": null,
+            "id": "47634d5f-7f41-4796-a5a4-d80a17dd4e59",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 720,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": null,
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 0.0,
+            "quality": "720p",
+            "speed": null,
+            "status": "queued",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:17.611746500Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:16.643529400Z",
+            "error": null,
+            "eta": "00:02",
+            "failure": null,
+            "id": "08291034-812f-4685-b4fe-f09f070912bd",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-08291034-812f-4685-b4fe-f09f070912bd.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 62.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "running",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:17.147926Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          }
+        ],
+        "queue": {
+          "activeWorkers": 1,
+          "attempts": {
+            "08291034-812f-4685-b4fe-f09f070912bd": 1
+          },
+          "browserJobIds": [
+            "08291034-812f-4685-b4fe-f09f070912bd"
+          ],
+          "epochs": {},
+          "queuedIds": [
+            "47634d5f-7f41-4796-a5a4-d80a17dd4e59"
+          ]
+        },
+        "windows": []
+      }
+    },
+    {
+      "case": "playlist-batch-rolls-back",
+      "state": {
+        "captured": {
+          "channel": "Fixture",
+          "details": {
+            "chapters": [],
+            "entries": [
+              {
+                "duration": 30.0,
+                "index": 1,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Fresh batch item",
+                "url": "https://www.youtube.com/watch?v=edge_fresh"
+              },
+              {
+                "duration": 30.0,
+                "index": 2,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Duplicate batch item",
+                "url": "https://www.youtube.com/watch?v=edge_duplicate"
+              }
+            ],
+            "thumbnails": [],
+            "truncated": false
+          },
+          "duration": 30.0,
+          "extractor": "acceptance",
+          "isPlaylist": true,
+          "livePending": false,
+          "normalizedUrl": "https://www.youtube.com/playlist?list=edge_batch",
+          "playlistCount": 2,
+          "qualities": [],
+          "thumbnail": null,
+          "title": "Owned duplicate fixture",
+          "url": "https://www.youtube.com/playlist?list=edge_batch"
+        },
+        "engine": {
+          "busy": false,
+          "channel": "stable",
+          "checkedAt": null,
+          "denoPath": null,
+          "denoVersion": null,
+          "extraction": {
+            "checkedAt": null,
+            "detail": null,
+            "result": ""
+          },
+          "failure": null,
+          "ffmpegPath": null,
+          "ffmpegVersion": null,
+          "lastUpdateCheck": null,
+          "missing": [],
+          "updateError": null,
+          "updatedAt": null,
+          "ytdlpPath": null,
+          "ytdlpVersion": null
+        },
+        "jobs": [
+          {
+            "createdAt": "2026-11-28T14:37:17.611746500Z",
+            "error": null,
+            "eta": null,
+            "failure": null,
+            "id": "47634d5f-7f41-4796-a5a4-d80a17dd4e59",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 720,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": null,
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 0.0,
+            "quality": "720p",
+            "speed": null,
+            "status": "queued",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:17.611746500Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:16.643529400Z",
+            "error": null,
+            "eta": "00:02",
+            "failure": null,
+            "id": "08291034-812f-4685-b4fe-f09f070912bd",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-08291034-812f-4685-b4fe-f09f070912bd.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 62.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "running",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:17.147926Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          }
+        ],
+        "queue": {
+          "activeWorkers": 1,
+          "attempts": {
+            "08291034-812f-4685-b4fe-f09f070912bd": 1
+          },
+          "browserJobIds": [
+            "08291034-812f-4685-b4fe-f09f070912bd"
+          ],
+          "epochs": {},
+          "queuedIds": [
+            "47634d5f-7f41-4796-a5a4-d80a17dd4e59"
+          ]
+        },
+        "windows": []
+      }
+    },
+    {
+      "case": "cancelled-jobs-release-workers",
+      "state": {
+        "captured": {
+          "channel": "Fixture",
+          "details": {
+            "chapters": [],
+            "entries": [
+              {
+                "duration": 30.0,
+                "index": 1,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Fresh batch item",
+                "url": "https://www.youtube.com/watch?v=edge_fresh"
+              },
+              {
+                "duration": 30.0,
+                "index": 2,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Duplicate batch item",
+                "url": "https://www.youtube.com/watch?v=edge_duplicate"
+              }
+            ],
+            "thumbnails": [],
+            "truncated": false
+          },
+          "duration": 30.0,
+          "extractor": "acceptance",
+          "isPlaylist": true,
+          "livePending": false,
+          "normalizedUrl": "https://www.youtube.com/playlist?list=edge_batch",
+          "playlistCount": 2,
+          "qualities": [],
+          "thumbnail": null,
+          "title": "Owned duplicate fixture",
+          "url": "https://www.youtube.com/playlist?list=edge_batch"
+        },
+        "engine": {
+          "busy": false,
+          "channel": "stable",
+          "checkedAt": null,
+          "denoPath": null,
+          "denoVersion": null,
+          "extraction": {
+            "checkedAt": null,
+            "detail": null,
+            "result": ""
+          },
+          "failure": null,
+          "ffmpegPath": null,
+          "ffmpegVersion": null,
+          "lastUpdateCheck": null,
+          "missing": [],
+          "updateError": null,
+          "updatedAt": null,
+          "ytdlpPath": null,
+          "ytdlpVersion": null
+        },
+        "jobs": [
+          {
+            "createdAt": "2026-11-28T14:37:17.611746500Z",
+            "error": "Cancelled",
+            "eta": "00:04",
+            "failure": null,
+            "id": "47634d5f-7f41-4796-a5a4-d80a17dd4e59",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 720,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-47634d5f-7f41-4796-a5a4-d80a17dd4e59.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 20.0,
+            "quality": "720p",
+            "speed": "1.0MiB/s",
+            "status": "cancelled",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:18.636834900Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:16.643529400Z",
+            "error": "Cancelled",
+            "eta": "00:02",
+            "failure": null,
+            "id": "08291034-812f-4685-b4fe-f09f070912bd",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-08291034-812f-4685-b4fe-f09f070912bd.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 62.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "cancelled",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:18.342950500Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          }
+        ],
+        "queue": {
+          "activeWorkers": 0,
+          "attempts": {
+            "08291034-812f-4685-b4fe-f09f070912bd": 1,
+            "47634d5f-7f41-4796-a5a4-d80a17dd4e59": 1
+          },
+          "browserJobIds": [],
+          "epochs": {
+            "08291034-812f-4685-b4fe-f09f070912bd": 1,
+            "47634d5f-7f41-4796-a5a4-d80a17dd4e59": 1
+          },
+          "queuedIds": []
+        },
+        "windows": []
+      }
+    },
+    {
+      "case": "terminal-history-allows-new-explicit-download",
+      "state": {
+        "captured": {
+          "channel": "Fixture",
+          "details": {
+            "chapters": [],
+            "entries": [
+              {
+                "duration": 30.0,
+                "index": 1,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Fresh batch item",
+                "url": "https://www.youtube.com/watch?v=edge_fresh"
+              },
+              {
+                "duration": 30.0,
+                "index": 2,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Duplicate batch item",
+                "url": "https://www.youtube.com/watch?v=edge_duplicate"
+              }
+            ],
+            "thumbnails": [],
+            "truncated": false
+          },
+          "duration": 30.0,
+          "extractor": "acceptance",
+          "isPlaylist": true,
+          "livePending": false,
+          "normalizedUrl": "https://www.youtube.com/playlist?list=edge_batch",
+          "playlistCount": 2,
+          "qualities": [],
+          "thumbnail": null,
+          "title": "Owned duplicate fixture",
+          "url": "https://www.youtube.com/playlist?list=edge_batch"
+        },
+        "engine": {
+          "busy": false,
+          "channel": "stable",
+          "checkedAt": null,
+          "denoPath": null,
+          "denoVersion": null,
+          "extraction": {
+            "checkedAt": null,
+            "detail": null,
+            "result": ""
+          },
+          "failure": null,
+          "ffmpegPath": null,
+          "ffmpegVersion": null,
+          "lastUpdateCheck": null,
+          "missing": [],
+          "updateError": null,
+          "updatedAt": null,
+          "ytdlpPath": null,
+          "ytdlpVersion": null
+        },
+        "jobs": [
+          {
+            "createdAt": "2026-11-28T14:37:18.909361Z",
+            "error": null,
+            "eta": null,
+            "failure": null,
+            "id": "ea23f363-c1ef-4dfb-8cb3-e4c266ae4a6e",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-ea23f363-c1ef-4dfb-8cb3-e4c266ae4a6e.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 100.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "completed",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:19.549132400Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:17.611746500Z",
+            "error": "Cancelled",
+            "eta": "00:04",
+            "failure": null,
+            "id": "47634d5f-7f41-4796-a5a4-d80a17dd4e59",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 720,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-47634d5f-7f41-4796-a5a4-d80a17dd4e59.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 20.0,
+            "quality": "720p",
+            "speed": "1.0MiB/s",
+            "status": "cancelled",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:18.636834900Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:16.643529400Z",
+            "error": "Cancelled",
+            "eta": "00:02",
+            "failure": null,
+            "id": "08291034-812f-4685-b4fe-f09f070912bd",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-08291034-812f-4685-b4fe-f09f070912bd.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 62.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "cancelled",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:18.342950500Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          }
+        ],
+        "queue": {
+          "activeWorkers": 0,
+          "attempts": {
+            "08291034-812f-4685-b4fe-f09f070912bd": 1,
+            "47634d5f-7f41-4796-a5a4-d80a17dd4e59": 1,
+            "ea23f363-c1ef-4dfb-8cb3-e4c266ae4a6e": 1
+          },
+          "browserJobIds": [],
+          "epochs": {
+            "08291034-812f-4685-b4fe-f09f070912bd": 1,
+            "47634d5f-7f41-4796-a5a4-d80a17dd4e59": 1
+          },
+          "queuedIds": []
+        },
+        "windows": []
+      }
+    },
+    {
+      "case": "disk-full-preserves-failed-progress",
+      "state": {
+        "captured": {
+          "channel": "Fixture",
+          "details": {
+            "chapters": [],
+            "entries": [
+              {
+                "duration": 30.0,
+                "index": 1,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Fresh batch item",
+                "url": "https://www.youtube.com/watch?v=edge_fresh"
+              },
+              {
+                "duration": 30.0,
+                "index": 2,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Duplicate batch item",
+                "url": "https://www.youtube.com/watch?v=edge_duplicate"
+              }
+            ],
+            "thumbnails": [],
+            "truncated": false
+          },
+          "duration": 30.0,
+          "extractor": "acceptance",
+          "isPlaylist": true,
+          "livePending": false,
+          "normalizedUrl": "https://www.youtube.com/playlist?list=edge_batch",
+          "playlistCount": 2,
+          "qualities": [],
+          "thumbnail": null,
+          "title": "Owned duplicate fixture",
+          "url": "https://www.youtube.com/playlist?list=edge_batch"
+        },
+        "engine": {
+          "busy": false,
+          "channel": "stable",
+          "checkedAt": null,
+          "denoPath": null,
+          "denoVersion": null,
+          "extraction": {
+            "checkedAt": null,
+            "detail": null,
+            "result": ""
+          },
+          "failure": null,
+          "ffmpegPath": null,
+          "ffmpegVersion": null,
+          "lastUpdateCheck": null,
+          "missing": [],
+          "updateError": null,
+          "updatedAt": null,
+          "ytdlpPath": null,
+          "ytdlpVersion": null
+        },
+        "jobs": [
+          {
+            "createdAt": "2026-11-28T14:37:19.728776800Z",
+            "error": "ERROR: [Errno 28] No space left on device",
+            "eta": "00:03",
+            "failure": {
+              "actions": [
+                "chooseFolder",
+                "retry"
+              ],
+              "description": "Free some space or save somewhere else. Check that the folder is writable and the full filename is not too long.",
+              "kind": "Disk",
+              "title": "Not enough space on D:"
+            },
+            "id": "90f742db-68a4-4ae0-a572-27192ebc9722",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-90f742db-68a4-4ae0-a572-27192ebc9722.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 40.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "failed",
+            "thumbnail": null,
+            "title": "Owned disk-full fixture",
+            "updatedAt": "2026-11-28T14:37:20.091077800Z",
+            "url": "https://www.youtube.com/watch?v=edge_disk"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:18.909361Z",
+            "error": null,
+            "eta": null,
+            "failure": null,
+            "id": "ea23f363-c1ef-4dfb-8cb3-e4c266ae4a6e",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-ea23f363-c1ef-4dfb-8cb3-e4c266ae4a6e.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 100.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "completed",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:19.549132400Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:17.611746500Z",
+            "error": "Cancelled",
+            "eta": "00:04",
+            "failure": null,
+            "id": "47634d5f-7f41-4796-a5a4-d80a17dd4e59",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 720,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-47634d5f-7f41-4796-a5a4-d80a17dd4e59.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 20.0,
+            "quality": "720p",
+            "speed": "1.0MiB/s",
+            "status": "cancelled",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:18.636834900Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:16.643529400Z",
+            "error": "Cancelled",
+            "eta": "00:02",
+            "failure": null,
+            "id": "08291034-812f-4685-b4fe-f09f070912bd",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-08291034-812f-4685-b4fe-f09f070912bd.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 62.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "cancelled",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:18.342950500Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          }
+        ],
+        "queue": {
+          "activeWorkers": 0,
+          "attempts": {
+            "08291034-812f-4685-b4fe-f09f070912bd": 1,
+            "47634d5f-7f41-4796-a5a4-d80a17dd4e59": 1,
+            "90f742db-68a4-4ae0-a572-27192ebc9722": 1,
+            "ea23f363-c1ef-4dfb-8cb3-e4c266ae4a6e": 1
+          },
+          "browserJobIds": [],
+          "epochs": {
+            "08291034-812f-4685-b4fe-f09f070912bd": 1,
+            "47634d5f-7f41-4796-a5a4-d80a17dd4e59": 1
+          },
+          "queuedIds": []
+        },
+        "windows": []
+      }
+    },
+    {
+      "case": "disk-full-survives-restart",
+      "state": {
+        "captured": {
+          "channel": "Fixture",
+          "details": {
+            "chapters": [],
+            "entries": [
+              {
+                "duration": 30.0,
+                "index": 1,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Fresh batch item",
+                "url": "https://www.youtube.com/watch?v=edge_fresh"
+              },
+              {
+                "duration": 30.0,
+                "index": 2,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Duplicate batch item",
+                "url": "https://www.youtube.com/watch?v=edge_duplicate"
+              }
+            ],
+            "thumbnails": [],
+            "truncated": false
+          },
+          "duration": 30.0,
+          "extractor": "acceptance",
+          "isPlaylist": true,
+          "livePending": false,
+          "normalizedUrl": "https://www.youtube.com/playlist?list=edge_batch",
+          "playlistCount": 2,
+          "qualities": [],
+          "thumbnail": null,
+          "title": "Owned duplicate fixture",
+          "url": "https://www.youtube.com/playlist?list=edge_batch"
+        },
+        "engine": {
+          "busy": false,
+          "channel": "stable",
+          "checkedAt": null,
+          "denoPath": null,
+          "denoVersion": null,
+          "extraction": {
+            "checkedAt": null,
+            "detail": null,
+            "result": ""
+          },
+          "failure": null,
+          "ffmpegPath": null,
+          "ffmpegVersion": null,
+          "lastUpdateCheck": null,
+          "missing": [],
+          "updateError": null,
+          "updatedAt": null,
+          "ytdlpPath": null,
+          "ytdlpVersion": null
+        },
+        "jobs": [
+          {
+            "createdAt": "2026-11-28T14:37:19.728776800Z",
+            "error": "ERROR: [Errno 28] No space left on device",
+            "eta": "00:03",
+            "failure": {
+              "actions": [
+                "chooseFolder",
+                "retry"
+              ],
+              "description": "Free some space or save somewhere else. Check that the folder is writable and the full filename is not too long.",
+              "kind": "Disk",
+              "title": "Not enough space on D:"
+            },
+            "id": "90f742db-68a4-4ae0-a572-27192ebc9722",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-90f742db-68a4-4ae0-a572-27192ebc9722.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 40.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "failed",
+            "thumbnail": null,
+            "title": "Owned disk-full fixture",
+            "updatedAt": "2026-11-28T14:37:20.091077800Z",
+            "url": "https://www.youtube.com/watch?v=edge_disk"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:18.909361Z",
+            "error": null,
+            "eta": null,
+            "failure": null,
+            "id": "ea23f363-c1ef-4dfb-8cb3-e4c266ae4a6e",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-ea23f363-c1ef-4dfb-8cb3-e4c266ae4a6e.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 100.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "completed",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:19.549132400Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:17.611746500Z",
+            "error": "Cancelled",
+            "eta": "00:04",
+            "failure": null,
+            "id": "47634d5f-7f41-4796-a5a4-d80a17dd4e59",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 720,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-47634d5f-7f41-4796-a5a4-d80a17dd4e59.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 20.0,
+            "quality": "720p",
+            "speed": "1.0MiB/s",
+            "status": "cancelled",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:18.636834900Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:16.643529400Z",
+            "error": "Cancelled",
+            "eta": "00:02",
+            "failure": null,
+            "id": "08291034-812f-4685-b4fe-f09f070912bd",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-08291034-812f-4685-b4fe-f09f070912bd.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 62.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "cancelled",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:18.342950500Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          }
+        ],
+        "queue": {
+          "activeWorkers": 0,
+          "attempts": {},
+          "browserJobIds": [],
+          "epochs": {},
+          "queuedIds": []
+        },
+        "windows": []
+      }
+    },
+    {
+      "case": "explicit-folder-recovery-completes-existing-job",
+      "state": {
+        "captured": {
+          "channel": "Fixture",
+          "details": {
+            "chapters": [],
+            "entries": [
+              {
+                "duration": 30.0,
+                "index": 1,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Fresh batch item",
+                "url": "https://www.youtube.com/watch?v=edge_fresh"
+              },
+              {
+                "duration": 30.0,
+                "index": 2,
+                "qualities": [],
+                "thumbnail": null,
+                "title": "Duplicate batch item",
+                "url": "https://www.youtube.com/watch?v=edge_duplicate"
+              }
+            ],
+            "thumbnails": [],
+            "truncated": false
+          },
+          "duration": 30.0,
+          "extractor": "acceptance",
+          "isPlaylist": true,
+          "livePending": false,
+          "normalizedUrl": "https://www.youtube.com/playlist?list=edge_batch",
+          "playlistCount": 2,
+          "qualities": [],
+          "thumbnail": null,
+          "title": "Owned duplicate fixture",
+          "url": "https://www.youtube.com/playlist?list=edge_batch"
+        },
+        "engine": {
+          "busy": false,
+          "channel": "stable",
+          "checkedAt": null,
+          "denoPath": null,
+          "denoVersion": null,
+          "extraction": {
+            "checkedAt": null,
+            "detail": null,
+            "result": ""
+          },
+          "failure": null,
+          "ffmpegPath": null,
+          "ffmpegVersion": null,
+          "lastUpdateCheck": null,
+          "missing": [],
+          "updateError": null,
+          "updatedAt": null,
+          "ytdlpPath": null,
+          "ytdlpVersion": null
+        },
+        "jobs": [
+          {
+            "createdAt": "2026-11-28T14:37:19.728776800Z",
+            "error": null,
+            "eta": null,
+            "failure": null,
+            "id": "90f742db-68a4-4ae0-a572-27192ebc9722",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\recovered-output",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\recovered-output\\nabbit-acceptance-90f742db-68a4-4ae0-a572-27192ebc9722.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 100.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "completed",
+            "thumbnail": null,
+            "title": "Owned disk-full fixture",
+            "updatedAt": "2026-11-28T14:37:21.618054400Z",
+            "url": "https://www.youtube.com/watch?v=edge_disk"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:18.909361Z",
+            "error": null,
+            "eta": null,
+            "failure": null,
+            "id": "ea23f363-c1ef-4dfb-8cb3-e4c266ae4a6e",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-ea23f363-c1ef-4dfb-8cb3-e4c266ae4a6e.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 100.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "completed",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:19.549132400Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:17.611746500Z",
+            "error": "Cancelled",
+            "eta": "00:04",
+            "failure": null,
+            "id": "47634d5f-7f41-4796-a5a4-d80a17dd4e59",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 720,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-47634d5f-7f41-4796-a5a4-d80a17dd4e59.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 20.0,
+            "quality": "720p",
+            "speed": "1.0MiB/s",
+            "status": "cancelled",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:18.636834900Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          },
+          {
+            "createdAt": "2026-11-28T14:37:16.643529400Z",
+            "error": "Cancelled",
+            "eta": "00:02",
+            "failure": null,
+            "id": "08291034-812f-4685-b4fe-f09f070912bd",
+            "options": {
+              "chapters": "off",
+              "embedMetadata": false,
+              "embedThumbnail": false,
+              "filenameTemplate": "%(title)s [%(id)s].%(ext)s",
+              "format": "mp4",
+              "height": 1080,
+              "outputDir": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads",
+              "playlistItems": null,
+              "playlistMode": "video",
+              "preciseCuts": false,
+              "sections": [],
+              "speedLimit": null,
+              "sponsorBlock": "off",
+              "subtitles": null,
+              "waitForVideo": false
+            },
+            "outputPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\download-edges-1d2e9a29-4a9f-4d39-a46b-5f93ddb097a3\\downloads\\nabbit-acceptance-08291034-812f-4685-b4fe-f09f070912bd.mp4",
+            "playlistMode": "video",
+            "playlistRange": null,
+            "progress": 62.0,
+            "quality": "1080p",
+            "speed": "1.0MiB/s",
+            "status": "cancelled",
+            "thumbnail": null,
+            "title": "Owned duplicate fixture",
+            "updatedAt": "2026-11-28T14:37:18.342950500Z",
+            "url": "https://www.youtube.com/watch?v=edge_duplicate"
+          }
+        ],
+        "queue": {
+          "activeWorkers": 0,
+          "attempts": {
+            "90f742db-68a4-4ae0-a572-27192ebc9722": 1
+          },
+          "browserJobIds": [],
+          "epochs": {
+            "90f742db-68a4-4ae0-a572-27192ebc9722": 1
+          },
+          "queuedIds": []
+        },
+        "windows": []
+      }
+    }
+  ],
+  "passed": true
+}

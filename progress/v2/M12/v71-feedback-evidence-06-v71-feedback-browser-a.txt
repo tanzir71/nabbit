@@ -1,0 +1,31 @@
+file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:426
+            throw new Error(`${scenario.name} (${theme}@${scale}x): ${error.message}`, {
+                  ^
+
+Error: island-edge-download-compact (light@1x): .island-ellipsis: fallback face
++ actual - expected
+
++ 'Segoe UI Emoji'
+- 'Geist'
+
+    at captureSuite (file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:426:19)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-island-edge-feedback.mjs:263:16 {
+  [cause]: AssertionError [ERR_ASSERTION]: .island-ellipsis: fallback face
+  + actual - expected
+
+  + 'Segoe UI Emoji'
+  - 'Geist'
+
+      at auditFont (file:///D:/claude-upgrade-26/nabbit/scripts/font-audit.mjs:36:14)
+      at async captureSuite (file:///D:/claude-upgrade-26/nabbit/scripts/screenshots/harness.mjs:162:42)
+      at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-island-edge-feedback.mjs:263:16 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Segoe UI Emoji',
+    expected: 'Geist',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+
+Node.js v24.22.2

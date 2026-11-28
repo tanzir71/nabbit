@@ -10,6 +10,7 @@ import { notesApi, type NotesIntent } from "./api";
 import { PresetChip } from "../../components/PresetChip";
 import { invoke } from "@tauri-apps/api/core";
 import { visibleNotes } from "./types";
+import { noteColor } from "../../lib/noteColor";
 import "./islandNotes.css";
 
 const LinksPanel = lazy(() => import("./LinksPanel").then((m) => ({ default: m.LinksPanel })));
@@ -137,7 +138,7 @@ export function IslandNotes({
                   blue: "tackColor1",
                   default: "tackColor2",
                   gray: "tackColor2",
-                }[c.color as string];
+                }[noteColor(c.color) as string];
                 return (
                   <NoteCard
                     key={c.id}

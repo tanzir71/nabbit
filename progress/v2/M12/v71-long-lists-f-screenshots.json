@@ -1,0 +1,3423 @@
+{
+  "milestone": "M12",
+  "prefix": "v71-long-lists-f",
+  "suite": "all",
+  "browser": "159.0.8154.6",
+  "playwright": "1.65.1",
+  "platform": "win32",
+  "node": "v24.22.2",
+  "captureTime": "2026-11-26T09:00:00.000Z",
+  "buildManifestSha256": "c6cb41112e0b6a16680a4afa6138ece065bdbcf7b50129f3ce80d1c3621d51b9",
+  "screenshotScale": "device",
+  "renderingFlags": [
+    "--run-all-compositor-stages-before-draw",
+    "--disable-new-content-rendering-timeout",
+    "--disable-threaded-animation",
+    "--disable-threaded-scrolling",
+    "--disable-checker-imaging",
+    "--disable-image-animation-resync",
+    "--disable-partial-raster"
+  ],
+  "pngBudgetBytes": 307200,
+  "isolatedContexts": true,
+  "mockedIpc": true,
+  "osPreferencesChanged": false,
+  "captures": [
+    {
+      "file": "v71-long-lists-f-long-editor-head-light@1x.png",
+      "scenario": "long-editor-head",
+      "entry": "index.html",
+      "figmaNode": "19:182",
+      "theme": "light",
+      "resolvedTheme": "light",
+      "scale": 1,
+      "viewport": {
+        "width": 460,
+        "height": 680
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 680
+      },
+      "width": 460,
+      "height": 680,
+      "bytes": 35468,
+      "sha256": "afe2919a62dcada2aa0e5c046025286ba935b59c8a36fba824b6e9308915e99a",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "fda35c9586265e4727baf8e0e15bd7b52c174ce4b6e2bd19807a083233994726",
+      "assertions": {
+        "mountedRows": 11,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 0,
+        "height": 272,
+        "scrollWidth": 418,
+        "clientWidth": 418,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tray:notice",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://native-drop",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:open",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "engine:health",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://settings-changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "main"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "get_settings",
+          "args": {}
+        },
+        {
+          "command": "list_clipboard_entries",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "command": "list_downloads",
+          "args": {}
+        },
+        {
+          "command": "get_engine_status",
+          "args": {}
+        },
+        {
+          "command": "get_storage_stats",
+          "args": {}
+        },
+        {
+          "command": "get_captured_link",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:new",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 15
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:detected",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 17
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:review",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 19
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 21
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 23
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 25
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 27
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "shortcut:clipboard-search",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 29
+          }
+        },
+        {
+          "command": "tray_ready",
+          "args": {}
+        },
+        {
+          "command": "tray_take_notice",
+          "args": {}
+        },
+        {
+          "command": "take_notes_intent",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "main"
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 31
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 33
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 35
+          }
+        },
+        {
+          "command": "get_notes_state",
+          "args": {}
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 37
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 39
+          }
+        },
+        {
+          "command": "get_note_editor",
+          "args": {
+            "id": "0",
+            "expectedScope": null
+          }
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    },
+    {
+      "file": "v71-long-lists-f-long-editor-tail-light@1x.png",
+      "scenario": "long-editor-tail",
+      "entry": "index.html",
+      "figmaNode": "19:182",
+      "theme": "light",
+      "resolvedTheme": "light",
+      "scale": 1,
+      "viewport": {
+        "width": 460,
+        "height": 680
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 680
+      },
+      "width": 460,
+      "height": 680,
+      "bytes": 42180,
+      "sha256": "a193a0c376c9679c7095ab1c3ff792f10e6625d607b193c7d7d78fae0237c5e9",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "fda35c9586265e4727baf8e0e15bd7b52c174ce4b6e2bd19807a083233994726",
+      "assertions": {
+        "mountedRows": 11,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 359828,
+        "height": 272,
+        "scrollWidth": 418,
+        "clientWidth": 418,
+        "positions": [
+          9990,
+          9991,
+          9992,
+          9993,
+          9994,
+          9995,
+          9996,
+          9997,
+          9998,
+          9999,
+          10000
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tray:notice",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://native-drop",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:open",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "engine:health",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://settings-changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "main"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "get_settings",
+          "args": {}
+        },
+        {
+          "command": "list_clipboard_entries",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "command": "list_downloads",
+          "args": {}
+        },
+        {
+          "command": "get_engine_status",
+          "args": {}
+        },
+        {
+          "command": "get_storage_stats",
+          "args": {}
+        },
+        {
+          "command": "get_captured_link",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:new",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 15
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:detected",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 17
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:review",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 19
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 21
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 23
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 25
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 27
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "shortcut:clipboard-search",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 29
+          }
+        },
+        {
+          "command": "tray_ready",
+          "args": {}
+        },
+        {
+          "command": "tray_take_notice",
+          "args": {}
+        },
+        {
+          "command": "take_notes_intent",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "main"
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 31
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 33
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 35
+          }
+        },
+        {
+          "command": "get_notes_state",
+          "args": {}
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 37
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 39
+          }
+        },
+        {
+          "command": "get_note_editor",
+          "args": {
+            "id": "0",
+            "expectedScope": null
+          }
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    },
+    {
+      "file": "v71-long-lists-f-long-sticky-tail-light@1x.png",
+      "scenario": "long-sticky-tail",
+      "entry": "sticky.html",
+      "figmaNode": "14:531",
+      "theme": "light",
+      "resolvedTheme": "light",
+      "scale": 1,
+      "viewport": {
+        "width": 280,
+        "height": 400
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 400
+      },
+      "width": 280,
+      "height": 400,
+      "bytes": 14207,
+      "sha256": "e5b7b8cf39ba58e857276a95df7f46892832855caa9ea46a2ac1e425e5a90fc9",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        },
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "ab444e34dc00028dfe5c6b3229e9da851b299138bda8530df68d24d7082e6234",
+      "assertions": {
+        "mountedRows": 9,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 359744,
+        "height": 160,
+        "scrollWidth": 246,
+        "clientWidth": 246,
+        "positions": [
+          9992,
+          9993,
+          9994,
+          9995,
+          9996,
+          9997,
+          9998,
+          9999,
+          10000
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://theme-preference",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:profile",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:close-requested",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:placement-error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "sticky-fixture"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "sticky_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "sticky-fixture"
+          }
+        },
+        {
+          "command": "sticky_ready",
+          "args": {
+            "instance": "fixture-window",
+            "height": 290
+          }
+        },
+        {
+          "command": "sticky_clear_checkpoint",
+          "args": {
+            "instance": "fixture-window",
+            "sequence": 1
+          }
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    },
+    {
+      "file": "v71-long-lists-f-long-editor-head-light@1.5x.png",
+      "scenario": "long-editor-head",
+      "entry": "index.html",
+      "figmaNode": "19:182",
+      "theme": "light",
+      "resolvedTheme": "light",
+      "scale": 1.5,
+      "viewport": {
+        "width": 460,
+        "height": 680
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 680
+      },
+      "width": 690,
+      "height": 1020,
+      "bytes": 61669,
+      "sha256": "090a68574f90ad17741ed5697ff41dabd5721b4b342d3fa4a50145ae02a79bd5",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "fda35c9586265e4727baf8e0e15bd7b52c174ce4b6e2bd19807a083233994726",
+      "assertions": {
+        "mountedRows": 11,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 0,
+        "height": 272,
+        "scrollWidth": 418,
+        "clientWidth": 418,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tray:notice",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://native-drop",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:open",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "engine:health",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://settings-changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "main"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "get_settings",
+          "args": {}
+        },
+        {
+          "command": "list_clipboard_entries",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "command": "list_downloads",
+          "args": {}
+        },
+        {
+          "command": "get_engine_status",
+          "args": {}
+        },
+        {
+          "command": "get_storage_stats",
+          "args": {}
+        },
+        {
+          "command": "get_captured_link",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:new",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 15
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:detected",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 17
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:review",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 19
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 21
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 23
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 25
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 27
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "shortcut:clipboard-search",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 29
+          }
+        },
+        {
+          "command": "tray_ready",
+          "args": {}
+        },
+        {
+          "command": "tray_take_notice",
+          "args": {}
+        },
+        {
+          "command": "take_notes_intent",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "main"
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 31
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 33
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 35
+          }
+        },
+        {
+          "command": "get_notes_state",
+          "args": {}
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 37
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 39
+          }
+        },
+        {
+          "command": "get_note_editor",
+          "args": {
+            "id": "0",
+            "expectedScope": null
+          }
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    },
+    {
+      "file": "v71-long-lists-f-long-editor-tail-light@1.5x.png",
+      "scenario": "long-editor-tail",
+      "entry": "index.html",
+      "figmaNode": "19:182",
+      "theme": "light",
+      "resolvedTheme": "light",
+      "scale": 1.5,
+      "viewport": {
+        "width": 460,
+        "height": 680
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 680
+      },
+      "width": 690,
+      "height": 1020,
+      "bytes": 74849,
+      "sha256": "73fb0879e5a578ca2b09793161ba8ca3fcabb94a94393e5a22d47d0d1f4b186b",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "fda35c9586265e4727baf8e0e15bd7b52c174ce4b6e2bd19807a083233994726",
+      "assertions": {
+        "mountedRows": 11,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 359828,
+        "height": 272,
+        "scrollWidth": 418,
+        "clientWidth": 418,
+        "positions": [
+          9990,
+          9991,
+          9992,
+          9993,
+          9994,
+          9995,
+          9996,
+          9997,
+          9998,
+          9999,
+          10000
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tray:notice",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://native-drop",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:open",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "engine:health",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://settings-changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "main"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "get_settings",
+          "args": {}
+        },
+        {
+          "command": "list_clipboard_entries",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "command": "list_downloads",
+          "args": {}
+        },
+        {
+          "command": "get_engine_status",
+          "args": {}
+        },
+        {
+          "command": "get_storage_stats",
+          "args": {}
+        },
+        {
+          "command": "get_captured_link",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:new",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 15
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:detected",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 17
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:review",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 19
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 21
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 23
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 25
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 27
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "shortcut:clipboard-search",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 29
+          }
+        },
+        {
+          "command": "tray_ready",
+          "args": {}
+        },
+        {
+          "command": "tray_take_notice",
+          "args": {}
+        },
+        {
+          "command": "take_notes_intent",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "main"
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 31
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 33
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 35
+          }
+        },
+        {
+          "command": "get_notes_state",
+          "args": {}
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 37
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 39
+          }
+        },
+        {
+          "command": "get_note_editor",
+          "args": {
+            "id": "0",
+            "expectedScope": null
+          }
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    },
+    {
+      "file": "v71-long-lists-f-long-sticky-tail-light@1.5x.png",
+      "scenario": "long-sticky-tail",
+      "entry": "sticky.html",
+      "figmaNode": "14:531",
+      "theme": "light",
+      "resolvedTheme": "light",
+      "scale": 1.5,
+      "viewport": {
+        "width": 280,
+        "height": 400
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 400
+      },
+      "width": 420,
+      "height": 600,
+      "bytes": 30431,
+      "sha256": "3edacea27064a205d984380410d256805d88f474a0245b7570b9c6810dd6dd54",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        },
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "ab444e34dc00028dfe5c6b3229e9da851b299138bda8530df68d24d7082e6234",
+      "assertions": {
+        "mountedRows": 9,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 359744,
+        "height": 160,
+        "scrollWidth": 246,
+        "clientWidth": 246,
+        "positions": [
+          9992,
+          9993,
+          9994,
+          9995,
+          9996,
+          9997,
+          9998,
+          9999,
+          10000
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://theme-preference",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:profile",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:close-requested",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:placement-error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "sticky-fixture"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "sticky_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "sticky-fixture"
+          }
+        },
+        {
+          "command": "sticky_ready",
+          "args": {
+            "instance": "fixture-window",
+            "height": 290
+          }
+        },
+        {
+          "command": "sticky_clear_checkpoint",
+          "args": {
+            "instance": "fixture-window",
+            "sequence": 1
+          }
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    },
+    {
+      "file": "v71-long-lists-f-long-editor-head-dark@1x.png",
+      "scenario": "long-editor-head",
+      "entry": "index.html",
+      "figmaNode": "19:182",
+      "theme": "dark",
+      "resolvedTheme": "dark",
+      "scale": 1,
+      "viewport": {
+        "width": 460,
+        "height": 680
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 680
+      },
+      "width": 460,
+      "height": 680,
+      "bytes": 35409,
+      "sha256": "a457ee5553cc8aeb8b23857f566139d940ca660661b43368b83863db0b4172d0",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "90951528d1d83acbb2624d27bf318c50d0be8aed98075bb0aedb3f7cd4bd2c01",
+      "assertions": {
+        "mountedRows": 11,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 0,
+        "height": 272,
+        "scrollWidth": 418,
+        "clientWidth": 418,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tray:notice",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://native-drop",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:open",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "engine:health",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://settings-changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "main"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "get_settings",
+          "args": {}
+        },
+        {
+          "command": "list_clipboard_entries",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "command": "list_downloads",
+          "args": {}
+        },
+        {
+          "command": "get_engine_status",
+          "args": {}
+        },
+        {
+          "command": "get_storage_stats",
+          "args": {}
+        },
+        {
+          "command": "get_captured_link",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:new",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 15
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:detected",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 17
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:review",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 19
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 21
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 23
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 25
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 27
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "shortcut:clipboard-search",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 29
+          }
+        },
+        {
+          "command": "tray_ready",
+          "args": {}
+        },
+        {
+          "command": "tray_take_notice",
+          "args": {}
+        },
+        {
+          "command": "take_notes_intent",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "main"
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 31
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 33
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 35
+          }
+        },
+        {
+          "command": "get_notes_state",
+          "args": {}
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 37
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 39
+          }
+        },
+        {
+          "command": "get_note_editor",
+          "args": {
+            "id": "0",
+            "expectedScope": null
+          }
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    },
+    {
+      "file": "v71-long-lists-f-long-editor-tail-dark@1x.png",
+      "scenario": "long-editor-tail",
+      "entry": "index.html",
+      "figmaNode": "19:182",
+      "theme": "dark",
+      "resolvedTheme": "dark",
+      "scale": 1,
+      "viewport": {
+        "width": 460,
+        "height": 680
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 680
+      },
+      "width": 460,
+      "height": 680,
+      "bytes": 42209,
+      "sha256": "3bdb07de147c56c7e66a26778d1de8969b1f70326846a5f7859866d913f5f29b",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "90951528d1d83acbb2624d27bf318c50d0be8aed98075bb0aedb3f7cd4bd2c01",
+      "assertions": {
+        "mountedRows": 11,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 359828,
+        "height": 272,
+        "scrollWidth": 418,
+        "clientWidth": 418,
+        "positions": [
+          9990,
+          9991,
+          9992,
+          9993,
+          9994,
+          9995,
+          9996,
+          9997,
+          9998,
+          9999,
+          10000
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tray:notice",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://native-drop",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:open",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "engine:health",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://settings-changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "main"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "get_settings",
+          "args": {}
+        },
+        {
+          "command": "list_clipboard_entries",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "command": "list_downloads",
+          "args": {}
+        },
+        {
+          "command": "get_engine_status",
+          "args": {}
+        },
+        {
+          "command": "get_storage_stats",
+          "args": {}
+        },
+        {
+          "command": "get_captured_link",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:new",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 15
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:detected",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 17
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:review",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 19
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 21
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 23
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 25
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 27
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "shortcut:clipboard-search",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 29
+          }
+        },
+        {
+          "command": "tray_ready",
+          "args": {}
+        },
+        {
+          "command": "tray_take_notice",
+          "args": {}
+        },
+        {
+          "command": "take_notes_intent",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "main"
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 31
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 33
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 35
+          }
+        },
+        {
+          "command": "get_notes_state",
+          "args": {}
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 37
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 39
+          }
+        },
+        {
+          "command": "get_note_editor",
+          "args": {
+            "id": "0",
+            "expectedScope": null
+          }
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    },
+    {
+      "file": "v71-long-lists-f-long-sticky-tail-dark@1x.png",
+      "scenario": "long-sticky-tail",
+      "entry": "sticky.html",
+      "figmaNode": "14:531",
+      "theme": "dark",
+      "resolvedTheme": "dark",
+      "scale": 1,
+      "viewport": {
+        "width": 280,
+        "height": 400
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 400
+      },
+      "width": 280,
+      "height": 400,
+      "bytes": 14360,
+      "sha256": "80403da28a52759ab63f0f7216800a60d591c3ff246ff83a6b2708bd49774842",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        },
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "059230b1ed1dd66ba992a10a5e3f85961893e70955bf7ec2891b630900bc7121",
+      "assertions": {
+        "mountedRows": 9,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 359744,
+        "height": 160,
+        "scrollWidth": 246,
+        "clientWidth": 246,
+        "positions": [
+          9992,
+          9993,
+          9994,
+          9995,
+          9996,
+          9997,
+          9998,
+          9999,
+          10000
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://theme-preference",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:profile",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:close-requested",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:placement-error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "sticky-fixture"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "sticky_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "sticky-fixture"
+          }
+        },
+        {
+          "command": "sticky_ready",
+          "args": {
+            "instance": "fixture-window",
+            "height": 290
+          }
+        },
+        {
+          "command": "sticky_clear_checkpoint",
+          "args": {
+            "instance": "fixture-window",
+            "sequence": 1
+          }
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    },
+    {
+      "file": "v71-long-lists-f-long-editor-head-dark@1.5x.png",
+      "scenario": "long-editor-head",
+      "entry": "index.html",
+      "figmaNode": "19:182",
+      "theme": "dark",
+      "resolvedTheme": "dark",
+      "scale": 1.5,
+      "viewport": {
+        "width": 460,
+        "height": 680
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 680
+      },
+      "width": 690,
+      "height": 1020,
+      "bytes": 60233,
+      "sha256": "155db1d94ea5aeb55e19715c92974b404586371bfaa10cc73226b401a4d8b379",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "90951528d1d83acbb2624d27bf318c50d0be8aed98075bb0aedb3f7cd4bd2c01",
+      "assertions": {
+        "mountedRows": 11,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 0,
+        "height": 272,
+        "scrollWidth": 418,
+        "clientWidth": 418,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tray:notice",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://native-drop",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:open",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "engine:health",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://settings-changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "main"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "get_settings",
+          "args": {}
+        },
+        {
+          "command": "list_clipboard_entries",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "command": "list_downloads",
+          "args": {}
+        },
+        {
+          "command": "get_engine_status",
+          "args": {}
+        },
+        {
+          "command": "get_storage_stats",
+          "args": {}
+        },
+        {
+          "command": "get_captured_link",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:new",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 15
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:detected",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 17
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:review",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 19
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 21
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 23
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 25
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 27
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "shortcut:clipboard-search",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 29
+          }
+        },
+        {
+          "command": "tray_ready",
+          "args": {}
+        },
+        {
+          "command": "tray_take_notice",
+          "args": {}
+        },
+        {
+          "command": "take_notes_intent",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "main"
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 31
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 33
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 35
+          }
+        },
+        {
+          "command": "get_notes_state",
+          "args": {}
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 37
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 39
+          }
+        },
+        {
+          "command": "get_note_editor",
+          "args": {
+            "id": "0",
+            "expectedScope": null
+          }
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    },
+    {
+      "file": "v71-long-lists-f-long-editor-tail-dark@1.5x.png",
+      "scenario": "long-editor-tail",
+      "entry": "index.html",
+      "figmaNode": "19:182",
+      "theme": "dark",
+      "resolvedTheme": "dark",
+      "scale": 1.5,
+      "viewport": {
+        "width": 460,
+        "height": 680
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 680
+      },
+      "width": 690,
+      "height": 1020,
+      "bytes": 73629,
+      "sha256": "59dcd84728eb4c297544389ae19ee75df4252602d1dc3170f24f5ab6a60e70bd",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "90951528d1d83acbb2624d27bf318c50d0be8aed98075bb0aedb3f7cd4bd2c01",
+      "assertions": {
+        "mountedRows": 11,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 359828,
+        "height": 272,
+        "scrollWidth": 418,
+        "clientWidth": 418,
+        "positions": [
+          9990,
+          9991,
+          9992,
+          9993,
+          9994,
+          9995,
+          9996,
+          9997,
+          9998,
+          9999,
+          10000
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tray:notice",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://native-drop",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:open",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "engine:health",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://settings-changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "main"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "get_settings",
+          "args": {}
+        },
+        {
+          "command": "list_clipboard_entries",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "command": "list_downloads",
+          "args": {}
+        },
+        {
+          "command": "get_engine_status",
+          "args": {}
+        },
+        {
+          "command": "get_storage_stats",
+          "args": {}
+        },
+        {
+          "command": "get_captured_link",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:new",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "clipboard:changed",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 15
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:detected",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 17
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:review",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 19
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "capture:error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 21
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 23
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "download:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 25
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "url:cleared",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 27
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "shortcut:clipboard-search",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 29
+          }
+        },
+        {
+          "command": "tray_ready",
+          "args": {}
+        },
+        {
+          "command": "tray_take_notice",
+          "args": {}
+        },
+        {
+          "command": "take_notes_intent",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "main"
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 31
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 33
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 35
+          }
+        },
+        {
+          "command": "get_notes_state",
+          "args": {}
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 37
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 39
+          }
+        },
+        {
+          "command": "get_note_editor",
+          "args": {
+            "id": "0",
+            "expectedScope": null
+          }
+        },
+        {
+          "command": "tack_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_profile",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    },
+    {
+      "file": "v71-long-lists-f-long-sticky-tail-dark@1.5x.png",
+      "scenario": "long-sticky-tail",
+      "entry": "sticky.html",
+      "figmaNode": "14:531",
+      "theme": "dark",
+      "resolvedTheme": "dark",
+      "scale": 1.5,
+      "viewport": {
+        "width": 280,
+        "height": 400
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 400
+      },
+      "width": 420,
+      "height": 600,
+      "bytes": 31177,
+      "sha256": "b008d5806396f46e84d692beae2855c417e5879cf0b4f876817490149f2621be",
+      "repeatMatches": true,
+      "caret": "hide",
+      "font": [
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        },
+        {
+          "familyName": "Geist",
+          "postScriptName": "Geist",
+          "isCustomFont": true,
+          "glyphCount": 16
+        }
+      ],
+      "fixtureSha256": "059230b1ed1dd66ba992a10a5e3f85961893e70955bf7ec2891b630900bc7121",
+      "assertions": {
+        "mountedRows": 9,
+        "total": "Checklist, 10000 items",
+        "scrollTop": 359744,
+        "height": 160,
+        "scrollWidth": 246,
+        "clientWidth": 246,
+        "positions": [
+          9992,
+          9993,
+          9994,
+          9995,
+          9996,
+          9997,
+          9998,
+          9999,
+          10000
+        ],
+        "fullListItems": 10000,
+        "nativeInputUsed": false,
+        "scope": "Production React with owned preview and mocked IPC only; no native lifecycle or performance claim."
+      },
+      "ipc": [
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "nabbit://theme-preference",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 1
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "notes:updated",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 3
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tack:sync",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 5
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:profile",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 7
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:close-requested",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 9
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "sticky:placement-error",
+            "target": {
+              "kind": "Any"
+            },
+            "handler": 11
+          }
+        },
+        {
+          "command": "plugin:event|listen",
+          "args": {
+            "event": "tauri://theme-changed",
+            "target": {
+              "kind": "Window",
+              "label": "sticky-fixture"
+            },
+            "handler": 13
+          }
+        },
+        {
+          "command": "sticky_snapshot",
+          "args": {}
+        },
+        {
+          "command": "tack_sync_snapshot",
+          "args": {}
+        },
+        {
+          "command": "plugin:window|theme",
+          "args": {
+            "label": "sticky-fixture"
+          }
+        },
+        {
+          "command": "sticky_ready",
+          "args": {
+            "instance": "fixture-window",
+            "height": 290
+          }
+        },
+        {
+          "command": "sticky_clear_checkpoint",
+          "args": {
+            "instance": "fixture-window",
+            "sequence": 1
+          }
+        }
+      ],
+      "unsupported": [],
+      "runtimeAndNetworkProblems": []
+    }
+  ]
+}

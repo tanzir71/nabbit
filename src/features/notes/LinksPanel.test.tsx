@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, it, expect, vi } from "vitest";
 import { LinksPanel } from "./LinksPanel";
@@ -70,6 +70,38 @@ beforeEach(() => {
   vi.mocked(notesApi.state).mockResolvedValue({ cards: [], scope: null });
 });
 describe("Links collection", () => {
+  // Keep the full 10,001-record fixture and all row/search assertions while
+  // allowing for JSDOM and parallel-runner overhead on this Windows machine.
+  it("bounds the initial rows of a large import and searches the entire collection", async () => {
+    const user = userEvent.setup();
+    const cards = Array.from({ length: 10001 }, (_, index) =>
+      card(`large-${index}`, `Imported ${index}`, `https://example.invalid/${index}`),
+    );
+    const { container } = render(
+      <LinksPanel
+        cards={cards}
+        scope={scope}
+        all={vi.fn()}
+        importBookmarks={vi.fn()}
+        refresh={async () => {}}
+        download={async () => {}}
+      />,
+    );
+    expect(container.querySelectorAll(".link-row")).toHaveLength(200);
+    expect(screen.getByText("Showing 200 of 10,001 links")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Show more links" }));
+    expect(container.querySelectorAll(".link-row")).toHaveLength(400);
+    fireEvent.change(screen.getByRole("textbox", { name: "Search links" }), {
+      target: { value: "Imported 10000" },
+    });
+    expect(container.querySelectorAll(".link-row")).toHaveLength(1);
+    expect(screen.getByText("Imported 10000")).toBeVisible();
+    fireEvent.change(screen.getByRole("textbox", { name: "Search links" }), {
+      target: { value: "" },
+    });
+    // Returning to the original filter preserves the rows already loaded there.
+    expect(container.querySelectorAll(".link-row")).toHaveLength(400);
+  }, 15000);
   it("combines domain search, folder label chips and Later while keeping bookmark addresses", async () => {
     const user = userEvent.setup();
     render(

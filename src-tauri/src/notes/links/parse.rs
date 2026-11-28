@@ -1,9 +1,9 @@
 use crate::error::{msg, Result};
 use chrono::{DateTime, SecondsFormat, Utc};
 use dom_query::{Document, NodeRef};
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde::{de::DeserializeSeed, Deserialize, Serialize};
 use std::collections::HashSet;
+use std::io::{BufReader, Read};
 use url::Url;
 
 pub const MAX_FILE_BYTES: u64 = 16 * 1024 * 1024;
@@ -137,52 +137,27 @@ pub(super) fn append(
     });
     Ok(())
 }
+#[cfg(test)]
 pub fn chromium(text: &str) -> Result<Parsed> {
-    let source: Value =
-        serde_json::from_str(text).map_err(|_| msg("This Bookmarks file is not valid JSON"))?;
-    let roots = source["roots"]
-        .as_object()
-        .ok_or_else(|| msg("This file has no Chromium bookmark roots"))?;
-    let mut out = Parsed::default();
-    fn walk(node: &Value, path: &[String], depth: usize, out: &mut Parsed) -> Result<()> {
-        if depth > 64 {
-            return Err(msg("Bookmark folders are nested too deeply"));
-        }
-        match node["type"].as_str() {
-            Some("url") => append(
-                out,
-                node["name"].as_str().unwrap_or(""),
-                node["url"].as_str().unwrap_or(""),
-                path,
-                node["date_added"].as_str().and_then(chromium_date),
-            )?,
-            Some("folder") | None => {
-                let mut path = path.to_vec();
-                if let Some(name) = node["name"].as_str() {
-                    path.push(name.into());
-                    out.folders += 1;
-                }
-                if let Some(children) = node["children"].as_array() {
-                    for child in children {
-                        walk(child, &path, depth + 1, out)?;
-                    }
-                }
-            }
-            _ => {}
-        }
-        Ok(())
-    }
-    for key in ["bookmark_bar", "other", "synced"] {
-        if let Some(node) = roots.get(key) {
-            walk(node, &[], 0, &mut out)?;
-        }
-    }
-    Ok(out)
+    chromium_reader(text.as_bytes())
+}
+pub fn chromium_reader(input: impl Read) -> Result<Parsed> {
+    let mut deserializer =
+        serde_json::Deserializer::from_reader(BufReader::new(super::stream::Limited::new(input)));
+    let parsed = super::chromium_stream::Document.deserialize(&mut deserializer)?;
+    deserializer.end()?;
+    Ok(parsed)
 }
 /// Port of Tack's DOMParser walk (src/import/bookmarks.ts), using HTML5 DOM
 /// recovery for Netscape exports; root-name filtering is Nabbit's §8.9 rule.
+#[cfg(test)]
 pub fn html(text: &str) -> Result<Parsed> {
-    let document = Document::from(text);
+    html_reader(text.as_bytes())
+}
+pub fn html_reader(input: impl Read) -> Result<Parsed> {
+    html_document(super::stream::html(input)?)
+}
+fn html_document(document: Document) -> Result<Parsed> {
     let mut out = Parsed::default();
     fn walk(node: NodeRef<'_>, path: &[String], depth: usize, out: &mut Parsed) -> Result<()> {
         if depth > 64 {
@@ -241,6 +216,94 @@ pub fn html(text: &str) -> Result<Parsed> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    struct Chunks<'a> {
+        bytes: &'a [u8],
+        cap: usize,
+    }
+    impl Read for Chunks<'_> {
+        fn read(&mut self, output: &mut [u8]) -> std::io::Result<usize> {
+            let size = output.len().min(self.cap).min(self.bytes.len());
+            output[..size].copy_from_slice(&self.bytes[..size]);
+            self.bytes = &self.bytes[size..];
+            Ok(size)
+        }
+    }
+    #[test]
+    fn streaming_large_json_and_html_keep_unicode_folders_dates_and_root_order() {
+        let nodes = (0..10_001).map(|index| serde_json::json!({"name":format!("ملاحظة ✨ {index}"),"url":format!("https://example.invalid/{index}"),"type":"url","date_added":"13348540800000000"})).collect::<Vec<_>>();
+        let other = serde_json::json!({"name":"Other bookmarks","children":[{"type":"url","name":"Last","url":"https://example.invalid/last"}]}).to_string();
+        let bar = serde_json::json!({"children":[{"children":nodes,"name":"Design","type":"folder"}],"name":"Bookmarks bar"}).to_string();
+        let json = [
+            r#"{"ignored":{"private":"not retained"},"roots":{"other":"#,
+            &other,
+            r#", "bookmark_bar":"#,
+            &bar,
+            "}}",
+        ]
+        .concat();
+        serde_json::from_str::<serde_json::Value>(&json).expect("well-formed generated fixture");
+        let parsed = chromium_reader(Chunks {
+            bytes: json.as_bytes(),
+            cap: 7,
+        })
+        .unwrap();
+        assert_eq!(parsed.bookmarks.len(), 10_002);
+        assert_eq!(parsed.bookmarks[0].title, "ملاحظة ✨ 0");
+        assert_eq!(parsed.bookmarks[10_000].labels, ["Design"]);
+        assert_eq!(parsed.bookmarks[10_001].title, "Last");
+        assert!(parsed.bookmarks[10_001].labels.is_empty());
+        assert_eq!(
+            parsed.bookmarks[0].created_at.as_deref(),
+            Some("2024-01-01T00:00:00.000Z")
+        );
+        let mut html = "<!DOCTYPE NETSCAPE-Bookmark-file-1><DL><DT><H3>Design</H3><DL>".to_string();
+        for index in 0..10_001 {
+            html.push_str(&format!("<DT><A HREF=\"https://example.invalid/{index}\" ADD_DATE=\"1704067200\">ملاحظة ✨ {index}</A>"));
+        }
+        html.push_str("</DL></DL>");
+        let imported = html_reader(Chunks {
+            bytes: html.as_bytes(),
+            cap: 7,
+        })
+        .unwrap();
+        assert_eq!(imported.bookmarks, parsed.bookmarks[..10_001]);
+    }
+    #[test]
+    fn streaming_rejects_trailing_data_invalid_utf8_and_oversize_inputs() {
+        assert!(chromium_reader(br#"{"roots":{}} trailing"#.as_slice()).is_err());
+        assert!(html_reader(Chunks {
+            bytes: b"<DL>\xf0\x9f",
+            cap: 1
+        })
+        .is_err());
+        assert!(html_reader(Chunks {
+            bytes: b"<DL>\xff</DL>",
+            cap: 1
+        })
+        .is_err());
+        let mut limited =
+            super::super::stream::Limited::new(std::io::repeat(b' ').take(MAX_FILE_BYTES + 1));
+        assert!(std::io::copy(&mut limited, &mut std::io::sink()).is_err());
+        let mut exact =
+            super::super::stream::Limited::new(std::io::repeat(b' ').take(MAX_FILE_BYTES));
+        assert_eq!(
+            std::io::copy(&mut exact, &mut std::io::sink()).unwrap(),
+            MAX_FILE_BYTES
+        );
+        let json = format!(
+            r#"{{"roots":{{"bookmark_bar":{{"children":[{}]}}}}}}"#,
+            std::iter::repeat_n(
+                r#"{"type":"url","url":"https://example.invalid/x"}"#,
+                MAX_BOOKMARKS + 1
+            )
+            .collect::<Vec<_>>()
+            .join(",")
+        );
+        assert!(chromium_reader(json.as_bytes())
+            .unwrap_err()
+            .to_string()
+            .contains("25,000"));
+    }
     #[test]
     fn unsupported_links_are_skipped_before_their_invalid_metadata_is_read() {
         let parsed = super::html(r#"<DL><A HREF="javascript:alert(1)" ADD_DATE="1e100">No</A><A HREF="https://example.invalid/" ADD_DATE="1704067200">Yes</A></DL>"#).unwrap();

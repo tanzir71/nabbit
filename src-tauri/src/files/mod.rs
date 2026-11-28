@@ -6,6 +6,7 @@ pub mod native;
 pub mod paths;
 mod pins;
 mod references;
+pub(crate) mod stability;
 #[cfg(test)]
 mod tests;
 mod watch;
@@ -157,6 +158,7 @@ impl Service {
         let roots = paths::cloud_roots();
         let mut cloud = false;
         for path in paths {
+            stability::name(Path::new(&path))?;
             let source = paths::facts(&paths::canonical(&path)?)?;
             if source.directory {
                 return Err(msg(
@@ -196,6 +198,12 @@ impl Service {
                 undone: false,
             });
         }
+        let _sources = stability::sources(
+            &entries
+                .iter()
+                .map(|entry| entry.source.clone())
+                .collect::<Vec<_>>(),
+        )?;
         let mut reasons = Vec::new();
         if cloud {
             reasons
@@ -251,6 +259,14 @@ impl Service {
                 return Err(msg("A source file changed. Choose the files again."));
             }
         }
+        let _sources = stability::sources_using(
+            &operation
+                .entries
+                .iter()
+                .map(|entry| entry.source.clone())
+                .collect::<Vec<_>>(),
+            &probe,
+        )?;
         operation.status = "working".into();
         self.save(&operation)?;
         for index in 0..operation.entries.len() {

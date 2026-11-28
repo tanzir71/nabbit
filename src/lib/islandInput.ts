@@ -117,14 +117,9 @@ export function observeIslandInput(
     dragStates.set(transport, active);
     void transport.drag(active).catch(fail);
   };
-  const enter = (event: DragEvent) => {
-    if (
-      [...(event.dataTransfer?.types ?? [])].some((type) =>
-        ["Files", "text/plain", "text/uri-list"].includes(type),
-      )
-    )
-      drag(true);
-  };
+  // Unsupported formats also need a live surface for the rejection message.
+  // Classification decides acceptance separately; this owns only drag lifetime.
+  const enter = () => drag(true);
   const leave = (event: DragEvent) => {
     if (event.relatedTarget instanceof Node && host.contains(event.relatedTarget)) return;
     drag(false);

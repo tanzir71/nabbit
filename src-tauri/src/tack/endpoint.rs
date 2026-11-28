@@ -31,7 +31,9 @@ impl Endpoint {
         {
             return Err(invalid());
         }
-        let path = format!("{}/", base.path().trim_end_matches('/'));
+        let path = base.path().trim_end_matches('/');
+        let path = path.strip_suffix("/index.html").unwrap_or(path);
+        let path = format!("{path}/");
         base.set_path(&path);
         let api = base.join("api/index.php").map_err(|_| invalid())?;
         let scope = Scope::for_url(&base);

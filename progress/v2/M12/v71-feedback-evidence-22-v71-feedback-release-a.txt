@@ -1,0 +1,113 @@
+> nabbit@0.1.0 tauri
+> tauri build --no-bundle
+
+        Info Looking up installed tauri packages to check mismatched versions...
+        Warn The bundle identifier "com.nabbit.app" set in `"tauri.conf.json" identifier` ends with `.app`. This is not recommended because it conflicts with the application bundle extension on macOS.
+     Running beforeBuildCommand `npm run build`
+
+> nabbit@0.1.0 build
+> npm run tokens && node scripts/generate-island-motion.mjs && tsc -b && vite build && npm run verify:bundles
+
+
+> nabbit@0.1.0 tokens
+> node scripts/generate-tokens.mjs
+
+Generated 36 light/dark tokens for app and site.
+vite v6.4.3 building for production...
+transforming...
+✓ 1982 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/app-32-isMvsoQz.svg                  0.40 kB │ gzip:  0.27 kB
+dist/island.html                                 1.30 kB │ gzip:  0.51 kB
+dist/settings.html                               1.44 kB │ gzip:  0.53 kB
+dist/sticky.html                                 1.49 kB │ gzip:  0.53 kB
+dist/index.html                                  2.27 kB │ gzip:  0.66 kB
+dist/.vite/manifest.json                        24.17 kB │ gzip:  3.04 kB
+dist/assets/Geist-Variable-BNK-hTUD.woff2       69.49 kB
+dist/assets/GeistMono-Variable-BoRIzn25.woff2   71.21 kB
+dist/assets/NoteCard-SmJyAqD0.css                0.32 kB │ gzip:  0.22 kB
+dist/assets/ToolSheet-CThX_Nlf.css               0.62 kB │ gzip:  0.30 kB
+dist/assets/EngineHealthCard-BLKwpQSy.css        1.54 kB │ gzip:  0.56 kB
+dist/assets/TrayFiles-CdMcKgKQ.css               2.14 kB │ gzip:  0.77 kB
+dist/assets/QuickCapture-DUXyoEkk.css            2.29 kB │ gzip:  0.69 kB
+dist/assets/FilesPanel-_QETtGwA.css              2.63 kB │ gzip:  0.88 kB
+dist/assets/TackSettings-BU2DM_3_.css            4.81 kB │ gzip:  1.44 kB
+dist/assets/NotesView-CzOJzoPP.css               5.13 kB │ gzip:  1.31 kB
+dist/assets/sticky-B4QmK9h8.css                  5.14 kB │ gzip:  1.40 kB
+dist/assets/files-DEHWzxOL.css                   5.47 kB │ gzip:  1.33 kB
+dist/assets/main-Dq_MxnT8.css                    5.90 kB │ gzip:  1.39 kB
+dist/assets/ModuleBody-Bkv6Rrgy.css              6.67 kB │ gzip:  1.54 kB
+dist/assets/MediaSheetApp-BEbePeBu.css           7.52 kB │ gzip:  1.71 kB
+dist/assets/sheets-B4SLn_mm.css                  8.08 kB │ gzip:  2.07 kB
+dist/assets/links-RgEv1f7M.css                   8.70 kB │ gzip:  2.04 kB
+dist/assets/settings-UFg12s-g.css               10.77 kB │ gzip:  2.57 kB
+dist/assets/SyncState-Co7PbncJ.css              11.39 kB │ gzip:  2.40 kB
+dist/assets/downloads-C-Cmn6a8.css              12.42 kB │ gzip:  2.74 kB
+dist/assets/index-CkafMRW9.css                  25.01 kB │ gzip:  5.78 kB
+dist/assets/island-D45J9BGO.css                 35.80 kB │ gzip:  7.59 kB
+dist/assets/index-BHhQR3M2.js                    0.20 kB │ gzip:  0.18 kB
+dist/assets/Tab-C6DqbK0O.js                      0.28 kB │ gzip:  0.22 kB
+dist/assets/useSettingsEvents-C8Bv9fLv.js        0.34 kB │ gzip:  0.27 kB
+dist/assets/imageApi-CiiosFnW.js                 0.45 kB │ gzip:  0.33 kB
+dist/assets/DesignIcon-Do1hiVWl.js               0.48 kB │ gzip:  0.31 kB
+dist/assets/api-CbFTDL9c.js                      0.48 kB │ gzip:  0.29 kB
+dist/assets/index-YHT5WoQl.js                    0.49 kB │ gzip:  0.34 kB
+dist/assets/types-BvpWR8LG.js                    0.62 kB │ gzip:  0.37 kB
+dist/assets/api-BMa-12vy.js                      0.70 kB │ gzip:  0.41 kB
+dist/assets/api-W8AcLuXX.js                      0.73 kB │ gzip:  0.37 kB
+dist/assets/stickyApi-C7tRMfM8.js                0.77 kB │ gzip:  0.35 kB
+dist/assets/mediaApi-C97IoXkM.js                 0.77 kB │ gzip:  0.45 kB
+dist/assets/previewSheet-B6wuwZXX.js             0.78 kB │ gzip:  0.47 kB
+dist/assets/theme-mEADzzL7.js                    0.83 kB │ gzip:  0.47 kB
+dist/assets/ToolSheet-aAbTQI_X.js                1.01 kB │ gzip:  0.58 kB
+dist/assets/notesStore-CdZEzZoM.js               1.20 kB │ gzip:  0.55 kB
+dist/assets/api-0tSUAyAS.js                      1.25 kB │ gzip:  0.59 kB
+dist/assets/model-C2x3WR-s.js                    1.35 kB │ gzip:  0.75 kB
+dist/assets/Licenses-v_286zkK.js                 1.49 kB │ gzip:  0.65 kB
+dist/assets/DownloadDonePeek-UUsRYxHc.js         1.73 kB │ gzip:  0.87 kB
+dist/assets/Toggle-C5Fjlujo.js                   1.83 kB │ gzip:  0.86 kB
+dist/assets/TrayFiles-DRWrjF4T.js                2.65 kB │ gzip:  1.29 kB
+dist/assets/islandPresentation-D9iM9goe.js       2.70 kB │ gzip:  1.19 kB
+dist/assets/FilesSettings-BE44DH2F.js            3.21 kB │ gzip:  1.39 kB
+dist/assets/islandStore-yqG0HyV6.js              3.28 kB │ gzip:  1.21 kB
+dist/assets/usePreset-B_oL2Fc0.js                4.06 kB │ gzip:  1.80 kB
+dist/assets/FileDropContent-BLfu5BFl.js          4.14 kB │ gzip:  1.72 kB
+dist/assets/QuickCapture-8zUCHst8.js             4.84 kB │ gzip:  2.16 kB
+dist/assets/ExpandedShell-pvJuuiUM.js            5.09 kB │ gzip:  2.17 kB
+dist/assets/CompactContent-Bk24vdow.js           5.09 kB │ gzip:  1.66 kB
+dist/assets/SearchContent-C1QBMEm1.js            5.19 kB │ gzip:  2.39 kB
+dist/assets/captureDraft-BB2eCl_2.js             5.29 kB │ gzip:  2.45 kB
+dist/assets/NoteCard-CtuZUonF.js                 5.83 kB │ gzip:  2.47 kB
+dist/assets/LinksPanel-DY5ZI7sN.js               6.43 kB │ gzip:  2.41 kB
+dist/assets/PresetChip-DDTCKo6J.js               6.97 kB │ gzip:  3.17 kB
+dist/assets/ipc--TE2Bj6W.js                      8.82 kB │ gzip:  3.39 kB
+dist/assets/NotesView-DF_YUjaU.js               10.22 kB │ gzip:  3.87 kB
+dist/assets/Pins-2HNn5-NM.js                    10.23 kB │ gzip:  3.71 kB
+dist/assets/BookmarkImportSheet-CNSqph1R.js     10.65 kB │ gzip:  3.81 kB
+dist/assets/NoteEditor-Ct10rHFK.js              14.22 kB │ gzip:  5.00 kB
+dist/assets/links-BcVEGlTc.js                   16.57 kB │ gzip:  3.64 kB
+dist/assets/sheets-6iMzT9dT.js                  16.74 kB │ gzip:  5.31 kB
+dist/assets/ModuleBody-DmuPKQly.js              16.94 kB │ gzip:  6.33 kB
+dist/assets/DownloadSheetApp-KLBjFuV4.js        17.35 kB │ gzip:  5.63 kB
+dist/assets/FilesPanel-Br7KFiCJ.js              19.70 kB │ gzip:  6.72 kB
+dist/assets/sticky-3WABaArn.js                  26.91 kB │ gzip:  8.30 kB
+dist/assets/SyncState-NS2Cv3La.js               29.28 kB │ gzip:  7.20 kB
+dist/assets/TackSettings-BI6CPaVM.js            31.40 kB │ gzip:  9.23 kB
+dist/assets/MediaSheetApp-So3AUomt.js           32.01 kB │ gzip: 10.23 kB
+dist/assets/EngineHealthCard-D5AQUPgE.js        40.64 kB │ gzip:  9.12 kB
+dist/assets/main-CazhQK_y.js                    42.27 kB │ gzip: 11.99 kB
+dist/assets/island-DjItJI4_.js                  58.48 kB │ gzip: 17.85 kB
+dist/assets/settings-DM7_p0J5.js                77.68 kB │ gzip: 21.21 kB
+dist/assets/downloads-kP_qoE4U.js               78.59 kB │ gzip: 24.11 kB
+dist/assets/ProgressRing-zprwI_bR.js           140.47 kB │ gzip: 24.02 kB
+dist/assets/window-Cate1zIV.js                 173.63 kB │ gzip: 52.17 kB
+✓ built in 4.88s
+
+> nabbit@0.1.0 verify:bundles
+> node scripts/verify-entry-bundles.mjs
+
+Verified four HTML entries. Island initial JS: 104,301 gzip bytes / 120,000; no settings, clipboard list, editor or app store imports.
+   Compiling nabbit v0.1.0 (D:\claude-upgrade-26\nabbit\src-tauri)
+    Finished `release` profile [optimized] target(s) in 10m 39s
+       Built application at: D:\claude-upgrade-26\nabbit\src-tauri\target\release\nabbit.exe

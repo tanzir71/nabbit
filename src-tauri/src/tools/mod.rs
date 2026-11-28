@@ -258,6 +258,11 @@ impl Service {
             return Err(msg("Choose a supported file and preset"));
         }
         let _file = files::input(Path::new(&request.input))?;
+        let sources = std::iter::once(&request.input)
+            .chain(&request.document_options.inputs)
+            .map(|path| crate::files::paths::facts(path))
+            .collect::<Result<Vec<_>>>()?;
+        let _sources = crate::files::stability::sources(&sources)?;
         let mut preset = if let Some(old) = retry {
             old.preset.clone()
         } else {
@@ -475,6 +480,7 @@ impl Inner {
         }
     }
     fn execute(&self, job: &mut Job, cancel: &AtomicBool) -> Result<()> {
+        let _engines = crate::download::engine_lease::usage();
         let input_path = job.request.input.clone();
         let source = Path::new(&input_path);
         let file = files::input(source)?;

@@ -1,0 +1,19 @@
+RUN  v3.2.7 D:/claude-upgrade-26/nabbit
+
+ ✓ src/features/notes/LinksPanel.test.tsx (8 tests) 4732ms
+   ✓ Links collection > bounds the initial rows of a large import and searches the entire collection  2559ms
+   ✓ Links collection > combines domain search, folder label chips and Later while keeping bookmark addresses  546ms
+   ✓ Links collection > uses frozen card guards for bulk labels and clears selection only after acknowledgement  682ms
+   ✓ Links collection > keeps stale selections recoverable after a rejected write and permits read-only open/copy  343ms
+ ✓ src/views/NotesView.test.tsx (13 tests) 6052ms
+   ✓ local Notes view > bounds imported note cards while keeping all pinned cards and offscreen search reachable  3133ms
+   ✓ local Notes view > groups pinned cards and filters by priority, label and search across all card content  916ms
+   ✓ local Notes view > removing one checklist row does not reassign another row's ID or checked state  678ms
+   ✓ local Notes view > archives and trashes softly and restores through the view menu  712ms
+ ✓ src/features/notes/BookmarkImportSheet.test.tsx (8 tests) 1389ms
+   ✓ Bookmark import sheet > cancels a running plan, waits for rollback, then prepares a fresh preview without publishing notes  362ms
+
+ Test Files  3 passed (3)
+      Tests  29 passed (29)
+   Start at  19:08:58
+   Duration  9.51s (transform 1.11s, setup 391ms, collect 2.33s, tests 12.17s, environment 2.04s, prepare 280ms)

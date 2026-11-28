@@ -1,0 +1,20 @@
+.n-checklist-virtual {
+  width: 100%;
+  height: min(320px, 40vh);
+  overflow: auto;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  outline-offset: 2px;
+}
+.n-checklist-virtual:focus-visible {
+  outline: 2px solid var(--action-primary);
+}
+.n-checklist-space {
+  position: relative;
+  width: 100%;
+}
+.n-checklist-row {
+  position: absolute;
+  inset-inline: 0;
+  padding: 4px 2px 8px;
+}

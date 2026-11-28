@@ -192,7 +192,7 @@ pub(crate) fn remote_card(value: &Value) -> Result<Value> {
     {
         checked["body"] = json!("validation placeholder");
     }
-    validate_card(&checked).map_err(|_| {
+    validate_preserved_card(&checked).map_err(|_| {
         msg("InvalidResponse: This Tack card has an unsupported shape. No page was applied.")
     })?;
     super::rank::validate(
@@ -202,6 +202,17 @@ pub(crate) fn remote_card(value: &Value) -> Result<Value> {
     )
     .map_err(|_| msg("InvalidResponse: Invalid Tack rank"))?;
     Ok(value)
+}
+
+fn validate_preserved_card(value: &Value) -> Result<()> {
+    let color = text(value, "color", 20)?;
+    if ["default", "blue", "purple", "green", "pink", "gray"].contains(&color) {
+        validate_card(value)
+    } else {
+        let mut checked = value.clone();
+        checked["color"] = json!("default");
+        validate_card(&checked)
+    }
 }
 
 pub(crate) fn insert_note_card(
@@ -223,6 +234,19 @@ pub(crate) fn insert_note_card_dated(
 ) -> Result<StoredNote> {
     let key = scope.map_or("", |s| s.key.as_str());
     let first:Option<String>=tx.query_row("SELECT json_extract(value,'$.rank') FROM note_cards WHERE scope=?1 ORDER BY json_extract(value,'$.rank') COLLATE BINARY,id LIMIT 1",[key],|row|row.get(0)).optional()?;
+    let rank = super::rank::with_nonce(None, first.as_deref(), id)?;
+    insert_note_card_ranked(tx, draft, scope, id, patch, created_at, &rank)
+}
+pub(crate) fn insert_note_card_ranked(
+    tx: &rusqlite::Transaction<'_>,
+    draft: NoteDraft,
+    scope: Option<&super::sync_store::Context>,
+    id: &str,
+    patch: &Value,
+    created_at: Option<&str>,
+    rank: &str,
+) -> Result<StoredNote> {
+    let key = scope.map_or("", |s| s.key.as_str());
     let now = super::sync_store::stamp();
     let edit_token = Uuid::new_v4().to_string();
     let items: Vec<_> = draft
@@ -231,7 +255,7 @@ pub(crate) fn insert_note_card_dated(
         .filter(|s| !s.trim().is_empty())
         .map(|s| json!({"id":Uuid::new_v4().to_string(),"text":s,"checked":false}))
         .collect();
-    let mut value = json!({"id":id,"revision":0,"assigneeId":null,"priority":draft.priority.unwrap_or_else(||"inbox".into()),"ref":"","doneWhen":"","frontmatter":"","kind":draft.kind.unwrap_or_else(||"note".into()),"title":draft.title,"body":draft.body,"url":draft.url,"labels":draft.labels,"items":items,"attachmentIds":[],"pinned":false,"archived":false,"trashedAt":null,"completed":false,"color":draft.color.unwrap_or_else(||"default".into()),"rank":super::rank::with_nonce(None,first.as_deref(),id)?,"projectId":null,"createdAt":now,"updatedAt":now,"sourceId":null});
+    let mut value = json!({"id":id,"revision":0,"assigneeId":null,"priority":draft.priority.unwrap_or_else(||"inbox".into()),"ref":"","doneWhen":"","frontmatter":"","kind":draft.kind.unwrap_or_else(||"note".into()),"title":draft.title,"body":draft.body,"url":draft.url,"labels":draft.labels,"items":items,"attachmentIds":[],"pinned":false,"archived":false,"trashedAt":null,"completed":false,"color":draft.color.unwrap_or_else(||"default".into()),"rank":rank,"projectId":null,"createdAt":now,"updatedAt":now,"sourceId":null});
     let patch = patch
         .as_object()
         .ok_or_else(|| msg("Invalid note capture fields"))?;
@@ -417,7 +441,11 @@ pub(crate) fn write_note_patch(
         .into();
     let now = super::sync_store::stamp();
     value["updatedAt"] = now.clone().into();
-    validate_card(&value)?;
+    if patch.contains_key("color") {
+        validate_card(&value)?;
+    } else {
+        validate_preserved_card(&value)?;
+    }
     let edit_token = Uuid::new_v4().to_string();
     tx.execute(
         "UPDATE note_cards SET value=?1,updated_at=?2,edit_token=?3 WHERE scope=?4 AND id=?5",
