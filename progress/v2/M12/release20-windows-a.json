@@ -1,0 +1,62 @@
+{
+  "injectedClipboard": true,
+  "checks": [
+    {
+      "Check": "release app launch",
+      "Evidence": "process 10680 stayed alive and created C:\\Users\\tanzir\\AppData\\Local\\Temp\\nabbit-smoke-8938dee0-5a66-4178-b542-599d649c5a51\\app-data\\nabbit.sqlite3"
+    },
+    {
+      "Check": "engine health background",
+      "Evidence": "local version-check timestamp appeared in 208ms while app remained responsive; acceptance sessions skip engine updates and network extraction"
+    },
+    {
+      "Check": "clipboard copy creates searchable entry",
+      "Evidence": "stored unique marker in 151ms; LIKE search count = 1"
+    },
+    {
+      "Check": "clipboard duplicates de-dupe",
+      "Evidence": "same marker remained at one row"
+    },
+    {
+      "Check": "sensitive clipboard skip",
+      "Evidence": "credit-card-shaped sample did not create a row"
+    },
+    {
+      "Check": "excluded app clipboard skip",
+      "Evidence": "Bitwarden.exe source-app sample was skipped by the app DB path"
+    },
+    {
+      "Check": "retention GC",
+      "Evidence": "30-day launch GC deleted expired unpinned row and kept pinned/fresh rows"
+    },
+    {
+      "Check": "clear all history",
+      "Evidence": "app command returned ok; clipboard_entries emptied, owned blob removed and external file reference preserved exactly"
+    },
+    {
+      "Check": "download progress/cancel/retry/concurrency",
+      "Evidence": "progress/speed/ETA appeared in 492ms; second job stayed queued at concurrency=1; cancel and retry completed"
+    },
+    {
+      "Check": "download history persists",
+      "Evidence": "completed video/audio jobs were returned by app list_downloads after restart"
+    },
+    {
+      "Check": "YouTube URL stages without download",
+      "Evidence": "staged in 153ms; downloads stayed at 2"
+    },
+    {
+      "Check": "deep-link review without download",
+      "Evidence": "real second-instance URI forwarding staged review in 164ms; job count unchanged; installed shell association not modified"
+    },
+    {
+      "Check": "idle watcher CPU",
+      "Evidence": "0.0312 CPU seconds over a 5-second idle sample"
+    },
+    {
+      "Check": "clipboard provider",
+      "Evidence": "injected event through the production consumer; no system clipboard or global key input"
+    }
+  ],
+  "executable": "6e4793149cebe5e9898a71ec291a491a9df2cfac8c85054873614a6cebb254fe"
+}

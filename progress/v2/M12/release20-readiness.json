@@ -1,0 +1,183 @@
+{
+  "recordedAtUtc": "2026-11-29T09:10:58.826786+00:00",
+  "version": "2.0.0",
+  "allRequiredChecksPassed": true,
+  "parentCommit": "8b4b257310584a7777dbee13170922decca5000e",
+  "productionRustReactAndEnginePinsUnchanged": true,
+  "licenceComponentsAndTextsUnchanged": 1148,
+  "frozenSourceInputs": 39,
+  "sidecars": 6,
+  "quality": {
+    "frontendPassed": 618,
+    "frontendFiles": 58,
+    "rustPassed": 444,
+    "existingOptInIgnored": 8,
+    "formatPassed": true,
+    "strictClippyPassed": true,
+    "secureStorageNegativeTestsPassed": [
+      "service_errors_keep_queue_and_never_persist_password_or_untrusted_error_text",
+      "logout_offline_clears_session_and_vault_failure_never_falls_back",
+      "windows_credential_manager_roundtrip_contains_only_cookie_and_csrf",
+      "signout_exports_before_pause_and_keeps_unsynced_data_without_auth_secrets",
+      "failed_unsynced_export_persists_pause_and_does_not_clear_credentials_or_notes"
+    ]
+  },
+  "unsignedPackages": 4,
+  "payloadInstancesVerified": 44,
+  "runtimeExecutableSha256": "6e4793149cebe5e9898a71ec291a491a9df2cfac8c85054873614a6cebb254fe",
+  "performanceTrials": [
+    {
+      "report": "release20-idle-cold-a.json",
+      "elapsedSeconds": 60.2240428,
+      "cpuSeconds": 0.0,
+      "roundedOneCoreCpuPercent": 0.0,
+      "meanWorkingSetBytes": 43720061.49019608,
+      "peakWorkingSetBytes": 43765760,
+      "meanLimitBytes": 45171533.344680846,
+      "peakLimitBytes": 45436518.4
+    },
+    {
+      "report": "release20-idle-warm-a.json",
+      "elapsedSeconds": 60.335770100000005,
+      "cpuSeconds": 0.015625,
+      "roundedOneCoreCpuPercent": 0.0,
+      "meanWorkingSetBytes": 44515328.0,
+      "peakWorkingSetBytes": 44527616,
+      "meanLimitBytes": 45171533.344680846,
+      "peakLimitBytes": 45436518.4
+    },
+    {
+      "report": "release20-idle-warm-b.json",
+      "elapsedSeconds": 60.26739739999999,
+      "cpuSeconds": 0.0,
+      "roundedOneCoreCpuPercent": 0.0,
+      "meanWorkingSetBytes": 44571279.36,
+      "peakWorkingSetBytes": 44666880,
+      "meanLimitBytes": 45171533.344680846,
+      "peakLimitBytes": 45436518.4
+    }
+  ],
+  "currentWindowsSmokeCases": 14,
+  "nativeInputCases": 17,
+  "nativeAxKeyboardPlusPassiveUia": true,
+  "trayLifecycleCases": 5,
+  "newPngs": [
+    {
+      "file": "release20-ax-a-native-island-1-5x.png",
+      "bytes": 5811,
+      "sha256": "d69c1d224663b2c4be62990182fafaa77b569580a0f601d0fa8c11702efd90b0",
+      "width": 1080,
+      "height": 690
+    },
+    {
+      "file": "release20-ax-a-native-island-1x.png",
+      "bytes": 3083,
+      "sha256": "de28ba1cc3676a656a2d4f846544fcf526f783a530ed52eb1f4ce8543bebc7f6",
+      "width": 720,
+      "height": 460
+    },
+    {
+      "file": "release20-ax-a-native-notch-1-5x.png",
+      "bytes": 3388,
+      "sha256": "9c566d2d7206e8970c7f56cfd57009dc8435ed4ec4045d3470d36d5297a39f37",
+      "width": 1080,
+      "height": 690
+    },
+    {
+      "file": "release20-ax-a-native-notch-1x.png",
+      "bytes": 1634,
+      "sha256": "51c0af2e8a3660d01a54ebace887d48a442df010747df4d07185f8b0918970c7",
+      "width": 720,
+      "height": 460
+    },
+    {
+      "file": "release20-input-a-native-island-1-5x.png",
+      "bytes": 5811,
+      "sha256": "d69c1d224663b2c4be62990182fafaa77b569580a0f601d0fa8c11702efd90b0",
+      "width": 1080,
+      "height": 690
+    },
+    {
+      "file": "release20-input-a-native-island-1x.png",
+      "bytes": 3083,
+      "sha256": "de28ba1cc3676a656a2d4f846544fcf526f783a530ed52eb1f4ce8543bebc7f6",
+      "width": 720,
+      "height": 460
+    },
+    {
+      "file": "release20-input-a-native-notch-1-5x.png",
+      "bytes": 3388,
+      "sha256": "9c566d2d7206e8970c7f56cfd57009dc8435ed4ec4045d3470d36d5297a39f37",
+      "width": 1080,
+      "height": 690
+    },
+    {
+      "file": "release20-input-a-native-notch-1x.png",
+      "bytes": 1634,
+      "sha256": "51c0af2e8a3660d01a54ebace887d48a442df010747df4d07185f8b0918970c7",
+      "width": 720,
+      "height": 460
+    },
+    {
+      "file": "release20-input-a-unsupported-drop-native.png",
+      "bytes": 14137,
+      "sha256": "5a13e096ab89c0d382347a8202b1a41799f7868eb863e1e136d65cd2e68616c6",
+      "width": 720,
+      "height": 460
+    },
+    {
+      "file": "v75-ax-release20-a-error-focus.png",
+      "bytes": 14348,
+      "sha256": "17d0fbb22ccd5298e20a7ae57dcf8f7d6baf9842db484d22b3a4b1869b326833",
+      "width": 720,
+      "height": 460
+    },
+    {
+      "file": "v75-ax-release20-a-native-island-1-5x.png",
+      "bytes": 5811,
+      "sha256": "d69c1d224663b2c4be62990182fafaa77b569580a0f601d0fa8c11702efd90b0",
+      "width": 1080,
+      "height": 690
+    },
+    {
+      "file": "v75-ax-release20-a-native-island-1x.png",
+      "bytes": 3083,
+      "sha256": "de28ba1cc3676a656a2d4f846544fcf526f783a530ed52eb1f4ce8543bebc7f6",
+      "width": 720,
+      "height": 460
+    },
+    {
+      "file": "v75-ax-release20-a-native-notch-1-5x.png",
+      "bytes": 3388,
+      "sha256": "9c566d2d7206e8970c7f56cfd57009dc8435ed4ec4045d3470d36d5297a39f37",
+      "width": 1080,
+      "height": 690
+    },
+    {
+      "file": "v75-ax-release20-a-native-notch-1x.png",
+      "bytes": 1634,
+      "sha256": "51c0af2e8a3660d01a54ebace887d48a442df010747df4d07185f8b0918970c7",
+      "width": 720,
+      "height": 460
+    },
+    {
+      "file": "v75-ax-release20-a-notes-focus.png",
+      "bytes": 30671,
+      "sha256": "0383e95d39ad0a6f9046d23bea97c558e09d984f523ae6ab9a06b14579e2f10e",
+      "width": 720,
+      "height": 460
+    },
+    {
+      "file": "v75-ax-release20-a-pin-preview-focus.png",
+      "bytes": 42654,
+      "sha256": "ded269d376120943e29c551bb4185bb41f7abdb576a12b19cddd5de4028ff5ff",
+      "width": 720,
+      "height": 460
+    }
+  ],
+  "preservedLogs": 26,
+  "releaseAssets": "release20-assets.json",
+  "automaticUpdatesEnabled": false,
+  "publicationPending": true,
+  "scope": "Current unsigned x64/ARM64 packages; actual extracted x64 app in owned profiles only. No installer execution/installation/signing, real clipboard/cursor/global input, real user files/accounts or physical ARM64 runtime. Full M12 application behavior retains explicit source equivalence; version/notice metadata changes are separately pinned."
+}

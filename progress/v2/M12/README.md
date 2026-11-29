@@ -1,5 +1,16 @@
 # M12 — v2 complete
 
+## Post-M12 Windows release
+
+The user authorized publishing the first Windows v2 release. Version 2.0.0 is
+built and locally verified for unsigned x64/ARM64 MSI and Setup EXE installers;
+publication and the landing switch are pending at this checkpoint. See the
+[release audit](release20-audit.md), [readiness](release20-readiness.json),
+[installer hashes](release20-assets.json) and [original logs](release20-quality-logs.json).
+Existing physical-platform, installer/signing and motion limits remain.
+
+## M12 publication checkpoint
+
 M12 is published from milestone commit `45feb3b` on main; application commit
 `a78d90c` remains unchanged. The [live proof](m12-live-check.json) verifies all 13
 milestones Done, 76 exact public asset bodies, nested custom 404 and all

@@ -1,0 +1,30 @@
+Verified island, 1 combined scale: 720x460 RGBA.
+Verified notch, 1 combined scale: 720x460 RGBA.
+Verified island, 1.5 combined scale: 1080x690 RGBA.
+Verified notch, 1.5 combined scale: 1080x690 RGBA.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(/^v7[25]-[a-z0-9-]+$/.test(prefix))
+
+    at file:///D:/claude-upgrade-26/nabbit/scripts/verify-native-accessibility.mjs:11:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.2
+Exception: D:\claude-upgrade-26\nabbit\scripts\windows-island-input-smoke.ps1:32
+Line |
+  32 |  . tion Assert($value,[string]$message){if(-not $value){throw $message}}
+     |                                                         ~~~~~~~~~~~~~~
+     | Actual WebView2 driver failed

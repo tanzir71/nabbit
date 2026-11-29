@@ -2,6 +2,8 @@
 
 > **User override (2026-11-26):** Commit directly to `main`; do not create pull requests. Apply `main` wherever this handoff names `master` as the implementation branch, push target, Pages source branch or screenshot URL. Keep the per-task commits, milestone-only pushes and `[skip ci]` rules.
 
+> **User release override (2026-11-29):** After M12, prepare and publish the first Windows v2 release and switch all three landing CTAs to **Download for Windows**. Release/tag creation is authorized for this publication; the earlier prohibitions on releases/tags no longer apply to it. Keep direct-to-main commits, `[skip ci]`, local unsigned builds and no repository workflow invocation. Only publish the landing download state after the public release and installer assets are verified.
+
 > **What this document is.** A delta on top of `NABBIT_HANDOFF.md` (v0.1, built and accepted on 2026-07-10, see `PROGRESS.md`). v0.1 stays as the reference for the clipboard watcher, the yt-dlp/ffmpeg engine, retention, packaging and the acceptance scripts. **Do not rebuild v0.1. Extend it.** v2 turns Nabbit from a tray popover into a Windows "Dynamic Island" with tray and widget modes, adds Tack-synced notes, and upgrades the downloader UX.
 >
 > **Working rules in one line:** make the repo public and publish the landing on GitHub Pages first (Phase P), commit every task, push to `origin/master` at each of the 13 milestones (§0.1), automated tests only with nothing that needs the user (§0.2), and never trigger the repo's GitHub Actions workflows (`[skip ci]` on every commit, no tags, no PRs, no workflow dispatch). The only Actions runs allowed are GitHub's own Pages deployments (§10b.4).

@@ -1,0 +1,824 @@
+{
+  "recordedAtUtc": "2026-11-29T08:39:48.371616+00:00",
+  "passed": true,
+  "target": "x86_64-pc-windows-msvc",
+  "machine": 34404,
+  "inputs": "progress/v2/M12/release20-build-inputs-b.json",
+  "artifacts": {
+    "app": {
+      "path": "src-tauri/target/release/nabbit.exe",
+      "bytes": 44162048,
+      "sha256": "efc3b3a83d88ea14255dbe3d829283c260848f4f1becedac173b65d133c919e8"
+    },
+    "msi": {
+      "path": "src-tauri/target/release/bundle/msi/Nabbit_2.0.0_x64_en-US.msi",
+      "bytes": 147001344,
+      "sha256": "746cf7d91040e41b68ce91c15ced6da2f9b85c3f3fd6f5540f1f0258aa714253"
+    },
+    "nsis": {
+      "path": "src-tauri/target/release/bundle/nsis/Nabbit_2.0.0_x64-setup.exe",
+      "bytes": 112640082,
+      "sha256": "2be2cb0c9b3f83c0438501cf33d3b347033de38c200c456e7339aba2c4839e74"
+    },
+    "nsis_script": {
+      "path": "src-tauri/target/release/nsis/x64/installer.nsi",
+      "bytes": 35714,
+      "sha256": "c2e860fa183d909cf3cb312aeb594cbbf187b3b64cf972ac64d025a77e6e3e92"
+    }
+  },
+  "payloads": [
+    {
+      "name": "nabbit.exe",
+      "source": "src-tauri/target/release/nabbit.exe",
+      "sourceSha256": "efc3b3a83d88ea14255dbe3d829283c260848f4f1becedac173b65d133c919e8",
+      "msiSha256": "4004374b7c6bf111b4797a80d2c1c665f1c7af616a330232fe4a5d6e16b22431",
+      "nsisSha256": "6e4793149cebe5e9898a71ec291a491a9df2cfac8c85054873614a6cebb254fe",
+      "bytes": 44162048,
+      "msiFileId": "Path",
+      "nsisPath": "nabbit.exe",
+      "machine": 34404
+    },
+    {
+      "name": "yt-dlp.exe",
+      "source": "src-tauri/binaries/yt-dlp-x86_64-pc-windows-msvc.exe",
+      "sourceSha256": "622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c",
+      "msiSha256": "622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c",
+      "nsisSha256": "622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c",
+      "bytes": 23627865,
+      "msiFileId": "Bin_yt_dlp.exe",
+      "nsisPath": "yt-dlp.exe",
+      "machine": 34404
+    },
+    {
+      "name": "ffmpeg.exe",
+      "source": "src-tauri/binaries/ffmpeg-x86_64-pc-windows-msvc.exe",
+      "sourceSha256": "25c833bc58179d1086584a8e88fdff261cde6d4a321fdb00ab5306d75dd445c4",
+      "msiSha256": "25c833bc58179d1086584a8e88fdff261cde6d4a321fdb00ab5306d75dd445c4",
+      "nsisSha256": "25c833bc58179d1086584a8e88fdff261cde6d4a321fdb00ab5306d75dd445c4",
+      "bytes": 172603392,
+      "msiFileId": "Bin_ffmpeg.exe",
+      "nsisPath": "ffmpeg.exe",
+      "machine": 34404
+    },
+    {
+      "name": "deno.exe",
+      "source": "src-tauri/binaries/deno-x86_64-pc-windows-msvc.exe",
+      "sourceSha256": "924397800533d3eb0ed0c889b20ad70e18b970d93acd8135bc043f425e528266",
+      "msiSha256": "924397800533d3eb0ed0c889b20ad70e18b970d93acd8135bc043f425e528266",
+      "nsisSha256": "924397800533d3eb0ed0c889b20ad70e18b970d93acd8135bc043f425e528266",
+      "bytes": 98081568,
+      "msiFileId": "Bin_deno.exe",
+      "nsisPath": "deno.exe",
+      "machine": 34404
+    },
+    {
+      "name": "privacy.md",
+      "source": "PRIVACY.md",
+      "sourceSha256": "33ec3fdb054b73b3f87495f0f6fc947530ff215f7bd7097e77062a365021ed78",
+      "msiSha256": "33ec3fdb054b73b3f87495f0f6fc947530ff215f7bd7097e77062a365021ed78",
+      "nsisSha256": "33ec3fdb054b73b3f87495f0f6fc947530ff215f7bd7097e77062a365021ed78",
+      "bytes": 13128,
+      "msiFileId": "PathFile_I4216d365f2274518b6ca3e43ba4b0e5a",
+      "nsisPath": "_up_/PRIVACY.md",
+      "machine": null
+    },
+    {
+      "name": "ofl.txt",
+      "source": "src/assets/fonts/OFL.txt",
+      "sourceSha256": "021caa749f89fecd7c2e40a50499de29e84d2bc19251659b47d499c2fbfffc17",
+      "msiSha256": "021caa749f89fecd7c2e40a50499de29e84d2bc19251659b47d499c2fbfffc17",
+      "nsisSha256": "021caa749f89fecd7c2e40a50499de29e84d2bc19251659b47d499c2fbfffc17",
+      "bytes": 4384,
+      "msiFileId": "PathFile_Icd05853375544d3cbd12d1ae76bb1412",
+      "nsisPath": "_up_/src/assets/fonts/OFL.txt",
+      "machine": null
+    },
+    {
+      "name": "aarch64-pc-windows-msvc-license.txt",
+      "source": "third-party/ffmpeg/aarch64-pc-windows-msvc-LICENSE.txt",
+      "sourceSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "msiSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "nsisSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "bytes": 35147,
+      "msiFileId": "PathFile_I8aae09b5404146fd898738090eb262f7",
+      "nsisPath": "_up_/third-party/ffmpeg/aarch64-pc-windows-msvc-LICENSE.txt",
+      "machine": null
+    },
+    {
+      "name": "builds.json",
+      "source": "third-party/ffmpeg/builds.json",
+      "sourceSha256": "dbfe03e76b874efd5d6a9b4fa47d98df314ffd0a115a65f9fc9c7f40ad61a2f1",
+      "msiSha256": "dbfe03e76b874efd5d6a9b4fa47d98df314ffd0a115a65f9fc9c7f40ad61a2f1",
+      "nsisSha256": "dbfe03e76b874efd5d6a9b4fa47d98df314ffd0a115a65f9fc9c7f40ad61a2f1",
+      "bytes": 4570,
+      "msiFileId": "PathFile_Ib6a903177d6c40e08c5301d31ab3d420",
+      "nsisPath": "_up_/third-party/ffmpeg/builds.json",
+      "machine": null
+    },
+    {
+      "name": "source-offer.txt",
+      "source": "third-party/ffmpeg/SOURCE-OFFER.txt",
+      "sourceSha256": "a2812fd7bccb08e2659c90aa619da7505ef293bf500e3b350ae1719dc2dd3c4c",
+      "msiSha256": "a2812fd7bccb08e2659c90aa619da7505ef293bf500e3b350ae1719dc2dd3c4c",
+      "nsisSha256": "a2812fd7bccb08e2659c90aa619da7505ef293bf500e3b350ae1719dc2dd3c4c",
+      "bytes": 1957,
+      "msiFileId": "PathFile_Ia74053f6e25e4698937349a9137fa7af",
+      "nsisPath": "_up_/third-party/ffmpeg/SOURCE-OFFER.txt",
+      "machine": null
+    },
+    {
+      "name": "x86_64-pc-windows-msvc-license.txt",
+      "source": "third-party/ffmpeg/x86_64-pc-windows-msvc-LICENSE.txt",
+      "sourceSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "msiSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "nsisSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "bytes": 35147,
+      "msiFileId": "PathFile_Ife9d8ee37f8a40ecbb769653cc172603",
+      "nsisPath": "_up_/third-party/ffmpeg/x86_64-pc-windows-msvc-LICENSE.txt",
+      "machine": null
+    },
+    {
+      "name": "notices.json",
+      "source": "third-party/notices.json",
+      "sourceSha256": "dcf2a252ff2d9ae182a3611abac170b3f83b873e7d6dcd831d42f0159340b3de",
+      "msiSha256": "dcf2a252ff2d9ae182a3611abac170b3f83b873e7d6dcd831d42f0159340b3de",
+      "nsisSha256": "dcf2a252ff2d9ae182a3611abac170b3f83b873e7d6dcd831d42f0159340b3de",
+      "bytes": 7711757,
+      "msiFileId": "PathFile_Ie23d0539c7ff464193eeb53cda9c3438",
+      "nsisPath": "_up_/third-party/notices.json",
+      "machine": null
+    }
+  ],
+  "msiTemplate": "x64;0",
+  "msiTables": {
+    "Property": [
+      {
+        "Property": "UpgradeCode",
+        "Value": "{41320760-2E43-5751-8AAF-103C14F4E211}"
+      },
+      {
+        "Property": "WIXUI_EXITDIALOGOPTIONALCHECKBOX",
+        "Value": "1"
+      },
+      {
+        "Property": "WIXUI_INSTALLDIR",
+        "Value": "INSTALLDIR"
+      },
+      {
+        "Property": "WixUIRMOption",
+        "Value": "UseRM"
+      },
+      {
+        "Property": "ALLUSERS",
+        "Value": "1"
+      },
+      {
+        "Property": "ARPNOMODIFY",
+        "Value": "1"
+      },
+      {
+        "Property": "ARPNOREPAIR",
+        "Value": "yes"
+      },
+      {
+        "Property": "REINSTALLMODE",
+        "Value": "amus"
+      },
+      {
+        "Property": "ARPPRODUCTICON",
+        "Value": "ProductIcon"
+      },
+      {
+        "Property": "WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT",
+        "Value": "Launch Nabbit"
+      },
+      {
+        "Property": "Manufacturer",
+        "Value": "nabbit"
+      },
+      {
+        "Property": "ProductCode",
+        "Value": "{F6054D91-8D4F-4A24-ABAE-55BF5F842726}"
+      },
+      {
+        "Property": "ProductLanguage",
+        "Value": "1033"
+      },
+      {
+        "Property": "ProductName",
+        "Value": "Nabbit"
+      },
+      {
+        "Property": "ProductVersion",
+        "Value": "2.0.0"
+      },
+      {
+        "Property": "DefaultUIFont",
+        "Value": "WixUI_Font_Normal"
+      },
+      {
+        "Property": "WixUI_Mode",
+        "Value": "InstallDir"
+      },
+      {
+        "Property": "ErrorDialog",
+        "Value": "ErrorDlg"
+      },
+      {
+        "Property": "SecureCustomProperties",
+        "Value": "ARPNOREPAIR;AUTOLAUNCHAPP;DESKTOPSHORTCUTEXISTS;LAUNCHAPPARGS;WIX_UPGRADE_DETECTED"
+      }
+    ],
+    "File": [
+      {
+        "File": "Path",
+        "Component_": "Path",
+        "FileName": "nabbit.exe",
+        "FileSize": "44162048"
+      },
+      {
+        "File": "Bin_yt_dlp.exe",
+        "Component_": "yt_dlp.exe",
+        "FileName": "yt-dlp.exe",
+        "FileSize": "23627865"
+      },
+      {
+        "File": "Bin_ffmpeg.exe",
+        "Component_": "ffmpeg.exe",
+        "FileName": "ffmpeg.exe",
+        "FileSize": "172603392"
+      },
+      {
+        "File": "Bin_deno.exe",
+        "Component_": "deno.exe",
+        "FileName": "deno.exe",
+        "FileSize": "98081568"
+      },
+      {
+        "File": "PathFile_I16f59c32dfc9471482037ae2a7bf7f7c",
+        "Component_": "I16f59c32dfc9471482037ae2a7bf7f7c",
+        "FileName": "3wfrjxjl.dll|nabbit_lib.dll",
+        "FileSize": "1540096"
+      },
+      {
+        "File": "PathFile_I4216d365f2274518b6ca3e43ba4b0e5a",
+        "Component_": "I4216d365f2274518b6ca3e43ba4b0e5a",
+        "FileName": "PRIVACY.md",
+        "FileSize": "13128"
+      },
+      {
+        "File": "PathFile_Icd05853375544d3cbd12d1ae76bb1412",
+        "Component_": "Icd05853375544d3cbd12d1ae76bb1412",
+        "FileName": "OFL.txt",
+        "FileSize": "4384"
+      },
+      {
+        "File": "PathFile_Ie23d0539c7ff464193eeb53cda9c3438",
+        "Component_": "Ie23d0539c7ff464193eeb53cda9c3438",
+        "FileName": "tiutxl-0.jso|notices.json",
+        "FileSize": "7711757"
+      },
+      {
+        "File": "PathFile_I8aae09b5404146fd898738090eb262f7",
+        "Component_": "I8aae09b5404146fd898738090eb262f7",
+        "FileName": "l3wxroqw.txt|aarch64-pc-windows-msvc-LICENSE.txt",
+        "FileSize": "35147"
+      },
+      {
+        "File": "PathFile_Ib6a903177d6c40e08c5301d31ab3d420",
+        "Component_": "Ib6a903177d6c40e08c5301d31ab3d420",
+        "FileName": "i6hesfns.jso|builds.json",
+        "FileSize": "4570"
+      },
+      {
+        "File": "PathFile_Ia74053f6e25e4698937349a9137fa7af",
+        "Component_": "Ia74053f6e25e4698937349a9137fa7af",
+        "FileName": "ydiz64rn.txt|SOURCE-OFFER.txt",
+        "FileSize": "1957"
+      },
+      {
+        "File": "PathFile_Ife9d8ee37f8a40ecbb769653cc172603",
+        "Component_": "Ife9d8ee37f8a40ecbb769653cc172603",
+        "FileName": "cnfgk0sv.txt|x86_64-pc-windows-msvc-LICENSE.txt",
+        "FileSize": "35147"
+      }
+    ],
+    "Registry": [
+      {
+        "Registry": "reg662969A19BFDE6932BF4F9C512E10278",
+        "Root": "1",
+        "Key": "Software\\nabbit\\Nabbit",
+        "Name": "Desktop Shortcut",
+        "Value": "#1",
+        "Component_": "ApplicationShortcutDesktop"
+      },
+      {
+        "Registry": "reg023304351FED770A5CD761D0EB219747",
+        "Root": "1",
+        "Key": "Software\\nabbit\\Nabbit",
+        "Name": "InstallDir",
+        "Value": "[INSTALLDIR]",
+        "Component_": "RegistryEntries"
+      },
+      {
+        "Registry": "regA0F34C6112E1D9C97DCF8D2AE8E0DD9C",
+        "Root": "1",
+        "Key": "Software\\nabbit\\Nabbit",
+        "Name": "Uninstaller Shortcut",
+        "Value": "#1",
+        "Component_": "CMP_UninstallShortcut"
+      },
+      {
+        "Registry": "reg0A0A0610862EE477C22509A1E065CA55",
+        "Root": "1",
+        "Key": "Software\\nabbit\\Nabbit",
+        "Name": "Start Menu Shortcut",
+        "Value": "#1",
+        "Component_": "ApplicationShortcut"
+      },
+      {
+        "Registry": "reg7032081E2396A4270EB4A08F13B24B17",
+        "Root": "1",
+        "Key": "Software\\Nabbit\\Installer",
+        "Name": "ContextCleanup",
+        "Value": "#1",
+        "Component_": "NabbitContextCleanup"
+      },
+      {
+        "Registry": "reg1E541DB46276456938C5C8A7393A27B0",
+        "Root": "2",
+        "Key": "Software\\Classes\\nabbit",
+        "Name": "URL Protocol",
+        "Value": "",
+        "Component_": "RegistryEntries"
+      },
+      {
+        "Registry": "regFFFCAE1CFA374262C016EA3F4ABF172F",
+        "Root": "2",
+        "Key": "Software\\Classes\\nabbit",
+        "Name": "",
+        "Value": "URL: protocol",
+        "Component_": "RegistryEntries"
+      },
+      {
+        "Registry": "reg85889B15E3A30E871A25FD0B4FF2A1E6",
+        "Root": "2",
+        "Key": "Software\\Classes\\nabbit\\DefaultIcon",
+        "Name": "",
+        "Value": "\"[!Path]\",0",
+        "Component_": "RegistryEntries"
+      },
+      {
+        "Registry": "reg5E345439DA90C44E518C23A88005C673",
+        "Root": "2",
+        "Key": "Software\\Classes\\nabbit\\shell\\open\\command",
+        "Name": "",
+        "Value": "\"[!Path]\" \"%1\"",
+        "Component_": "RegistryEntries"
+      }
+    ],
+    "CustomAction": [
+      {
+        "Action": "LaunchApplication",
+        "Type": "210",
+        "Source": "Path",
+        "Target": "[LAUNCHAPPARGS]"
+      },
+      {
+        "Action": "WixUIValidatePath",
+        "Type": "65",
+        "Source": "WixUIWixca",
+        "Target": "ValidatePath"
+      },
+      {
+        "Action": "WixUIPrintEula",
+        "Type": "65",
+        "Source": "WixUIWixca",
+        "Target": "PrintEula"
+      },
+      {
+        "Action": "SetARPNOMODIFY",
+        "Type": "51",
+        "Source": "ARPNOMODIFY",
+        "Target": "1"
+      },
+      {
+        "Action": "DownloadAndInvokeBootstrapper",
+        "Type": "1058",
+        "Source": "INSTALLDIR",
+        "Target": "powershell.exe -NoProfile -windowstyle hidden try [\\{] [\\[]Net.ServicePointManager[\\]]::SecurityProtocol = [\\[]Net.SecurityProtocolType[\\]]::Tls12 [\\}] catch [\\{][\\}]; Invoke-WebRequest -Uri \"https://go.microsoft.com/fwlink/p/?LinkId=2124703\" -OutFile \"$env:TEMP\\MicrosoftEdgeWebview2Setup.exe\" ; Start-Process -FilePath \"$env:TEMP\\MicrosoftEdgeWebview2Setup.exe\" -ArgumentList ('/silent', '/install') -Wait"
+      },
+      {
+        "Action": "SetARPINSTALLLOCATION",
+        "Type": "51",
+        "Source": "ARPINSTALLLOCATION",
+        "Target": "[INSTALLDIR]"
+      },
+      {
+        "Action": "NabbitRemoveUserContext",
+        "Type": "18",
+        "Source": "Path",
+        "Target": "--unregister-context"
+      }
+    ],
+    "InstallExecuteSequence": [
+      {
+        "Action": "AppSearch",
+        "Condition": "",
+        "Sequence": "50"
+      },
+      {
+        "Action": "CostInitialize",
+        "Condition": "",
+        "Sequence": "800"
+      },
+      {
+        "Action": "FileCost",
+        "Condition": "",
+        "Sequence": "900"
+      },
+      {
+        "Action": "CostFinalize",
+        "Condition": "",
+        "Sequence": "1000"
+      },
+      {
+        "Action": "InstallValidate",
+        "Condition": "",
+        "Sequence": "1400"
+      },
+      {
+        "Action": "InstallInitialize",
+        "Condition": "",
+        "Sequence": "1500"
+      },
+      {
+        "Action": "InstallFiles",
+        "Condition": "",
+        "Sequence": "4000"
+      },
+      {
+        "Action": "InstallFinalize",
+        "Condition": "",
+        "Sequence": "6600"
+      },
+      {
+        "Action": "CreateShortcuts",
+        "Condition": "",
+        "Sequence": "4500"
+      },
+      {
+        "Action": "PublishFeatures",
+        "Condition": "",
+        "Sequence": "6300"
+      },
+      {
+        "Action": "PublishProduct",
+        "Condition": "",
+        "Sequence": "6400"
+      },
+      {
+        "Action": "LaunchApplication",
+        "Condition": "AUTOLAUNCHAPP AND NOT Installed",
+        "Sequence": "6601"
+      },
+      {
+        "Action": "SetARPNOMODIFY",
+        "Condition": "",
+        "Sequence": "1401"
+      },
+      {
+        "Action": "DownloadAndInvokeBootstrapper",
+        "Condition": "NOT(REMOVE OR INSTALLED_WEBVIEW2_VERSION)",
+        "Sequence": "6599"
+      },
+      {
+        "Action": "SetARPINSTALLLOCATION",
+        "Condition": "",
+        "Sequence": "1001"
+      },
+      {
+        "Action": "NabbitRemoveUserContext",
+        "Condition": "Installed AND REMOVE=\"ALL\" AND NOT UPGRADINGPRODUCTCODE",
+        "Sequence": "3499"
+      },
+      {
+        "Action": "FindRelatedProducts",
+        "Condition": "",
+        "Sequence": "25"
+      },
+      {
+        "Action": "ValidateProductID",
+        "Condition": "",
+        "Sequence": "700"
+      },
+      {
+        "Action": "MigrateFeatureStates",
+        "Condition": "",
+        "Sequence": "1200"
+      },
+      {
+        "Action": "ProcessComponents",
+        "Condition": "",
+        "Sequence": "1600"
+      },
+      {
+        "Action": "UnpublishFeatures",
+        "Condition": "",
+        "Sequence": "1800"
+      },
+      {
+        "Action": "RemoveRegistryValues",
+        "Condition": "",
+        "Sequence": "2600"
+      },
+      {
+        "Action": "RemoveShortcuts",
+        "Condition": "Installed AND NOT UPGRADINGPRODUCTCODE",
+        "Sequence": "3200"
+      },
+      {
+        "Action": "RemoveFiles",
+        "Condition": "",
+        "Sequence": "3500"
+      },
+      {
+        "Action": "RemoveFolders",
+        "Condition": "",
+        "Sequence": "3600"
+      },
+      {
+        "Action": "CreateFolders",
+        "Condition": "",
+        "Sequence": "3700"
+      },
+      {
+        "Action": "WriteRegistryValues",
+        "Condition": "",
+        "Sequence": "5000"
+      },
+      {
+        "Action": "RegisterUser",
+        "Condition": "",
+        "Sequence": "6000"
+      },
+      {
+        "Action": "RegisterProduct",
+        "Condition": "",
+        "Sequence": "6100"
+      },
+      {
+        "Action": "RemoveExistingProducts",
+        "Condition": "",
+        "Sequence": "1501"
+      }
+    ],
+    "Component": [
+      {
+        "Component": "Path",
+        "Directory_": "INSTALLDIR",
+        "Attributes": "256"
+      },
+      {
+        "Component": "ApplicationShortcutDesktop",
+        "Directory_": "DesktopFolder",
+        "Attributes": "260"
+      },
+      {
+        "Component": "RegistryEntries",
+        "Directory_": "INSTALLDIR",
+        "Attributes": "260"
+      },
+      {
+        "Component": "yt_dlp.exe",
+        "Directory_": "INSTALLDIR",
+        "Attributes": "256"
+      },
+      {
+        "Component": "ffmpeg.exe",
+        "Directory_": "INSTALLDIR",
+        "Attributes": "256"
+      },
+      {
+        "Component": "deno.exe",
+        "Directory_": "INSTALLDIR",
+        "Attributes": "256"
+      },
+      {
+        "Component": "I16f59c32dfc9471482037ae2a7bf7f7c",
+        "Directory_": "INSTALLDIR",
+        "Attributes": "256"
+      },
+      {
+        "Component": "I4216d365f2274518b6ca3e43ba4b0e5a",
+        "Directory_": "Id780fac79a1845faaa73e4b43353cc9b",
+        "Attributes": "256"
+      },
+      {
+        "Component": "Icd05853375544d3cbd12d1ae76bb1412",
+        "Directory_": "I2c82b3d3848a44ceb6132586e6925f7b",
+        "Attributes": "256"
+      },
+      {
+        "Component": "Ie23d0539c7ff464193eeb53cda9c3438",
+        "Directory_": "Iaa24e64d3cea4e9ebb4be769b20833d8",
+        "Attributes": "256"
+      },
+      {
+        "Component": "I8aae09b5404146fd898738090eb262f7",
+        "Directory_": "I62a1fc8fc20c4c08a38fde9a004ad518",
+        "Attributes": "256"
+      },
+      {
+        "Component": "Ib6a903177d6c40e08c5301d31ab3d420",
+        "Directory_": "I62a1fc8fc20c4c08a38fde9a004ad518",
+        "Attributes": "256"
+      },
+      {
+        "Component": "Ia74053f6e25e4698937349a9137fa7af",
+        "Directory_": "I62a1fc8fc20c4c08a38fde9a004ad518",
+        "Attributes": "256"
+      },
+      {
+        "Component": "Ife9d8ee37f8a40ecbb769653cc172603",
+        "Directory_": "I62a1fc8fc20c4c08a38fde9a004ad518",
+        "Attributes": "256"
+      },
+      {
+        "Component": "CMP_UninstallShortcut",
+        "Directory_": "INSTALLDIR",
+        "Attributes": "260"
+      },
+      {
+        "Component": "ApplicationShortcut",
+        "Directory_": "ApplicationProgramsFolder",
+        "Attributes": "260"
+      },
+      {
+        "Component": "NabbitContextCleanup",
+        "Directory_": "TARGETDIR",
+        "Attributes": "260"
+      }
+    ]
+  },
+  "appVariantNormalization": {
+    "byteOffset": 37148589,
+    "bytesReplaced": 3,
+    "msiTag": "MSI",
+    "nsisTag": "NSS",
+    "finalBuildOutputTag": "UNK",
+    "normalizedTag": "UNK",
+    "normalizedSha256": "efc3b3a83d88ea14255dbe3d829283c260848f4f1becedac173b65d133c919e8",
+    "allOtherBytesIdentical": true
+  },
+  "matchesV73UnpatchedRuntime": false,
+  "verifierSha256": "c3e38224a468b77d7b511843fcdaff1e3c15f98a39b72fafb5aaf104b62d825b",
+  "deepLink": {
+    "scheme": "nabbit",
+    "msiRegistry": [
+      {
+        "Registry": "reg662969A19BFDE6932BF4F9C512E10278",
+        "Root": "1",
+        "Key": "Software\\nabbit\\Nabbit",
+        "Name": "Desktop Shortcut",
+        "Value": "#1",
+        "Component_": "ApplicationShortcutDesktop"
+      },
+      {
+        "Registry": "reg023304351FED770A5CD761D0EB219747",
+        "Root": "1",
+        "Key": "Software\\nabbit\\Nabbit",
+        "Name": "InstallDir",
+        "Value": "[INSTALLDIR]",
+        "Component_": "RegistryEntries"
+      },
+      {
+        "Registry": "regA0F34C6112E1D9C97DCF8D2AE8E0DD9C",
+        "Root": "1",
+        "Key": "Software\\nabbit\\Nabbit",
+        "Name": "Uninstaller Shortcut",
+        "Value": "#1",
+        "Component_": "CMP_UninstallShortcut"
+      },
+      {
+        "Registry": "reg0A0A0610862EE477C22509A1E065CA55",
+        "Root": "1",
+        "Key": "Software\\nabbit\\Nabbit",
+        "Name": "Start Menu Shortcut",
+        "Value": "#1",
+        "Component_": "ApplicationShortcut"
+      },
+      {
+        "Registry": "reg7032081E2396A4270EB4A08F13B24B17",
+        "Root": "1",
+        "Key": "Software\\Nabbit\\Installer",
+        "Name": "ContextCleanup",
+        "Value": "#1",
+        "Component_": "NabbitContextCleanup"
+      },
+      {
+        "Registry": "reg1E541DB46276456938C5C8A7393A27B0",
+        "Root": "2",
+        "Key": "Software\\Classes\\nabbit",
+        "Name": "URL Protocol",
+        "Value": "",
+        "Component_": "RegistryEntries"
+      },
+      {
+        "Registry": "regFFFCAE1CFA374262C016EA3F4ABF172F",
+        "Root": "2",
+        "Key": "Software\\Classes\\nabbit",
+        "Name": "",
+        "Value": "URL: protocol",
+        "Component_": "RegistryEntries"
+      },
+      {
+        "Registry": "reg85889B15E3A30E871A25FD0B4FF2A1E6",
+        "Root": "2",
+        "Key": "Software\\Classes\\nabbit\\DefaultIcon",
+        "Name": "",
+        "Value": "\"[!Path]\",0",
+        "Component_": "RegistryEntries"
+      },
+      {
+        "Registry": "reg5E345439DA90C44E518C23A88005C673",
+        "Root": "2",
+        "Key": "Software\\Classes\\nabbit\\shell\\open\\command",
+        "Name": "",
+        "Value": "\"[!Path]\" \"%1\"",
+        "Component_": "RegistryEntries"
+      }
+    ],
+    "nsisCompiledSourceVerified": true,
+    "nsisCommand": "WriteRegStr SHCTX \"Software\\Classes\\nabbit\\shell\\open\\command\" \"\" \"$\\\"$INSTDIR\\${MAINBINARYNAME}.exe$\\\" $\\\"%1$\\\"\""
+  },
+  "cleanup": {
+    "action": [
+      {
+        "Action": "NabbitRemoveUserContext",
+        "Type": "18",
+        "Source": "Path",
+        "Target": "--unregister-context"
+      }
+    ],
+    "sequence": [
+      {
+        "Action": "NabbitRemoveUserContext",
+        "Condition": "Installed AND REMOVE=\"ALL\" AND NOT UPGRADINGPRODUCTCODE",
+        "Sequence": "3499"
+      }
+    ],
+    "removeFilesSequence": {
+      "Action": "RemoveFiles",
+      "Condition": "",
+      "Sequence": "3500"
+    }
+  },
+  "signatures": [
+    {
+      "status": "NotSigned",
+      "signerCertificatePresent": false,
+      "path": "D:\\claude-upgrade-26\\nabbit\\src-tauri\\target\\release\\nabbit.exe"
+    },
+    {
+      "status": "NotSigned",
+      "signerCertificatePresent": false,
+      "path": "D:\\claude-upgrade-26\\nabbit\\src-tauri\\target\\release\\bundle\\msi\\Nabbit_2.0.0_x64_en-US.msi"
+    },
+    {
+      "status": "NotSigned",
+      "signerCertificatePresent": false,
+      "path": "D:\\claude-upgrade-26\\nabbit\\src-tauri\\target\\release\\bundle\\nsis\\Nabbit_2.0.0_x64-setup.exe"
+    },
+    {
+      "status": "NotSigned",
+      "signerCertificatePresent": false,
+      "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-x64-release20-a-2bc28d55-bcdd-42e6-abed-3502f91769cf\\msi-payload\\File\\Path"
+    }
+  ],
+  "tools": {
+    "7zip": {
+      "path": "C:\\Program Files\\7-Zip\\7z.exe",
+      "sha256": "dc0493429fe28136fcb177a0e77c9875cbb3b0bff5f2f8eeba4df302e98cef76"
+    },
+    "dark": {
+      "path": "C:\\Users\\tanzir\\AppData\\Local\\tauri\\WixTools314\\dark.exe",
+      "sha256": "a5717db404e5b7cf10c40272d3a206bbe39a579fdb1dd378ba20a0c7419078e7"
+    }
+  },
+  "inspectionLogs": [
+    {
+      "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-x64-release20-a-2bc28d55-bcdd-42e6-abed-3502f91769cf\\dark.log",
+      "sha256": "290bd5f415f9d3fabe44eaa433f8ff103cde26bbbdafbf13c4c4bfdc432f5501"
+    },
+    {
+      "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-x64-release20-a-2bc28d55-bcdd-42e6-abed-3502f91769cf\\7zip.log",
+      "sha256": "9a7f8305912d104c5796cdfed3923a290c03eecc9bcd61de52d76c35b72b6d09"
+    }
+  ],
+  "ownedInspectionDirectory": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-x64-release20-a-2bc28d55-bcdd-42e6-abed-3502f91769cf",
+  "installerOrPayloadExecuted": false,
+  "installationOrRegistrationPerformed": false,
+  "elevationRequested": false,
+  "scope": "Read-only Windows Installer database queries, WiX decompilation/cab extraction, 7-Zip NSIS extraction and Authenticode reads. No msiexec, installer, uninstaller, app or sidecar payload is executed."
+}

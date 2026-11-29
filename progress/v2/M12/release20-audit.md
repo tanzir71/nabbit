@@ -1,0 +1,59 @@
+# Windows release 2.0.0
+
+The user explicitly authorized the first Windows v2 release and the landing's
+Download for Windows switch after M12. The release/tag prohibition is overridden
+for this publication; direct main, skip-ci, local unsigned builds and no
+repository workflow invocation remain. The release tag is `2.0.0`, without a
+leading `v`, so it does not match the existing Release workflow's `v*` filter.
+
+Version metadata changes from 0.1.0 to 2.0.0 in npm, Cargo and Tauri. Exact parsed
+comparisons prove that dependencies, all 1,148 licence components/texts, engine
+pins and production Rust/React code are unchanged. Generated notice input hashes
+change with the versioned lockfiles. Snapshot A retained the prebuild frontend
+manifest; snapshot B pins the actual fresh build and the same 39 source/resource
+inputs and six sidecars. Historical M12 screenshots remain historical.
+
+[Readiness](release20-readiness.json), [frozen inputs](release20-build-inputs-b.json),
+[assets](release20-assets.json) and [lossless original logs](release20-quality-logs.json)
+identify the current candidate. Fresh gates pass 618 frontend tests, 444 serial
+Rust tests with eight existing opt-in ignores, fmt and strict default all-target
+Clippy. The interrupted initial Clippy run is retained; its session and all owned
+workers were absent before the unfinished check was resumed with a new log.
+
+Both x64 and ARM64 unsigned MSI and NSIS builds pass static inspection: 44 payload
+instances, eight unsigned-status reads, exact URI registration, cleanup and all
+configured resources. No installer or uninstaller was executed or installed.
+The current extracted x64 NSIS app reports ProductVersion 2.0.0 and SHA-256
+`6e4793149cebe5e9898a71ec291a491a9df2cfac8c85054873614a6cebb254fe`.
+
+The current app passes 14 Windows smoke cases, 17 native input cases, seven actual
+WebView accessibility/keyboard checks plus passive Windows UIA, and five tray
+lifecycle cases. An initial accessibility driver rejected the new report prefix
+before running its AX tests; its log and four native captures are retained. A new
+accepted prefix passes without an application, assertion or threshold change.
+Sixteen new PNGs, including that attempt, fully decode below 300,000 bytes.
+
+| Current release trial | Seconds | Raw CPU seconds | Rounded one-core CPU | Mean working set | Peak working set |
+|---|---:|---:|---:|---:|---:|
+| Cold A | 60.2240428 | 0 | 0.0% | 43,720,061.49 B | 43,765,760 B |
+| Warm A | 60.3357701 | 0.015625 | 0.0% | 44,515,328 B | 44,527,616 B |
+| Warm B | 60.2673974 | 0 | 0.0% | 44,571,279.36 B | 44,666,880 B |
+
+Raw samples are independently recomputed against the original native V0 mean
+45,171,533.344680846-byte and peak 45,436,518.4-byte limits. All pass. No working-set
+trimming, relaxed precision, new waiver or other-host performance claim is made.
+
+The upload copies and [SHA256SUMS](release20-SHA256SUMS.txt) are rehashed. The
+publication sequence is: exact-index default Gitleaks scan including archives;
+skip-ci code commit/push; draft release with all five assets; verify GitHub's
+uploaded digests; publish Latest; independently download/hash every public body;
+then switch and verify all three landing CTAs. No download state is published
+before the actual release exists.
+
+These are unsigned manual-update installers. Windows may show a publisher warning;
+automatic updater artifacts are intentionally disabled. Physical ARM64/Windows 10,
+installer execution/signing and the earlier M12 platform/motion/menu-pixel limits
+remain explicit in PROGRESS. No real clipboard/cursor/global input, user files,
+browser profile, hosted Tack/account, signing key or OS settings are used.
+
+Publication and the landing switch are pending at this code-preparation checkpoint.
