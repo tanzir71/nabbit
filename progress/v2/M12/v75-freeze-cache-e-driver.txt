@@ -1,0 +1,20 @@
+import datetime,hashlib,json,subprocess
+from pathlib import Path
+root=Path.cwd();folder=root/'progress/v2/M12';sha=lambda b:hashlib.sha256(b).hexdigest()
+assert subprocess.check_output(['git','rev-parse','HEAD']).decode().strip()=='1853e1454c4f31936f9fbbf30b579e08ce2b54ce'
+log=(root/'.tools/v75-rust-tests-d.log').read_bytes()
+assert b'444 passed; 0 failed; 8 ignored' in log
+assert (root/'.tools/v75-fmt-f.log').read_bytes()==b''
+assert 'Finished' in (root/'.tools/v75-clippy-f.log').read_text(encoding='utf-8-sig')
+d=json.loads((folder/'v75-build-inputs-d.json').read_text())
+paths=[r['path'] for r in d['applicationSources']]+['src-tauri/src/db/mod.rs']
+assert len(paths)==len(set(paths))==39
+d['applicationSources']=[]
+for name in paths:
+ raw=(root/name).read_bytes()
+ d['applicationSources'].append({'path':name,'workingSha256':sha(raw),'workingBytes':len(raw),'gitBlob':subprocess.check_output(['git','rev-parse','HEAD:'+name]).decode().strip()})
+for r in d['sidecars']:
+ raw=(root/r['path']).read_bytes();assert len(raw)==r['bytes'] and sha(raw)==r['sha256']
+d.update(recordedAtUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(),previousSnapshot='v75-build-inputs-d.json',purpose='Final unsigned package candidate after the V7.5 native idle-cache fix and unused SQLite cache reclamation. Five Rust files differ from the parent; frontend sources, dependency/sidecar pins and lockfiles are unchanged. PRIVACY.md is the updated bundled resource.',snapshotChange='Add database source to the complete frozen input set and release unused SQLite caches under a nonblocking lock only after all WebViews close. Full serial Rust gate D passes 444 tests with eight prior opt-in ignores. CPU precision, sampling and original native V0 memory limits are unchanged. Earlier D purpose text inherited the pre-fix description; its working hashes remain historical and authoritative for that earlier binary.')
+with (folder/'v75-build-inputs-e.json').open('x',encoding='utf-8',newline='\n') as f:json.dump(d,f,indent=2);f.write('\n')
+print('Frozen',len(paths),'source/resource inputs and',len(d['sidecars']),'sidecars after full current-source gates.')

@@ -1,0 +1,33 @@
+import datetime,hashlib,json,subprocess,tomllib
+from pathlib import Path
+root=Path.cwd(); folder=root/'progress/v2/M12';git=lambda *a:subprocess.check_output(['git',*a]);sha=lambda b:hashlib.sha256(b).hexdigest()
+baseline=git('rev-parse','c7cf668').decode().strip()
+changed=set(git('diff','--name-only',baseline,'HEAD','--','src-tauri/src/tools').decode().splitlines())
+assert changed=={'src-tauri/src/tools/files.rs','src-tauri/src/tools/mod.rs','src-tauri/src/tools/process.rs','src-tauri/src/tools/tests.rs'}
+guards={
+'src-tauri/src/tools/files.rs':['    crate::files::stability::name(path)?;\n'],
+'src-tauri/src/tools/process.rs':['    let _engines = crate::download::engine_lease::usage();\n'],
+'src-tauri/src/tools/mod.rs':['''        let sources = std::iter::once(&request.input)
+            .chain(&request.document_options.inputs)
+            .map(|path| crate::files::paths::facts(path))
+            .collect::<Result<Vec<_>>>()?;
+        let _sources = crate::files::stability::sources(&sources)?;
+''','        let _engines = crate::download::engine_lease::usage();\n']}
+rows=[]
+for name in git('ls-tree','-r','--name-only','HEAD','--','src-tauri/src/tools').decode().splitlines():
+ if name.endswith('/tests.rs'):continue
+ old=git('show',baseline+':'+name);current=(root/name).read_text(encoding='utf-8');plain=current
+ for addition in guards.get(name,[]):
+  assert plain.count(addition)==1;plain=plain.replace(addition,'',1)
+ assert plain.encode()==old,name
+ rows.append({'path':name,'baselineGitBlob':git('rev-parse',baseline+':'+name).decode().strip(),'currentGitBlob':git('rev-parse','HEAD:'+name).decode().strip(),'addedGuardBlocks':len(guards.get(name,[])),'allOtherSourceIdentical':True})
+assert not git('diff',baseline,'HEAD','--','scripts/engine-pins.json')
+def package_versions(raw):
+ return sorted((x['name'],x['version'],x.get('source',''),x.get('checksum','')) for x in tomllib.loads(raw.decode())['package'])
+assert package_versions(git('show',baseline+':src-tauri/Cargo.lock'))==package_versions((root/'src-tauri/Cargo.lock').read_bytes())
+checks=json.loads((root/'progress/v2/M10/v512-checks.json').read_text());assert checks['allRequiredChecksPassed'] and all(x['exitCode']==0 for x in checks['checks'])
+receipt=json.loads((root/'progress/v2/M10/v512-acceptance.json').read_text());assert receipt['checks']['sizeCases']==12 and receipt['checks']['quickMediaCases']==6
+native=json.loads((folder/'v75-native-registry-c-scene.json').read_text());assert native['passed'] and len(native['results']['jobs'])==26
+result={'recordedAtUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'passed':True,'historicalAcceptanceCommit':baseline,'historicalAcceptance':'progress/v2/M10/v512-acceptance.json','historicalSizeCases':12,'historicalQuickMediaCases':6,'allProductionToolSourcesEquivalentExceptExplicitSafetyGuards':rows,'enginePinsUnchanged':True,'allLockedPackageVersionsSourcesAndChecksumsUnchanged':True,'currentRegistryReport':'v75-native-registry-c-scene.json','currentRegistryReportSha256':sha((folder/'v75-native-registry-c-scene.json').read_bytes()),'currentDefaultPairs':24,'currentRealJobs':26,'guardValidation':'Current 443-test serial gate covers writer rejection/quiet-period and engine publication leases; fresh final-executable registry run exercises all defaults through the guards. Unchanged executor algorithms, presets, sidecar pins and dependency versions retain the earlier long size/codec/duration/metadata acceptance. This is source equivalence, not a claim of rerunning the twelve long media cases.'}
+with (folder/'v75-tool-parity-a.json').open('x',encoding='utf-8',newline='\n') as f:json.dump(result,f,indent=2);f.write('\n')
+print('Verified',len(rows),'production tool files; only the four reviewed safety guard additions differ from V5.12; all locked package versions/pins unchanged.')

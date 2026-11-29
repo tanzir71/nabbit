@@ -1,0 +1,952 @@
+{
+  "passed": false,
+  "failure": {
+    "message": "Capture must be stable\n+ actual - expected\n\n+ 'd0d5776e1494ec714d93af955224920852ffeff447f50b0f71d44c955e8d1bc1'\n- '77f5e87ed83c616bb4194d24093443c843b7aedb59f91e7d61e10ab45e7438ea'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Capture must be stable\n+ actual - expected\n\n+ 'd0d5776e1494ec714d93af955224920852ffeff447f50b0f71d44c955e8d1bc1'\n- '77f5e87ed83c616bb4194d24093443c843b7aedb59f91e7d61e10ab45e7438ea'\n\n    at capture (file:///D:/claude-upgrade-26/nabbit/scripts/capture-native-registry-acceptance.mjs:232:10)\n    at async file:///D:/claude-upgrade-26/nabbit/scripts/capture-native-registry-acceptance.mjs:450:9"
+  },
+  "checks": [
+    "The current executable matches the complete registry fixture; every file extension and clipboard image uses exactly the registry accepts contract.",
+    "All three quiet notification states suppress both primary and secondary drop tools; ordinary notification state restores accepted actions."
+  ],
+  "captures": [],
+  "results": {
+    "jobs": [],
+    "matrix": [
+      {
+        "ext": "pdf",
+        "tools": [
+          "merge-pdf",
+          "split-pdf",
+          "pdf-png"
+        ]
+      },
+      {
+        "ext": "jpg",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "strip-metadata",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "jpeg",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "strip-metadata",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "png",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "strip-metadata",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "webp",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "strip-metadata",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "avif",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "heic",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "heif",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "svg",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "txt",
+        "tools": [
+          "encode-qr"
+        ]
+      },
+      {
+        "ext": "mp4",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "mov",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "mkv",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "webm",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "avi",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "m4v",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "mp3",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "m4a",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "wav",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "aac",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "flac",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "ogg",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "opus",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "wma",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      }
+    ],
+    "catalog": [
+      {
+        "id": "merge-pdf",
+        "name": "Merge PDFs",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "pdf",
+          "merge",
+          "combine",
+          "pages"
+        ],
+        "accepts": {
+          "filetypes": [
+            "pdf"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "pdf"
+        ],
+        "form": []
+      },
+      {
+        "id": "split-pdf",
+        "name": "Split PDF",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "pdf",
+          "split",
+          "pages",
+          "ranges"
+        ],
+        "accepts": {
+          "filetypes": [
+            "pdf"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "split"
+        ],
+        "form": []
+      },
+      {
+        "id": "images-pdf",
+        "name": "Make PDF",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "image",
+          "photo",
+          "pdf",
+          "combine"
+        ],
+        "accepts": {
+          "filetypes": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "pdf"
+        ],
+        "form": []
+      },
+      {
+        "id": "pdf-png",
+        "name": "PDF to PNG",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "pdf",
+          "png",
+          "render",
+          "pages"
+        ],
+        "accepts": {
+          "filetypes": [
+            "pdf"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "png"
+        ],
+        "form": []
+      },
+      {
+        "id": "image-text",
+        "name": "Text from image",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "ocr",
+          "text",
+          "image",
+          "extract"
+        ],
+        "accepts": {
+          "filetypes": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "text"
+        ],
+        "form": []
+      },
+      {
+        "id": "decode-qr",
+        "name": "Read QR from image",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "qr",
+          "code",
+          "decode",
+          "image"
+        ],
+        "accepts": {
+          "filetypes": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "text"
+        ],
+        "form": []
+      },
+      {
+        "id": "encode-qr",
+        "name": "Text file to QR",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "qr",
+          "code",
+          "encode",
+          "text"
+        ],
+        "accepts": {
+          "filetypes": [
+            "txt"
+          ],
+          "text": true,
+          "link": true,
+          "image": false
+        },
+        "presets": [
+          "qr"
+        ],
+        "form": []
+      },
+      {
+        "id": "smaller-image",
+        "name": "Make smaller",
+        "category": "images",
+        "icon": "iconImage",
+        "keywords": [
+          "image",
+          "photo",
+          "resize",
+          "compress"
+        ],
+        "accepts": {
+          "filetypes": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "smaller"
+        ],
+        "form": []
+      },
+      {
+        "id": "to-mp4",
+        "name": "To MP4",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "video",
+          "convert",
+          "mov",
+          "mkv",
+          "h264"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "mp4"
+        ],
+        "form": []
+      },
+      {
+        "id": "fit-size",
+        "name": "Fit under a size",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "compress",
+          "shrink",
+          "discord",
+          "email",
+          "whatsapp",
+          "size",
+          "mb"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v",
+            "mp3",
+            "m4a",
+            "wav",
+            "aac",
+            "flac",
+            "ogg",
+            "opus",
+            "wma",
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "discord",
+          "email",
+          "outlook",
+          "whatsapp",
+          "custom-fit"
+        ],
+        "form": []
+      },
+      {
+        "id": "trim-video",
+        "name": "Trim video",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "cut",
+          "section",
+          "clip"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "trim"
+        ],
+        "form": []
+      },
+      {
+        "id": "extract-mp3",
+        "name": "Extract MP3",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "audio",
+          "sound",
+          "music",
+          "mp3"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v",
+            "mp3",
+            "m4a",
+            "wav",
+            "aac",
+            "flac",
+            "ogg",
+            "opus",
+            "wma"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "mp3"
+        ],
+        "form": []
+      },
+      {
+        "id": "extract-m4a",
+        "name": "Extract M4A",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "audio",
+          "sound",
+          "aac",
+          "m4a"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v",
+            "mp3",
+            "m4a",
+            "wav",
+            "aac",
+            "flac",
+            "ogg",
+            "opus",
+            "wma"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "m4a"
+        ],
+        "form": []
+      },
+      {
+        "id": "to-gif",
+        "name": "To GIF",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "animation",
+          "gif"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "gif"
+        ],
+        "form": []
+      },
+      {
+        "id": "animated-webp",
+        "name": "Animated WebP",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "animation",
+          "webp"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "animated-webp"
+        ],
+        "form": []
+      },
+      {
+        "id": "strip-metadata",
+        "name": "Remove location and camera data",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "privacy",
+          "gps",
+          "metadata",
+          "strip",
+          "location",
+          "camera"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v",
+            "mp3",
+            "m4a",
+            "wav",
+            "aac",
+            "flac",
+            "ogg",
+            "opus",
+            "wma",
+            "jpg",
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "strip"
+        ],
+        "form": []
+      },
+      {
+        "id": "to-jpg",
+        "name": "Convert images",
+        "category": "images",
+        "icon": "iconImage",
+        "keywords": [
+          "image",
+          "photo",
+          "convert",
+          "jpeg",
+          "png",
+          "webp"
+        ],
+        "accepts": {
+          "filetypes": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "jpg",
+          "png",
+          "webp",
+          "avif"
+        ],
+        "form": [
+          {
+            "key": "quality",
+            "label": "Quality",
+            "min": 1,
+            "max": 100,
+            "default": 85,
+            "advanced": true
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "discord",
+        "name": "Fit for Discord",
+        "maxMb": 20,
+        "quality": 85
+      },
+      {
+        "id": "email",
+        "name": "Fit for email",
+        "maxMb": 25,
+        "quality": 85
+      },
+      {
+        "id": "outlook",
+        "name": "Fit for Outlook",
+        "maxMb": 10,
+        "quality": 85
+      },
+      {
+        "id": "whatsapp",
+        "name": "Fit for WhatsApp",
+        "maxMb": 100,
+        "quality": 85
+      },
+      {
+        "id": "custom-fit",
+        "name": "Fit under a size",
+        "maxMb": 20,
+        "quality": 85
+      },
+      {
+        "id": "jpg",
+        "name": "To JPG",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "png",
+        "name": "To PNG",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "webp",
+        "name": "To WebP",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "avif",
+        "name": "To AVIF",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "mp4",
+        "name": "To MP4",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "trim",
+        "name": "Trimmed",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "mp3",
+        "name": "Extract audio",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "m4a",
+        "name": "Extract audio",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "gif",
+        "name": "To GIF",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "animated-webp",
+        "name": "Animated WebP",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "strip",
+        "name": "Metadata removed",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "smaller",
+        "name": "Make smaller",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "pdf",
+        "name": "Make PDF",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "split",
+        "name": "Split PDF",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "text",
+        "name": "Text",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "qr",
+        "name": "QR",
+        "maxMb": null,
+        "quality": 85
+      }
+    ]
+  },
+  "executableSha256": "c456783f9bd6b193bc22a5ce43e3fdb8a7ed452ab0f94df1218e7bd63a75a979",
+  "buildManifestSha256": "1ebc42e5c9605e5956987d11e1fcff6691efc82fd1f3a06e512982e7892ad5f3",
+  "scope": "Owned production executable, isolated profile, generated files, real tool executors and DOM-only input. No real clipboard, global input, user files, installed integrations, OS setting changes, Store, account or installer execution."
+}

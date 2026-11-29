@@ -1,6 +1,32 @@
 # Nabbit Privacy Statement
 
-Nabbit is local-first.
+Nabbit is local-first. It has no analytics, telemetry or Nabbit cloud service.
+Notes start in Local only mode; connecting a Tack server is optional.
+
+## Notes and optional Tack sync
+
+Local notes, checklists, bookmarks, revisions and sticky-window preferences are
+stored in the app's SQLite database. Local-only use needs no account and makes
+no Tack requests. Connecting explicitly checks the HTTPS Tack URL you enter,
+signs in to that server and selects a workspace. Uploading existing local notes
+is a separate choice. Once connected, note/bookmark edits and reminders sync to
+that workspace, with local mirrors, an outbox and conflict revisions retained
+for offline work. Clipboard history, Shelf, pins, file jobs, focus history and
+media/privacy activity are not uploaded to Tack.
+
+Only the filtered `tack_sid` session cookie and CSRF token are persisted in
+Windows Credential Manager, scoped to the server URL. Passwords are used for
+the sign-in request and are not stored; recovery codes are shown for confirmation
+and are not persisted. Copying a recovery code writes to the clipboard only
+after an explicit action. Secure-storage failure does not fall back to a text
+file or SQLite session. Signing out pauses sync and exports unsynced edits locally
+before clearing the session. After that export succeeds, the secure cookie/token
+is cleared even if the server cannot be reached. An export failure leaves sync
+paused so signing out can be retried without losing unsynced edits. Note content,
+revisions, unsynced exports and other SQLite data are not encrypted by Nabbit;
+the Windows account and disk protections govern access to those files.
+
+## Local activity and clipboard
 
 Battery status is read locally at startup and in response to Windows power notifications. Current charge, power source and charging state stay in memory; Nabbit stores no battery history and does not sync this data. Brief change notifications dismiss automatically, and unknown levels stay unknown. Reading status and registering notifications never change Windows power settings.
 
@@ -14,11 +40,11 @@ The Shelf stores local file paths and order in SQLite. Adding a file permits pre
 
 - Clipboard history is stored in a SQLite database in the operating system app-data directory.
 - Clipboard history stays on this device and is not synced or used for telemetry. With link auto-detection enabled, a web URL found in accepted clipboard text is staged and sent to yt-dlp to fetch metadata from the site. Excluded apps, protected clipboard formats and enabled sensitive-text filters are checked first. Pause or disable link detection to stop these automatic metadata requests.
-- Nabbit does not include analytics in v1.
 - Clipboard links, dropped links, browser deep links and pasted links can fetch metadata without downloading media. Downloads require an explicit action, including Ctrl+Alt+D, which reads the current clipboard URL and uses that site's remembered preset. Deno runs yt-dlp's JavaScript helper locally; ffmpeg merges or converts the requested media locally.
 - Once per day, the engine health check probes a fixed public Creative Commons YouTube sample without downloading media. This check never reads your clipboard or browser profiles. Offline or timed-out checks are recorded as skipped.
 - Engine update checks contact GitHub. When engine auto-update is enabled, or you choose Repair or a different channel, verified yt-dlp/Deno binaries can be downloaded from their upstream projects. Windows ffmpeg uses pinned BtbN (FFmpeg-Builds/FFmpeg-Builds) static GPL builds; repair prefers the matching executable already shipped with Nabbit before downloading the pinned archive. There is no Nabbit telemetry service.
 - SponsorBlock marking/cutting is off by default. When you choose it for a download, yt-dlp requests segment information from SponsorBlock for the selected video. Browser sign-in selection applies only to that job. Nabbit does not save a cookie file or include browser sign-in in remembered site presets.
+- Choosing **cookies-from-browser** is an explicit per-job permission for yt-dlp to read cookies from the selected browser, including a bounded retry metadata probe for that job. Nabbit stores the browser choice with the job, not its cookies or a cookie file, and does not carry it into a remembered site preset. Normal clipboard/link metadata staging does not read browser profiles. Bookmark import is a separate permission and never reads cookies.
 - Password-manager exclusions are seeded for 1Password, Bitwarden, KeePass, LastPass, and Dashlane where source-app detection is available.
 - Optional sensitive-text heuristics can skip likely OTPs, credit-card numbers, and high-entropy secrets.
 - Clearing clipboard history deletes stored clipboard rows from the local database.

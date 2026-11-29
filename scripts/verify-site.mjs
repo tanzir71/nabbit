@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const { values } = parseArgs({ options: { report: { type: "string" } } });
 const docs = resolve(root, "docs");
 const base = new URL("https://tanzir71.github.io/nabbit/");
-const pages = ["index.html", "demo/index.html", "404.html"];
+const pages = ["index.html", "404.html"];
 const documents = new Map();
 const resources = new Set([...pages, "llms.txt"]);
 for (const path of [...resources, ".nojekyll"]) await access(resolve(docs, path));
@@ -68,14 +68,16 @@ for (const [path, document] of documents) {
 }
 
 const landing = documents.get("index.html");
+assert(
+  !/\b(?:pinned|desktop) board\b|pin a board/i.test(landing.body.textContent),
+  "Desktop board is v2.1, so v2 landing copy must describe available stickies",
+);
 assert.equal(landing.querySelector('link[rel="canonical"]')?.getAttribute("href"), base.href);
 assert.equal(landing.querySelector('meta[property="og:url"]')?.getAttribute("content"), base.href);
 assert(landing.querySelector('meta[property="og:title"]'));
 assert.equal(landing.querySelector('footer a[href="llms.txt"]')?.textContent.trim(), "llms.txt");
-assert(
-  landing.querySelector('footer a[href="demo/"]'),
-  "Keep the simulated tray linked from the footer",
-);
+assert(!landing.querySelector('a[href="demo/"]'), "The obsolete v0.1 demo was retired in V7.5");
+await assert.rejects(access(resolve(docs, "demo/index.html")), { code: "ENOENT" });
 
 const current = landing.querySelector('meta[name="nabbit-milestone"]')?.getAttribute("content");
 assert(/^M(?:[0-9]|1[0-2])$/.test(current), "Invalid milestone metadata");
@@ -139,10 +141,6 @@ assert(
   "Tray illustration must not be a dead Download button",
 );
 
-const demo = documents.get("demo/index.html");
-assert(demo.body.textContent.includes("Simulated demo"));
-assert(demo.body.textContent.includes("does not read your clipboard"));
-assert(demo.getElementById("download"));
 const notFound = documents.get("404.html");
 assert(
   notFound
@@ -197,5 +195,5 @@ if (values.report) {
   );
 }
 globalThis.console.log(
-  `Verified Pages base path, links/assets, 13 milestone states, 3 pre-release CTAs, demo and 404 (${bytes} bytes excluding fonts).`,
+  `Verified Pages base path, links/assets, 13 milestone states, 3 pre-release CTAs, retired demo and 404 (${bytes} bytes excluding fonts).`,
 );

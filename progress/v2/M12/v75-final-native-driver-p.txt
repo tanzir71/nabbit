@@ -1,0 +1,18 @@
+$ErrorActionPreference='Stop'
+Set-Location -LiteralPath 'D:\claude-upgrade-26\nabbit'
+$runtime=Get-Content progress/v2/M12/v75-runtime-inputs-c.json -Raw|ConvertFrom-Json
+$exe=$runtime.executable
+function Run($name,[scriptblock]$operation){
+ if(Get-Process -Name nabbit -ErrorAction SilentlyContinue){throw "Existing app left untouched before $name"}
+ & $operation *> ".tools/$name.log"
+ if($LASTEXITCODE -ne 0){throw "$name failed with $LASTEXITCODE; exact output retained"}
+ Write-Output "$name passed"
+}
+Run 'v75-native-registry-h' {node scripts/capture-native-registry-acceptance.mjs v75-native-registry-h $exe M12}
+Run 'v75-windows-acceptance-d' {pwsh -NoProfile -File scripts/windows-acceptance-smoke.ps1 -Exe $exe -InjectedClipboard -EvidencePath progress/v2/M12/v75-windows-acceptance-d.json}
+Run 'v75-native-input-c' {pwsh -Mta -NoProfile -File scripts/windows-island-input-smoke.ps1 -Exe $exe -Prefix v75-native-input-c -Milestone M12}
+Run 'v75-native-a11y-c' {pwsh -Mta -NoProfile -File scripts/windows-island-input-smoke.ps1 -Exe $exe -Prefix v75-native-a11y-c -Milestone M12 -Driver scripts/verify-native-accessibility.mjs}
+Run 'v75-native-visibility-e' {pwsh -Mta -NoProfile -File scripts/windows-island-visibility-smoke.ps1 -Exe $exe -Prefix v75-native-visibility-e -Milestone M12 -Activity}
+Run 'v75-native-surfaces-g' {pwsh -Mta -NoProfile -File scripts/windows-island-surfaces-smoke.ps1 -Exe $exe -Prefix v75-native-surfaces-g -OutputDir progress/v2/M12}
+Run 'v75-native-recovery-c' {pwsh -Mta -NoProfile -File scripts/windows-island-recovery-smoke.ps1 -Exe $exe -Prefix v75-native-recovery-c -OutputDir progress/v2/M12}
+Run 'v75-lifecycle-c' {pwsh -NoProfile -File scripts/windows-popover-idle-smoke.ps1 -Exe $exe -Prefix v75-lifecycle-c}

@@ -1,4 +1,4 @@
-param([string]$Exe='src-tauri/target/release/nabbit.exe',[ValidatePattern('^v73-[a-z0-9-]+$')][string]$Prefix='v73-lifecycle-a')
+param([string]$Exe='src-tauri/target/release/nabbit.exe',[ValidatePattern('^v7[35]-[a-z0-9-]+$')][string]$Prefix='v73-lifecycle-a')
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $exePath=(Resolve-Path -LiteralPath (Join-Path $root $Exe)).Path

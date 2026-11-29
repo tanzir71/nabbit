@@ -1,0 +1,62 @@
+{
+  "injectedClipboard": true,
+  "executable": "c93e757b2e475cf31dd8fbe9583b42cf1805550a2a7eac5b31c2ad610283f170",
+  "checks": [
+    {
+      "Check": "release app launch",
+      "Evidence": "process 21368 stayed alive and created C:\\Users\\tanzir\\AppData\\Local\\Temp\\nabbit-smoke-5605d9fe-94c3-4b08-a8f3-da6463994248\\app-data\\nabbit.sqlite3"
+    },
+    {
+      "Check": "engine health background",
+      "Evidence": "local version-check timestamp appeared in 2139ms while app remained responsive; acceptance sessions skip engine updates and network extraction"
+    },
+    {
+      "Check": "clipboard copy creates searchable entry",
+      "Evidence": "stored unique marker in 192ms; LIKE search count = 1"
+    },
+    {
+      "Check": "clipboard duplicates de-dupe",
+      "Evidence": "same marker remained at one row"
+    },
+    {
+      "Check": "sensitive clipboard skip",
+      "Evidence": "credit-card-shaped sample did not create a row"
+    },
+    {
+      "Check": "excluded app clipboard skip",
+      "Evidence": "Bitwarden.exe source-app sample was skipped by the app DB path"
+    },
+    {
+      "Check": "retention GC",
+      "Evidence": "30-day launch GC deleted expired unpinned row and kept pinned/fresh rows"
+    },
+    {
+      "Check": "clear all history",
+      "Evidence": "app command returned ok; clipboard_entries emptied, owned blob removed and external file reference preserved exactly"
+    },
+    {
+      "Check": "download progress/cancel/retry/concurrency",
+      "Evidence": "progress/speed/ETA appeared in 355ms; second job stayed queued at concurrency=1; cancel and retry completed"
+    },
+    {
+      "Check": "download history persists",
+      "Evidence": "completed video/audio jobs were returned by app list_downloads after restart"
+    },
+    {
+      "Check": "YouTube URL stages without download",
+      "Evidence": "staged in 441ms; downloads stayed at 2"
+    },
+    {
+      "Check": "deep-link review without download",
+      "Evidence": "real second-instance URI forwarding staged review in 434ms; job count unchanged; installed shell association not modified"
+    },
+    {
+      "Check": "idle watcher CPU",
+      "Evidence": "0.1094 CPU seconds over a 5-second idle sample"
+    },
+    {
+      "Check": "clipboard provider",
+      "Evidence": "injected event through the production consumer; no system clipboard or global key input"
+    }
+  ]
+}

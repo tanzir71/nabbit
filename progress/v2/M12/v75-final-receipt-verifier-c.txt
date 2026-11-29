@@ -1,0 +1,57 @@
+import datetime
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+root = Path.cwd().resolve()
+folder = root/'progress/v2/M12'
+sha = lambda raw: hashlib.sha256(raw).hexdigest()
+git = lambda *args: subprocess.check_output(['git', *args]).decode().strip()
+read = lambda name: json.loads((folder/name).read_text(encoding='utf-8-sig'))
+checks = read('v75-acceptance-checks.json')
+assert checks['passed'] and checks['parentCommit'] == git('rev-parse', 'HEAD')
+assert git('branch', '--show-current') == 'main'
+inputs = read('v75-build-inputs-e.json')
+paths = {item['path'] for item in inputs['applicationSources']}
+paths.update(name for name in subprocess.check_output(['git','diff','HEAD','--name-only','--diff-filter=ACMR']).decode().splitlines())
+paths.update(['scripts/verify-windows-packages.py', 'scripts/test_windows_package_payloads.py',
+              'NABBIT_V2_HANDOFF.md', 'PROGRESS.md', 'progress/v2/M12/README.md'])
+excluded = {'v75-acceptance.json', 'v75-secret-seal.json', 'v75-finalization-logs.json', 'v75-final-logs'}
+for path in folder.glob('v75-*'):
+    if path.name in excluded:
+        continue
+    if path.is_file():
+        paths.add(path.relative_to(root).as_posix())
+    elif path.is_dir():
+        paths.update(child.relative_to(root).as_posix() for child in path.rglob('*') if child.is_file())
+paths.update(path.relative_to(root).as_posix() for path in (root/'docs/assets/visuals').glob('files-*@1.5x.webp'))
+paths.update(['docs/assets/files-capture.json','scripts/generate-files-visual.py'])
+deleted = subprocess.check_output(['git','diff','HEAD','--name-only','--diff-filter=D']).decode().splitlines()
+assert deleted == ['docs/demo/index.html']
+records = []
+for name in sorted(paths):
+    raw = (root/name).read_bytes()
+    records.append({'path': name, 'workingSha256': sha(raw), 'workingBytes': len(raw),
+                    'gitBlob': git('hash-object', '--path', name, name)})
+prior = []
+for row in subprocess.check_output(['git', 'ls-tree', '-r', '-z', 'HEAD', '--', 'progress/v2/M12']).split(b'\0'):
+    if row:
+        info, name = row.split(b'\t', 1)
+        if name.endswith(b'.png'):
+            prior.append(name+b'\t'+info.split()[2]+b'\n')
+assert len(prior) == checks['unchangedPriorM12Pngs'] == 5834
+result = {'recordedAtUtc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          'task': 'V7.5', 'parentCommit': checks['parentCommit'], 'implementationBranch': 'main',
+          'acceptanceChecks': 'v75-acceptance-checks.json', 'frozenInputs': 'v75-build-inputs-e.json',
+          'packages': checks['packages'], 'performance': checks['x64Runtime'], 'quality': checks['quality'],
+          'audit': 'v75-documentation-audit.md', 'losslessLogs': ['v75-inspection-logs.json', 'v75-inspection-logs-b.json', 'v75-inspection-logs-c.json', 'v75-quality-logs.json', 'v75-proof-logs.json'],
+          'newPngs': read('v75-evidence-checks-d.json')['newPngs'], 'priorM12Pngs': {'count': len(prior), 'sortedPathBlobListSha256': sha(b''.join(sorted(prior))),
+                                       'unchangedFromParent': True, 'previousAcceptance': 'v74-acceptance.json'},
+          'deletedPaths': [{'path':name,'parentGitBlob':git('rev-parse','HEAD:'+name),'reason':'V7.5 removes the obsolete v0.1 simulated demo and its links as permitted by the handoff.'} for name in deleted], 'pins': records, 'secrets': 'v75-secret-seal.json',
+          'limitations': 'Unsigned local packages inspected without execution; current owned native/browser acceptance is recorded separately. Owned extracted x64 app idle tests do not install anything. ARM64 hardware/runtime, installer execution, signing, other-host performance and new native frame/motion acceptance are excluded. All failures remain. Warm idle headroom and raw CPU are recorded in the final independently recomputed trials; the CPU gate uses the specified one-decimal precision. No PR, tag, release, workflow edit/dispatch or task push.',
+          'remaining': ['M12 milestone audit, skip-ci publication and live site/source proof']}
+with (folder/'v75-acceptance.json').open('x', encoding='utf-8', newline='\n') as output:
+    json.dump(result, output, indent=2); output.write('\n')
+print(json.dumps({'pins': len(records), 'packages': len(checks['packages'])*2, 'payloadInstances': 44,
+                  'freshIdleTrials': len(checks['x64Runtime']['trials']), 'priorM12Pngs': len(prior)}))

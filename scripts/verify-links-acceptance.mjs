@@ -117,12 +117,17 @@ export async function verifyLinksAcceptance({
       { ...copiedData.clipboard[1], content: copyUrl, preview: copyUrl, pinned: false },
     ];
     await copiedContext.addInitScript({
-      content: `(${installMockIpc.toString()})(${JSON.stringify({ data: copiedData, label: "main", theme: "light" })});(${installBridge.toString()})(${JSON.stringify(info)});`,
+      content: `(${installMockIpc.toString()})(${JSON.stringify({ data: copiedData, label: "main", theme: "light", responses: { clipboard_context: { entry: copiedData.clipboard[0], kind: "link", tools: [], textTools: [], selection: false }, clipboard_transform: { ...copiedData.clipboard[0], content: copyUrl.replace("?utm_source=copy", "") } } })});(${installBridge.toString()})(${JSON.stringify(info)});`,
     });
     const copiedPage = await copiedContext.newPage();
     copiedPage.on("pageerror", (e) => copyProblems.push(e.message));
     await copiedPage.goto(origin, { waitUntil: "domcontentloaded" });
-    const row = copiedPage.getByRole("region", { name: "Copied link actions" });
+    await copiedPage.locator(".tray-clipboard-row").hover();
+    await copiedPage.locator(".tray-clipboard-actions summary").click();
+    await copiedPage.getByRole("button", { name: "Context actions", exact: true }).click();
+    const row = copiedPage
+      .getByRole("region", { name: "Clipboard context actions", exact: true })
+      .getByRole("region", { name: "Copied link actions", exact: true });
     await row.getByRole("button", { name: "Save link", exact: true }).click();
     await wait(
       async () => (await inspect()).notes.find((n) => n.value.url === copyUrl),
@@ -141,8 +146,10 @@ export async function verifyLinksAcceptance({
     assert(
       copiedCalls.some(
         (c) =>
-          c.command === "plugin:clipboard-manager|write_text" &&
-          c.args.text === copyUrl.replace("?utm_source=copy", ""),
+          c.command === "clipboard_transform" &&
+          c.args.request.id === copiedData.clipboard[0].id &&
+          c.args.request.operation === "clean-link" &&
+          /^[0-9a-f-]{36}$/.test(c.args.request.requestId),
       ),
     );
     assert.equal(
@@ -152,7 +159,7 @@ export async function verifyLinksAcceptance({
     );
     assert.deepEqual(copyProblems, []);
     checks.push(
-      "Actual clipboard context row saves through the production Rust metadata/store service; Clean link reaches only the recording clipboard provider and keeps the original saved address",
+      "The explicit clipboard context row saves through production Rust metadata/store services. Clean link invokes the current guarded Rust transform command with the selected id and fresh request id; this browser step uses a fixture transform response and preserves the saved address. Production transform/clipboard-port behavior is checked separately.",
     );
   } finally {
     await copiedContext.close();

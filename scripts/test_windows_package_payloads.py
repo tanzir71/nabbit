@@ -63,6 +63,7 @@ class PackageIdentityTests(unittest.TestCase):
 
     def test_evidence_prefix_cannot_escape_the_output_directory(self):
         self.assertEqual(packages.evidence_prefix('v74-arm64-audit-a'), 'v74-arm64-audit-a')
+        self.assertEqual(packages.evidence_prefix('v75-x64-audit-a'), 'v75-x64-audit-a')
         for value in ['../outside', 'v74-x64-../outside', 'v73-x64-a', 'v74-x64-a.json']:
             with self.assertRaises(argparse.ArgumentTypeError):
                 packages.evidence_prefix(value)

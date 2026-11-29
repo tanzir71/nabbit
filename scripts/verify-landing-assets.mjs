@@ -102,6 +102,23 @@ execFileSync("python", [resolve(root, "scripts/generate-notes-visual.py"), "--ch
   cwd: root,
   stdio: "pipe",
 });
+const files = JSON.parse(await readFile(resolve(root, "docs/assets/files-capture.json"), "utf8"));
+assert.equal(files.captures.length, 3);
+for (const capture of files.captures) {
+  const images = [...document.querySelectorAll(`#files img[src="${capture.file}"]`)];
+  assert(images.length > 0);
+  for (const img of images) {
+    assert.equal(Number(img.getAttribute("width")), capture.width);
+    assert.equal(Number(img.getAttribute("height")), capture.height);
+    assert(img.getAttribute("alt").includes("Current Nabbit"));
+  }
+}
+assert.equal(document.querySelectorAll("#files .replica").length, 0);
+assert(document.querySelector("#files .caption").textContent.includes("fixture data"));
+execFileSync("python", [resolve(root, "scripts/generate-files-visual.py"), "--check"], {
+  cwd: root,
+  stdio: "pipe",
+});
 assert.deepEqual(
   await readFile(resolve(root, "docs/assets/fonts/OFL.txt")),
   await readFile(resolve(root, "src/assets/fonts/OFL.txt")),

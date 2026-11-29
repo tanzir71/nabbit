@@ -1,0 +1,31 @@
+Verified island visible 1x: 720x460, maximum alpha 255.
+Verified island faded 1x: 720x460, maximum alpha 89.
+Verified island hidden 1x: 720x460, maximum alpha 0.
+Verified notch visible 1x: 720x460, maximum alpha 255.
+Verified notch faded 1x: 720x460, maximum alpha 89.
+Verified notch hidden 1x: 720x460, maximum alpha 0.
+Verified island visible 1.5x: 1080x690, maximum alpha 255.
+Verified island faded 1.5x: 1080x690, maximum alpha 89.
+Verified island hidden 1.5x: 1080x690, maximum alpha 0.
+Verified notch visible 1.5x: 1080x690, maximum alpha 255.
+Verified notch faded 1.5x: 1080x690, maximum alpha 89.
+Verified notch hidden 1.5x: 1080x690, maximum alpha 0.
+Passed actual WebView2 visibility, typed events, hover/explicit wake, caller scope and 2 foreground fallback samples per 1100ms.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 30000ms exceeded.
+    at state (D:\claude-upgrade-26\nabbit\scripts\verify-island-activity-native.mjs:81:16)
+    at async record (D:\claude-upgrade-26\nabbit\scripts\verify-island-activity-native.mjs:115:19)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-island-activity-native.mjs:293:11 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.2
+Exception: D:\claude-upgrade-26\nabbit\scripts\windows-island-visibility-smoke.ps1:31
+Line |
+  31 |  … tion Assert($value,[string]$message){if(-not $value){throw $message}}
+     |                                                         ~~~~~~~~~~~~~~
+     | Actual activity bus and reducer failed

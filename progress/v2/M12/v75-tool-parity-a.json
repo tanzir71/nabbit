@@ -1,0 +1,171 @@
+{
+  "recordedAtUtc": "2026-11-29T01:47:34.683273+00:00",
+  "passed": true,
+  "historicalAcceptanceCommit": "c7cf668ec2aaf8c2c0ca084f0320e7b2460dbee4",
+  "historicalAcceptance": "progress/v2/M10/v512-acceptance.json",
+  "historicalSizeCases": 12,
+  "historicalQuickMediaCases": 6,
+  "allProductionToolSourcesEquivalentExceptExplicitSafetyGuards": [
+    {
+      "path": "src-tauri/src/tools/commands.rs",
+      "baselineGitBlob": "9e78fdb572a16bcbe2c073e03a1c7739c891ca24",
+      "currentGitBlob": "9e78fdb572a16bcbe2c073e03a1c7739c891ca24",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/documents/commands.rs",
+      "baselineGitBlob": "56a6403da3f84d5e115a1e5239afd8995d12cbc6",
+      "currentGitBlob": "56a6403da3f84d5e115a1e5239afd8995d12cbc6",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/documents/mod.rs",
+      "baselineGitBlob": "5c7cd3c32eb279e264f397b188e8ed35bd6ed4c8",
+      "currentGitBlob": "5c7cd3c32eb279e264f397b188e8ed35bd6ed4c8",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/documents/native.rs",
+      "baselineGitBlob": "6c7b0f24078a3d8a4f122a9e8497ad0b63096aca",
+      "currentGitBlob": "6c7b0f24078a3d8a4f122a9e8497ad0b63096aca",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/files.rs",
+      "baselineGitBlob": "f5f5c87d81fa6bdbd91b9d609c9048dff92b94c9",
+      "currentGitBlob": "15bd6ac478fbf00367259478a769c6a8bdb3a376",
+      "addedGuardBlocks": 1,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/images/bmff.rs",
+      "baselineGitBlob": "5247dd6f88365d0779ff99e59bc1acfaa7b75cc4",
+      "currentGitBlob": "5247dd6f88365d0779ff99e59bc1acfaa7b75cc4",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/images/commands.rs",
+      "baselineGitBlob": "96c66919df21f75389a771fdac94adda0974873c",
+      "currentGitBlob": "96c66919df21f75389a771fdac94adda0974873c",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/images/metadata.rs",
+      "baselineGitBlob": "b843708f0dfa581b852ac4919c66a2fc1cf5e6f7",
+      "currentGitBlob": "b843708f0dfa581b852ac4919c66a2fc1cf5e6f7",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/images/mod.rs",
+      "baselineGitBlob": "a99020cb1b9ef96983298c9ae598851092572451",
+      "currentGitBlob": "a99020cb1b9ef96983298c9ae598851092572451",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/images/model.rs",
+      "baselineGitBlob": "c5db55b4ca0aaa8daf30603a6c3400b0d9309cf1",
+      "currentGitBlob": "c5db55b4ca0aaa8daf30603a6c3400b0d9309cf1",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/images/native.rs",
+      "baselineGitBlob": "1f52a7b0f53f1c791ac92e2fb0ff083e44dd4549",
+      "currentGitBlob": "1f52a7b0f53f1c791ac92e2fb0ff083e44dd4549",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/media/acceptance.rs",
+      "baselineGitBlob": "c712f02cef52f603f1289b49ed11f5c78811a97b",
+      "currentGitBlob": "c712f02cef52f603f1289b49ed11f5c78811a97b",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/media/encode.rs",
+      "baselineGitBlob": "cb54caef336982ab9460a800180df8abb6b9604a",
+      "currentGitBlob": "cb54caef336982ab9460a800180df8abb6b9604a",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/media/gpu.rs",
+      "baselineGitBlob": "aac56ed505d43fa1c0d24cb2f9f882378d1a8a39",
+      "currentGitBlob": "aac56ed505d43fa1c0d24cb2f9f882378d1a8a39",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/media/mod.rs",
+      "baselineGitBlob": "1a32773fe59a90293707c083bf10c345ba64746d",
+      "currentGitBlob": "1a32773fe59a90293707c083bf10c345ba64746d",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/media/model.rs",
+      "baselineGitBlob": "bcb3a3e5dc77d6ad98f2d8dbf70429a99828f7ba",
+      "currentGitBlob": "bcb3a3e5dc77d6ad98f2d8dbf70429a99828f7ba",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/media/sheet.rs",
+      "baselineGitBlob": "72b01e326ee39a6fa18b9f1161c1b3da133e6c5d",
+      "currentGitBlob": "72b01e326ee39a6fa18b9f1161c1b3da133e6c5d",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/mod.rs",
+      "baselineGitBlob": "8fa0e877b551f03b3d5ed722316aa73242dbce0e",
+      "currentGitBlob": "86a02533e8eddcbc1f2080e2a2db74c1e8ec1adf",
+      "addedGuardBlocks": 2,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/platform.rs",
+      "baselineGitBlob": "784b295dd0a30fdbdb2d6fdeb4f5c3335245e67f",
+      "currentGitBlob": "784b295dd0a30fdbdb2d6fdeb4f5c3335245e67f",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/process.rs",
+      "baselineGitBlob": "ded708056f39d503f0b4f9bfcc65666858b504ca",
+      "currentGitBlob": "5a588e30d95a87812ab1c28ab82b414bdc6aff69",
+      "addedGuardBlocks": 1,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/registry.rs",
+      "baselineGitBlob": "251dbd3f018715388da4912c6ecaffba75c38a87",
+      "currentGitBlob": "251dbd3f018715388da4912c6ecaffba75c38a87",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    },
+    {
+      "path": "src-tauri/src/tools/store.rs",
+      "baselineGitBlob": "2477d0956f38fc83fdd4fda9d90c31ab8352a242",
+      "currentGitBlob": "2477d0956f38fc83fdd4fda9d90c31ab8352a242",
+      "addedGuardBlocks": 0,
+      "allOtherSourceIdentical": true
+    }
+  ],
+  "enginePinsUnchanged": true,
+  "allLockedPackageVersionsSourcesAndChecksumsUnchanged": true,
+  "currentRegistryReport": "v75-native-registry-c-scene.json",
+  "currentRegistryReportSha256": "1d372674e2c979b0995f128c98ae25069ef076572ab129d1137009f4aa8b6f9f",
+  "currentDefaultPairs": 24,
+  "currentRealJobs": 26,
+  "guardValidation": "Current 443-test serial gate covers writer rejection/quiet-period and engine publication leases; fresh final-executable registry run exercises all defaults through the guards. Unchanged executor algorithms, presets, sidecar pins and dependency versions retain the earlier long size/codec/duration/metadata acceptance. This is source equivalence, not a claim of rerunning the twelve long media cases."
+}

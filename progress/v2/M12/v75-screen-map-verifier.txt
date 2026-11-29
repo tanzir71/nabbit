@@ -1,0 +1,123 @@
+import datetime
+import hashlib
+import itertools
+import json
+from pathlib import Path
+import re
+import subprocess
+
+root = Path.cwd()
+folder = root/'progress/v2/M12'
+git = lambda *args: subprocess.check_output(['git', *args])
+sha = lambda raw: hashlib.sha256(raw).hexdigest()
+baseline = 'a3a8149f55ac034924e6f9625cc1e1e036b246fa'
+current = git('rev-parse', 'HEAD').decode().strip()
+changed = set(git('diff', '--name-only', baseline, 'HEAD', '--', 'src').decode().splitlines())
+assert changed == {'src/App.tsx', 'src/lib/trayIdle.test.ts', 'src/lib/trayIdle.ts', 'src/lib/useTrayIdle.ts'}
+old_app = git('show', baseline+':src/App.tsx').decode()
+new_app = (root/'src/App.tsx').read_text(encoding='utf-8')
+for line in ['import { useTrayIdle } from "./lib/useTrayIdle";\n', '  useTrayIdle();\n']:
+    assert line in new_app
+    new_app = new_app.replace(line, '', 1)
+assert new_app == old_app, 'App root has a visual change beyond the audited idle hook'
+
+registry = json.loads((root/'.tools/v75-screen-registry.json').read_text())
+rows = {}
+reports = []
+for part in range(1, 5):
+    name = f'v72-matrix-b-part-{part}-accessibility-summary.json'
+    path = folder/name
+    report = json.loads(path.read_text())
+    assert report['passed'] and report['counts']['failedRows'] == report['counts']['axeViolations'] == 0
+    reports.append({'path': path.as_posix(), 'sha256': sha(path.read_bytes()), 'rows': len(report['results'])})
+    for row in report['results']:
+        assert not row['issues'] and not row['axe']['violations']
+        capture = row['capture']
+        assert capture['sha256'] == capture['repeatSha256']
+        raw = (folder/capture['file']).read_bytes()
+        assert len(raw) == capture['bytes'] <= 300000 and sha(raw) == capture['sha256']
+        rows.setdefault(row['name'], []).append({'theme': row['theme'], 'scale': row['scale'], 'motion': row['motion'],
+                                               'file': capture['file'], 'sha256': capture['sha256']})
+assert set(rows) == {item['name'] for item in registry} and len(rows) == 256
+for name, captures in rows.items():
+    assert len(captures) == 8
+    assert {item['theme'] for item in captures} == {'light', 'dark'}
+    assert {item['scale'] for item in captures} == {1, 1.5}
+    assert len({(item['theme'], item['scale'], item['motion']) for item in captures}) == 8
+
+definitions = [
+    ('Compact activities', ['7:103'], r'^(?:media-compact|timer-compact|power-|privacy-|error-compact-)'),
+    ('Activity peeks', ['8:119'], r'^(?:media-peek|timer-peek|power-peek|privacy-peek)'),
+    ('Notes/Clipboard/Files/Media/Timer expanded surfaces', ['10:519'], r'^(?:island-|clipboard-all|files-files-top|media-expanded|timer-running)'),
+    ('Pin peek', ['43:755'], r'^files-pin-peek$'),
+    ('Moved and Undo', ['33:518'], r'^files-moved-compact$'),
+    ('Tool result and running', ['33:528', '33:535'], r'^tools-(?:result|running)-compact$'),
+    ('Download done peek', ['33:580'], r'^files-download-done$'),
+    ('Files tab', ['10:249'], r'^files-files-(?:top|pins)$'),
+    ('Search', ['34:777'], r'^tools-search-'),
+    ('Shelf/destination actions', ['34:897'], r'^files-move-'),
+    ('Tray Nab and clipboard', ['13:2', '13:422'], r'^tray-(?:downloads|clipboard)$'),
+    ('Tray Notes', ['13:242'], r'^tray-(?:parsed|editor|checklist|narrow)$'),
+    ('Sticky variants', ['14:531'], r'^sticky-'),
+    ('Download options', ['17:137'], r'^sheet-options'),
+    ('Trim and chapters', ['17:270'], r'^sheet-trim$'),
+    ('Playlist', ['18:160'], r'^sheet-playlist$'),
+    ('Engine health', ['18:260'], r'^settings-downloads'),
+    ('Download error catalogue', ['18:330'], r'^error-(?:tray|compact)-'),
+    ('Tack connect/sign in/recovery', ['19:5'], r'^tack-(?:server|signin|recovery|narrow|error)$'),
+    ('Workspace and sync scope', ['19:102'], r'^tack-(?:workspace|labels|upload|readonly|settings)$'),
+    ('Note editor', ['19:182'], r'^notes-(?:editor|note|bookmark|reminders|history|readonly)$'),
+    ('Conflicts', ['19:301'], r'^notes-(?:conflict|deleted|reminder-conflict)$'),
+    ('Sync states', ['19:346'], r'^notes-state-'),
+    ('General/Island/activities/shortcuts Settings', ['22:2', '22:146', '22:287', '22:474'], r'^settings-(?:general|island|activities|shortcuts)'),
+    ('Size-targeted media', ['45:282'], r'^media-tools-(?:fit|fast|no-gpu|custom|advanced|audio-fit)$'),
+    ('Image/HEIC review', ['36:410'], r'^file-tools-(?:convert|advanced|codec|smaller|fit)$'),
+    ('Bookmark import', ['45:362'], r'^links-import'),
+    ('Links', ['45:452'], r'^links-(?:links|selected|empty|island)$'),
+    ('Clipboard link row', ['45:568'], r'^links-(?:clipboard|video)$'),
+    ('Text menus/submenus', ['36:505', '36:539'], r'^context-(?:text-menu|case|lines|encoding)$'),
+]
+mapped = []
+for label, nodes, expression in definitions:
+    names = sorted(name for name in rows if re.search(expression, name))
+    assert names, label
+    mapped.append({'screenFamily': label, 'figmaNodes': nodes,
+                   'scenarios': [{'name': name, 'captures': rows[name]} for name in names],
+                   'basis': 'Explicit semantic scenario mapping; component/view/style sources are byte-identical in Git to accepted V7.2. The sole root addition is the independently tested nonvisual tray-idle hook.'})
+
+extra = [
+    {'screenFamily': 'Foundations: colours/type/radius/mark/icons/shared controls',
+     'figmaNodes': ['12:53','12:213','12:373','12:411','12:478','12:511','5:2','5:457','5:488','5:495','5:500','5:501','5:511','5:524'],
+     'report': 'progress/v2/M12/v72-foundations-d-accessibility.json', 'scope': 'Eight appearance/scale/motion combinations of the components preview; source unchanged.'},
+    {'screenFamily': 'Fresh Nab and Files/drop/moved captures', 'figmaNodes': ['13:2','10:519','10:249','8:192','43:692','33:518'],
+     'reports': ['v75-nab-a-screenshots.json','v75-files-top-a-screenshots.json','v75-drop-pin-a-screenshots.json','v75-moved-a-screenshots.json'],
+     'scope': 'Current built UI, exact repeats, both appearances and 1x/1.5x; island remains dark.'},
+    {'screenFamily': 'Notch/native compact fallback', 'figmaNodes': ['8:200'],
+     'report': 'progress/v2/M12/v73-native-regression-audit-g.json', 'scope': 'Native owned-HWND shape/input capture evidence; compact surface always dark.'},
+    {'screenFamily': 'Modes', 'figmaNodes': ['15:443','15:489','15:530','15:747','15:860'],
+     'report': 'progress/v2/M11/m11-native-modes-a-scene.json', 'scope': 'Actual owned app/settings/window mode captures and native visibility/checkmark checks. Desktop backgrounds are illustrations, not captures of user windows.'},
+    {'screenFamily': 'Landing and composite section slots', 'figmaNodes': ['27:220','31:933','27:273','27:499','27:607','49:1132','49:1610'],
+     'report': 'v75-landing-c-browser-checks.json', 'scope': 'Fresh final desktop/mobile page rasters and explicit fixture-labelled app visual provenance.'},
+]
+for item in extra:
+    names = item.get('reports', [item['report']] if 'report' in item else [])
+    pins = []
+    for name in names:
+        path = root/name if name.startswith('progress/') else folder/name
+        assert path.is_file(), name
+        pins.append({'path': path.as_posix(), 'sha256': sha(path.read_bytes())})
+    item['pins'] = pins
+
+result = {'recordedAtUtc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          'scope': 'Named runtime screen-family mapping for the final DoD, with original reference IDs and concrete source/capture evidence. Not a blanket claim based on screenshot counts.',
+          'baselineCommit': baseline, 'currentParentCommit': current, 'fullAppStates': 256, 'fullAppCombinations': 2048,
+          'visualAppRootUnchangedAfterRemovingOnlyIdleHookImportAndCall': True,
+          'allOtherProductionComponentsViewsStylesAndAssetsUnchangedFromV72': True,
+          'originalReports': reports, 'mappedFamilies': mapped, 'additionalEvidence': extra,
+          'existingPolicyExclusions': [{'figmaNodes': ['14:294','14:367'], 'scope': 'Windows native menu/Explorer popup pixels remain the existing V6.3 section-0.2 exclusion. Real menu objects/model/handlers are tested; no new pixel claim or waiver.'}],
+          'explicitlyDeferredInHandoff': ['14:532 desktop board','33:541 agent run','33:555 next event','33:564 system stats','33:598 volume mixer'],
+          'nonRuntimeDesignDocuments': ['23:643 cover','23:2 brief/decisions','23:479 geometry spec','23:495 state-machine spec','23:526 motion spec','23:585 timing spec','17:5 capture-path diagram','35:234 catalogue/release-placement document'],
+          'remaining': 'Attach the final owned packaged-app native acceptance and complete the full DoD/publication audit. Source-equivalent historical captures remain historical; no new physical platform or native-menu pixel acceptance is claimed.'}
+with (folder/'v75-screen-map-a.json').open('x', encoding='utf-8', newline='\n') as output:
+    json.dump(result, output, indent=2); output.write('\n')
+print(json.dumps({'mappedFamilies': len(mapped), 'additionalFamilies': len(extra), 'verifiedStates': len(rows), 'verifiedAppearanceScaleMotionRows': sum(len(value) for value in rows.values()), 'sourceParity': True}))

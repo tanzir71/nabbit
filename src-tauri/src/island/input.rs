@@ -67,7 +67,8 @@ impl HostInput {
             && !self.model.ole_drag
             && !self.decision.dragging
             && !self.decision.interactive
-            && self.gate == Gate::Visible
+            && self.gate != Gate::Hidden
+            && self.fade.until.is_none()
             && self.decision == self.applied
     }
     pub fn new(placement: &Placement) -> Self {
@@ -237,7 +238,7 @@ mod tests {
         }
     }
     #[test]
-    fn idle_reuse_excludes_near_dirty_web_drag_and_gated_input() {
+    fn idle_reuse_excludes_near_dirty_web_drag_hidden_and_fading_input() {
         let p = placement();
         let sample = Sample {
             x: 9000.0,
@@ -264,6 +265,12 @@ mod tests {
         assert!(!input.idle_cacheable(&p, sample));
         input.model.ole_drag = false;
         input.gate = Gate::Faded;
+        assert!(input.idle_cacheable(&p, sample));
+        assert!(!input.idle_cacheable(&p, near));
+        input.fade.until = Some(200);
+        assert!(!input.idle_cacheable(&p, sample));
+        input.fade.until = None;
+        input.gate = Gate::Hidden;
         assert!(!input.idle_cacheable(&p, sample));
         input.gate = Gate::Visible;
         assert!(!input.idle_cacheable(

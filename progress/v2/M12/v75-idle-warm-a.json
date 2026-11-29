@@ -1,0 +1,922 @@
+{
+  "cpuMethod": "100 * sum(app and descendant CPU seconds) / elapsed wall seconds; nearest one decimal for 0.0% gate; raw and machine-normalized values retained.",
+  "oneCoreCpuPercentOneDecimal": 0.0,
+  "observedWebviewCount": 0,
+  "workingSetBudget": {
+    "renderer": "selected V0.4 native compact fallback",
+    "reference": "progress/v2/M1/v04-native-performance.json",
+    "peakRatio": 1.140680074642339,
+    "maximumPeakBytes": 45436518.4,
+    "method": "Compare total app-and-descendant mean and peak working sets to the selected native V0 trial, each with a 15% allowance. Failed all-WebView V0 trial is not used as an easier reference.",
+    "maximumMeanBytes": 45171533.344680846,
+    "referencePeakBytes": 39510016.0,
+    "pass": true,
+    "referenceSha256": "0cd650c1ba127be1b8ed87456d8d3c5c447fa4f964a9260a504bdd5cd67aaf84",
+    "referenceMeanBytes": 39279594.212765954,
+    "meanRatio": 1.1471455914045294
+  },
+  "observedChildrenFinalCpuIncludedAfterExit": true,
+  "threadCpu": [
+    {
+      "name": "main",
+      "cpuSeconds": 0.0,
+      "id": 14744
+    },
+    {
+      "name": "nabbit-async",
+      "cpuSeconds": 0.0,
+      "id": 5408
+    },
+    {
+      "name": "nabbit-async",
+      "cpuSeconds": 0.0,
+      "id": 26168
+    },
+    {
+      "name": "",
+      "cpuSeconds": 0.0,
+      "id": 42892
+    },
+    {
+      "name": "nabbit-activity",
+      "cpuSeconds": 0.0,
+      "id": 50352
+    },
+    {
+      "name": "nabbit-focus-timer",
+      "cpuSeconds": 0.0,
+      "id": 27372
+    },
+    {
+      "name": "nabbit-tools",
+      "cpuSeconds": 0.0,
+      "id": 19492
+    },
+    {
+      "name": "nabbit-tray-lifecycle",
+      "cpuSeconds": 0.0,
+      "id": 43556
+    },
+    {
+      "name": "nabbit-notifications",
+      "cpuSeconds": 0.0,
+      "id": 21912
+    },
+    {
+      "name": "nabbit-tack",
+      "cpuSeconds": 0.0,
+      "id": 43548
+    },
+    {
+      "name": "",
+      "cpuSeconds": 0.0,
+      "id": 21528
+    },
+    {
+      "name": "nabbit-taskbar-theme",
+      "cpuSeconds": 0.0,
+      "id": 30844
+    },
+    {
+      "name": "nabbit-retention-gc",
+      "cpuSeconds": 0.0,
+      "id": 24516
+    },
+    {
+      "name": "",
+      "cpuSeconds": 0.0,
+      "id": 4560
+    },
+    {
+      "name": "",
+      "cpuSeconds": 0.0,
+      "id": 14844
+    },
+    {
+      "name": "nabbit-island-input",
+      "cpuSeconds": 0.015625,
+      "id": 10136
+    },
+    {
+      "name": "nabbit-explorer-intake",
+      "cpuSeconds": 0.0,
+      "id": 15324
+    },
+    {
+      "name": "nabbit-download-recovery",
+      "cpuSeconds": 0.0,
+      "id": 6344
+    },
+    {
+      "name": "nabbit-capture",
+      "cpuSeconds": 0.0,
+      "id": 42424
+    },
+    {
+      "name": "",
+      "cpuSeconds": 0.0,
+      "id": 15252
+    },
+    {
+      "name": "MojoThread",
+      "cpuSeconds": 0.0,
+      "id": 18612
+    },
+    {
+      "name": "",
+      "cpuSeconds": 0.0,
+      "id": 34124
+    },
+    {
+      "name": "",
+      "cpuSeconds": 0.0,
+      "id": 45596
+    },
+    {
+      "name": "",
+      "cpuSeconds": 0.0,
+      "id": 15920
+    }
+  ],
+  "refresh": {
+    "hz": 60.000240000960005,
+    "denominator": 166666.0,
+    "source": "DwmGetCompositionTimingInfo",
+    "numerator": 10000000.0
+  },
+  "warmupSeconds": 20,
+  "scalingPercent": 100,
+  "phase": "after opening, hiding and reclaiming the real tray",
+  "actualHwnd": 91952190,
+  "sourceCommit": "1853e1454c4f31936f9fbbf30b579e08ce2b54ce",
+  "meanSnapshotIntervalMs": 1278.1062191489361,
+  "workingSetBytes": {
+    "minimum": 45019136.0,
+    "peak": 45068288.0,
+    "mean": 45059413.333333336
+  },
+  "elapsedSeconds": 60.0709923,
+  "machineCpuPercent": 0.002167574204252546,
+  "observedProcessCount": 1,
+  "trayReclamation": {
+    "mainHwnd": 91298276,
+    "secondInstanceExitCode": 0,
+    "method": "Owned second-instance open, then WM_CLOSE posted only to its verified main HWND. Actual IsWindow teardown observed; app remained resident. No CDP, command worker, real cursor, hotkeys or clipboard.",
+    "elapsedSeconds": 60.1229219,
+    "hiddenBeforeDestruction": true,
+    "noOwnedForegroundObserved": true,
+    "actualHwndDestroyed": true,
+    "secondInstancePid": 32240
+  },
+  "oneCoreCpuPercent": 0.026010890451030555,
+  "foregroundChanges": [],
+  "measuredAtUtc": "2026-11-29T01:52:01.9623712Z",
+  "dpi": 96,
+  "executableSha256": "c456783f9bd6b193bc22a5ce43e3fdb8a7ed452ab0f94df1218e7bd63a75a979",
+  "noAppOrDescendantActivation": true,
+  "samples": [
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 354.4124,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 1691.7451,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 3000.189,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 4298.0065,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 5569.2887,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 6812.1554,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 8108.1471,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 9417.5782,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 10745.2142,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 12040.8449,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 13332.6413,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 14615.9823,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 15898.546,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 17169.2302,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 18443.6556,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 19702.0371,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 21030.6525,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 22267.5593,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 23544.1667,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 24807.3799,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 26072.1195,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 27308.1206,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 28588.8611,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 29854.9398,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 31136.5765,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 32393.8394,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 33722.0404,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.0,
+      "elapsedMs": 35065.1977,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.203125,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 36333.2681,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 37604.8841,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 38886.807,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 40174.3236,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 41438.5068,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 42721.4785,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 43977.6894,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 45246.3165,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 46518.1005,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 47797.474,
+      "workingSetBytes": 45068288,
+      "processes": [
+        {
+          "workingSetBytes": 45068288,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 49054.1686,
+      "workingSetBytes": 45051904,
+      "processes": [
+        {
+          "workingSetBytes": 45051904,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 50339.5248,
+      "workingSetBytes": 45051904,
+      "processes": [
+        {
+          "workingSetBytes": 45051904,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 51585.1308,
+      "workingSetBytes": 45019136,
+      "processes": [
+        {
+          "workingSetBytes": 45019136,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 52871.5244,
+      "workingSetBytes": 45019136,
+      "processes": [
+        {
+          "workingSetBytes": 45019136,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 54141.4117,
+      "workingSetBytes": 45019136,
+      "processes": [
+        {
+          "workingSetBytes": 45019136,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 55414.3586,
+      "workingSetBytes": 45019136,
+      "processes": [
+        {
+          "workingSetBytes": 45019136,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 56675.524,
+      "workingSetBytes": 45019136,
+      "processes": [
+        {
+          "workingSetBytes": 45019136,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 57931.9858,
+      "workingSetBytes": 45019136,
+      "processes": [
+        {
+          "workingSetBytes": 45019136,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 59175.0618,
+      "workingSetBytes": 45019136,
+      "processes": [
+        {
+          "workingSetBytes": 45019136,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    },
+    {
+      "totalCpuSeconds": 0.015625,
+      "elapsedMs": 60425.4047,
+      "workingSetBytes": 45019136,
+      "processes": [
+        {
+          "workingSetBytes": 45019136,
+          "id": 21824,
+          "name": "nabbit.exe",
+          "cpuSeconds": 0.21875,
+          "parent": 39224,
+          "present": true
+        }
+      ]
+    }
+  ],
+  "renderer": "production hybrid native idle",
+  "sourceWorkingTreeDirty": true,
+  "machine": {
+    "logicalProcessors": 12,
+    "architecture": "64-bit",
+    "os": "Microsoft Windows 11 Home",
+    "version": "10.0.26300",
+    "build": "26300"
+  },
+  "isolation": {
+    "realCursorUntouched": true,
+    "commandPollingDisabled": true,
+    "cdpAndTracingDisabled": true,
+    "displaySettingsUntouched": true,
+    "clipboardWatcherDisabled": true,
+    "osIntegrationsUntouched": true,
+    "fixedCursorFixture": true,
+    "disposableProfile": true
+  },
+  "historicalV0LimitationRetained": true,
+  "idleBudgetPass": true,
+  "extendedStyles": 136839336,
+  "cpuSeconds": 0.015625
+}

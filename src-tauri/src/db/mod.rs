@@ -26,6 +26,23 @@ pub struct Database {
 }
 
 impl Database {
+    /// Release unused query/page caches after the last WebView is reclaimed.
+    #[cfg(any(windows, test))]
+    pub(crate) fn release_unused_memory(&self) -> Result<bool> {
+        let conn = match self.conn.try_lock() {
+            Ok(conn) => conn,
+            Err(std::sync::TryLockError::WouldBlock) => return Ok(false),
+            Err(std::sync::TryLockError::Poisoned(_)) => {
+                return Err(msg("database lock poisoned"));
+            }
+        };
+        // Do not wait for active background work or change the cache-size policy.
+        // SQLite may rebuild these caches when the next real query needs them.
+        conn.flush_prepared_statement_cache();
+        conn.execute_batch("PRAGMA shrink_memory;")?;
+        Ok(true)
+    }
+
     pub fn open(app_data_dir: &Path) -> Result<Self> {
         fs::create_dir_all(app_data_dir)?;
         let db_path = app_data_dir.join("nabbit.sqlite3");
@@ -768,6 +785,64 @@ fn row_to_download_job(row: &rusqlite::Row<'_>) -> rusqlite::Result<DownloadJob>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn idle_cache_release_frees_pages_preserves_data_and_skips_busy_connection() {
+        fn cached_bytes(conn: &Connection) -> i32 {
+            let mut used = 0;
+            let mut high_water = 0;
+            // The caller holds the database mutex, so no other thread can use
+            // this SQLite handle while its read-only cache status is sampled.
+            let result = unsafe {
+                rusqlite::ffi::sqlite3_db_status(
+                    conn.handle(),
+                    rusqlite::ffi::SQLITE_DBSTATUS_CACHE_USED,
+                    &mut used,
+                    &mut high_water,
+                    0,
+                )
+            };
+            assert_eq!(result, rusqlite::ffi::SQLITE_OK);
+            used
+        }
+        let dir = tempfile_dir();
+        let db = Database::open(&dir).unwrap();
+        db.set_setting_value("cache-release-fixture", "preserved")
+            .unwrap();
+        let entry = db
+            .add_clipboard_text("Cache release preserves history", None)
+            .unwrap()
+            .unwrap();
+        let before = {
+            let conn = db.conn.lock().unwrap();
+            conn.execute_batch(
+                "CREATE TABLE cache_release_fixture (value TEXT NOT NULL);
+                 WITH RECURSIVE rows(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM rows WHERE x<512)
+                 INSERT INTO cache_release_fixture SELECT printf('%1024s', x) FROM rows;",
+            )
+            .unwrap();
+            assert!(!db.release_unused_memory().unwrap());
+            cached_bytes(&conn)
+        };
+        assert!(db.release_unused_memory().unwrap());
+        {
+            let conn = db.conn.lock().unwrap();
+            assert!(cached_bytes(&conn) < before);
+            let count: i32 = conn
+                .query_row("SELECT count(*) FROM cache_release_fixture", [], |row| {
+                    row.get(0)
+                })
+                .unwrap();
+            assert_eq!(count, 512);
+        }
+        assert_eq!(
+            db.setting_value("cache-release-fixture")
+                .unwrap()
+                .as_deref(),
+            Some("preserved")
+        );
+        assert_eq!(db.list_clipboard_entries(None).unwrap()[0].id, entry.id);
+    }
 
     #[test]
     fn migrations_create_expected_tables() {

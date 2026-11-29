@@ -8,7 +8,7 @@ import { chromium } from "playwright";
 import { reach } from "./accessibility/keyboard.mjs";
 
 const [endpoint, cursorPath, folder, prefix] = process.argv.slice(2);
-assert(/^v72-[a-z0-9-]+$/.test(prefix));
+assert(/^v7[25]-[a-z0-9-]+$/.test(prefix));
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const checks = [],
   captures = [],

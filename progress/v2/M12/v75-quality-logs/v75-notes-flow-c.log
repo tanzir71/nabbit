@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Error: strict mode violation: getByRole('region', { name: 'Copied link actions' }).getByRole('button', { name: 'Save link', exact: true }) resolved to 2 elements:
+    1) <button type="button" class="is-signal">Save link</button> aka getByRole('group', { name: 'Clipboard items' }).getByRole('button', { name: 'Save link' })
+    2) <button type="button" class="is-signal">Save link</button> aka getByRole('region', { name: 'Clipboard context actions' }).getByRole('button', { name: 'Save link' })
+
+Call log:
+  - waiting for getByRole('region', { name: 'Copied link actions' }).getByRole('button', { name: 'Save link', exact: true })
+
+    at verifyLinksAcceptance (D:\claude-upgrade-26\nabbit\scripts\verify-links-acceptance.mjs:129:71)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-note-editor-flow.mjs:390:3 {
+  log: [
+    "  - waiting for getByRole('region', { name: 'Copied link actions' }).getByRole('button', { name: 'Save link', exact: true })"
+  ]
+}
+
+Node.js v24.22.2

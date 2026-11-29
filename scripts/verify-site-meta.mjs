@@ -34,7 +34,9 @@ assert.equal(content('meta[property="og:image:type"]'), "image/png");
 assert.equal(content('meta[property="og:image:width"]'), "1200");
 assert.equal(content('meta[property="og:image:height"]'), "630");
 const alt = content('meta[property="og:image:alt"]');
-assert(alt.includes("design previews") && alt.includes("development"));
+assert(
+  alt.includes("Current Nabbit") && alt.includes("fixture data") && alt.includes("development"),
+);
 assert.equal(content('meta[name="twitter:image:alt"]'), alt);
 
 const image = await readFile(resolve(docs, "assets/og.png"));
@@ -58,7 +60,7 @@ for (const entry of manifest.sources) {
 const og = new JSDOM(await readFile(resolve(docs, "og.html"), "utf8")).window.document;
 assert(og.body.textContent.includes("V2 IN DEVELOPMENT"));
 assert(og.body.textContent.includes("First v2 release after milestone M12"));
-assert(og.body.textContent.includes("DESIGN PREVIEW"));
+assert(og.body.textContent.includes("APP CAPTURES · FIXTURE DATA"));
 assert.equal(og.querySelectorAll("script").length, 0);
 for (const img of og.images) {
   assert(img.hasAttribute("width") && img.hasAttribute("height") && img.hasAttribute("alt"));
@@ -85,8 +87,11 @@ assert(notFound.querySelector('link[href="assets/tokens.css"]'));
 assert(notFound.querySelector('link[href="assets/site.css"]'));
 assert.equal(notFound.querySelectorAll("script").length, 0);
 const llms = await readFile(resolve(docs, "llms.txt"), "utf8");
-assert(llms.includes("There is no v2 release yet") && llms.includes("Figma design previews"));
-assert(llms.includes("Existing v0.1 foundation") && llms.includes("V2 product scope"));
+assert(llms.includes("There is no v2 release yet") && llms.includes("automated app captures"));
+assert(
+  llms.includes("Local only") && llms.includes("Credential Manager") && llms.includes("per job"),
+);
+assert(!llms.includes("/demo/") && !llms.includes("planned shortcut"));
 assert(!llms.includes("/releases/latest") && !llms.includes("vercel.app"));
 for (const match of llms.matchAll(/https:\/\/github\.com\/tanzir71\/nabbit\/blob\/main\/([^\s]+)/g))
   await access(resolve(root, match[1]));

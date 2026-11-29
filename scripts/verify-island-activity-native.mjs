@@ -11,13 +11,16 @@ import { chromium } from "playwright";
 const [endpoint, cursorPath, control, folder, prefix, ownerProcessId] = process.argv.slice(2);
 const execute = promisify(execFile),
   browser = await chromium.connectOverCDP(endpoint);
+const records = [],
+  errors = [];
+let diagnosticPage, expectedCase, expectedMode;
 try {
   const page = browser
     .contexts()
     .flatMap((context) => context.pages())
     .find((page) => page.url().includes("island.html"));
   assert(page);
-  const errors = [];
+  diagnosticPage = page;
   page.on("pageerror", (error) => errors.push(error.message));
   const invoke = (command, args = {}) =>
     page.evaluate(({ command, args }) => globalThis.__TAURI_INTERNALS__.invoke(command, args), {
@@ -76,12 +79,24 @@ try {
   const state = async (mode) => {
     const value = await wait(async () => {
       const s = await snapshot();
+      if (mode === "drop")
+        return (
+          s.surfaces[placement.label]?.state === "drop" &&
+          s.input[0].decision.dragging &&
+          s.input[0].interactive &&
+          s
+        );
       return s;
     }, "native snapshot");
-    await page.waitForFunction(
-      (mode) => globalThis.document.querySelector("main").dataset.islandState === mode,
-      mode,
-    );
+    // The legacy input probe does not own a managed production surface. Its
+    // activity DOM cannot represent a native drag handoff. Require the native
+    // drop state and actual HWND interactivity here; production-owner DOM is
+    // checked separately by verify-island-surfaces-native.mjs.
+    if (mode !== "drop" || value.surfaces[placement.label].webOwner)
+      await page.waitForFunction(
+        (mode) => globalThis.document.querySelector("main").dataset.islandState === mode,
+        mode,
+      );
     assert.equal(value.lastError, null);
     assert.equal(value.inputWatcher.ownForegroundEvents, 0);
     assert.deepEqual(value.hosts[0].placement.bounds, placement.bounds);
@@ -110,8 +125,9 @@ try {
     );
     return JSON.parse(result.stdout);
   };
-  const records = [];
   const record = async (name, mode) => {
+    expectedCase = name;
+    expectedMode = mode;
     const value = await state(mode);
     records.push({ case: name, mode, snapshot: value });
     return value;
@@ -371,6 +387,7 @@ try {
         },
         entryAsset: entry.file,
         entrySha256,
+        legacyProbeDropUsesNativeSurface: true,
         runtimeErrors: errors,
       },
       null,
@@ -380,6 +397,26 @@ try {
   process.stdout.write(
     `Passed ${records.length} activity/native/reducer checks and ${received.length} typed bus events; idle scheduler stayed blocked.\n`,
   );
+} catch (error) {
+  const diagnostic = { expectedCase, expectedMode, message: error.message, records, errors };
+  try {
+    diagnostic.native = await diagnosticPage.evaluate(() =>
+      globalThis.__TAURI_INTERNALS__.invoke("get_island_snapshot"),
+    );
+    diagnostic.dom = await diagnosticPage.locator("main").evaluate((main) => ({
+      dataset: { ...main.dataset },
+      text: main.innerText,
+      events: globalThis.__activityEvents,
+    }));
+  } catch (readError) {
+    diagnostic.readError = readError.message;
+  }
+  await writeFile(
+    resolve(folder, `${prefix}-activity-failure.json`),
+    JSON.stringify(diagnostic, null, 2) + "\n",
+    { flag: "wx" },
+  );
+  throw error;
 } finally {
   await browser.close();
 }

@@ -1,0 +1,45 @@
+import datetime,hashlib,json
+from pathlib import Path
+root=Path.cwd();folder=root/'progress/v2/M12';sha=lambda b:hashlib.sha256(b).hexdigest();pins=[]
+def read(name):
+ p=folder/name;raw=p.read_bytes();pins.append({'path':p.as_posix(),'bytes':len(raw),'sha256':sha(raw)});return json.loads(raw.decode('utf-8-sig'))
+runtime=read('v75-runtime-inputs-b.json');digest=sha((root/runtime['executable']).read_bytes());assert digest==runtime['sha256']
+for prefix,count in [('v75-native-context-d',11),('v75-native-registry-f',5)]:
+ d=read(prefix+'-scene.json');assert d['passed'] and d['executableSha256']==digest and len(d['checks'])==count
+ for capture in d['captures']:
+  raw=(folder/capture['file']).read_bytes();assert sha(raw)==capture['sha256'] and len(raw)==capture['bytes']<=300000 and capture['repeatMatches']
+  if 'rasterWarmup' in capture:
+   warmup=capture['rasterWarmup'];raw=(folder/warmup['file']).read_bytes();assert sha(raw)==warmup['sha256'] and len(raw)==warmup['bytes']<=300000
+ if 'context' in prefix:assert d['results']['cleanLink']['originalPreserved'] and d['results']['cleanLink']['copies']==1
+ else:assert len(d['results']['jobs'])==26 and len(d['results']['catalog'])==17 and len(d['results']['matrix'])==24
+smoke=read('v75-windows-acceptance-c.json');assert smoke['executable']==digest and smoke['injectedClipboard'] and len(smoke['checks'])==14
+assert any('external file reference preserved exactly' in str(row) for row in smoke['checks'])
+for name in ['v75-native-input-b-input-checks.json','v75-native-a11y-b-input-checks.json']:
+ d=read(name);assert d['executableSha256']==digest and len(d['reports'])==17 and d['nabbitForegroundEvents']==0
+ assert all(d[k] for k in ['realCursorUntouched','displaySettingsUntouched','noDownloads','gracefulExit'])
+web=read('v75-native-input-b-web-input-checks.json');assert not web['runtimeErrors']
+assert all(web[k] for k in ['nativeCommitsStable','boundsStable','invalidRectanglesRejected','nonIslandCallersRejected','foregroundHookInstalled'])
+a11y=read('v75-native-a11y-b-native-accessibility.json');assert a11y['passed'] and len(a11y['checks'])==7 and not a11y['errors']
+uia=read('v75-native-a11y-b-native-uia.json');assert uia['passed'] and uia['executableSha256']==digest and not uia['foregroundActivationUsed']
+recovery=read('v75-native-recovery-b-checks.json');assert recovery['passed'] and not recovery['failure'] and len(recovery['records'])==15 and recovery['executableSha256']==digest and recovery['uiAutomationApartment']=='MTA'
+life=read('v75-lifecycle-b.json');assert len(life['checks'])==5 and not life['errors'] and not life['formValuesSerialized']
+life_native=read('v75-lifecycle-b-native.json');assert not life_native['failure'] and life_native['driverExit']==0 and life_native['ownedProcessExited'] and life_native['executableSha256']==digest
+for name,count in [('v75-tack-flow-c-flow.json',5),('v75-notes-flow-e-flow.json',19)]:
+ d=read(name);assert d['passed'] and not d['problems'] and d['rustBridgeExitCode']==0 and len(d['checks'])==count
+ assert all(d[k] for k in ['noHostedTack','noUserAccount','noRealClipboard','noExternalNetwork'])
+binary=read('v75-test-binary-b.json');assert binary['fullDefaultSerialTestsPassed']==443 and sha((root/binary['binary']).read_bytes())==binary['sha256']
+assert sha((root/'.tools/v75-rust-tests-c.log').read_bytes())==binary['cargoLogSha256']
+parity=read('v75-tool-parity-b.json');assert parity['passed'] and parity['currentDefaultPairs']==24
+quality=(root/'.tools/v75-rust-tests-c.log').read_text(encoding='utf-8-sig')
+secure_tests=['service_errors_keep_queue_and_never_persist_password_or_untrusted_error_text','logout_offline_clears_session_and_vault_failure_never_falls_back','windows_credential_manager_roundtrip_contains_only_cookie_and_csrf','signout_exports_before_pause_and_keeps_unsynced_data_without_auth_secrets','failed_unsynced_export_persists_pause_and_does_not_clear_credentials_or_notes']
+for name in secure_tests:assert any(name in line and line.endswith(' ... ok') for line in quality.splitlines()),name
+visibility = read('v75-native-visibility-d-visibility-checks.json')
+assert visibility['executableSha256']==digest and visibility['nabbitForegroundEvents']==0 and visibility['realCursorUntouched'] and visibility['displaySettingsUntouched']
+web_visibility = read('v75-native-visibility-d-web-visibility-checks.json')
+activity = read('v75-native-visibility-d-activity-checks.json')
+assert len(visibility['reports'])==28 and len(activity['records'])==33 and not activity['runtimeErrors']
+assert activity['idle']['revisionStable'] and activity['idle']['nativeCommitsStable']
+assert activity['legacyProbeDropUsesNativeSurface']
+result={'recordedAtUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'passed':True,'executableSha256':digest,'executableSource':'Statically inspected extracted final x64 NSIS application; no installer execution','nativeContextChecks':11,'nativeDefaultToolPresetPairs':24,'nativeToolJobs':26,'registryFileExtensionClasses':24,'v01WindowsSmokeChecks':14,'nativeInputCases':17,'nativeWebviewAccessibilityChecks':7,'passiveWindowsUia':True,'nativeRecoveryCases':15,'nativeTrayLifecycleCases':5,'nativeVisibilityCases':28,'nativeActivityCases':33,'typedActivityEvents':len(activity['events']),'tackConnectionFlowCases':5,'notesLinksFlowCases':19,'secureStorageNegativeTests':secure_tests,'pins':pins,'scope':'Owned isolated app/WebView/provider/temporary-file profiles only. No real clipboard/cursor/global input/foreground change, user browser profile, hosted account, installer, signing, registration or OS setting change. Long media cases retain explicit source-equivalence proof; no new physical-platform or frame-drop claim.'}
+with (folder/'v75-final-native-audit-b.json').open('x',encoding='utf-8',newline='\n') as f:json.dump(result,f,indent=2);f.write('\n')
+print(json.dumps({k:v for k,v in result.items() if k not in ['pins','scope','secureStorageNegativeTests']}))

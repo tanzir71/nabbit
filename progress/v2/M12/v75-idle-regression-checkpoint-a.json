@@ -1,0 +1,25 @@
+{
+  "phase": "Final-resource app c456783 idle regression; implementation in progress",
+  "preFixTrials": [
+    "v75-idle-cold-a.json",
+    "v75-idle-warm-a.json",
+    "v75-idle-warm-b.json"
+  ],
+  "failedTrial": "v75-idle-warm-b.json",
+  "failedCpuSeconds": 0.03125,
+  "failedElapsedSeconds": 60.3218993,
+  "failedRoundedOneCoreCpuPercent": 0.1,
+  "memoryPassed": true,
+  "cpuThread": "nabbit-island-input",
+  "actualForegroundFacts": "v75-foreground-facts-a.json",
+  "rustTestsB": {
+    "exitCode": 1,
+    "status": "Interrupted during compile while investigating the idle path. Initial real-foreground maximized-state inference was corrected: native idle acceptance defaults to an injected empty foreground, so the diagnostic flags do not describe the benchmark provider. No passing gate claimed. The remaining owned compiler child was checked before the next Cargo command."
+  },
+  "finalInputs": "v75-build-inputs-d.json",
+  "finalRustGate": "v75-rust-tests-c.log",
+  "gateChanges": false,
+  "remaining": "Final gates, rebuild both architectures, fresh native visibility/activity/input/accessibility/recovery/lifecycle acceptance, original-window idle trials, complete evidence and scans, V7.5 commit and M12 publication.",
+  "diagnosticForegroundIsBenchmarkProvider": false,
+  "clarifiedAtUtc": "2026-11-29T02:11:22.170022+00:00"
+}

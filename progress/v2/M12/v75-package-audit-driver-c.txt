@@ -1,0 +1,11 @@
+param([ValidateSet('x64','arm64')][string]$Arch)
+$ErrorActionPreference='Stop'
+Set-Location -LiteralPath 'D:\claude-upgrade-26\nabbit'
+$prior=Get-Content "progress/v2/M12/v75-$Arch-audit-b.json" -Raw|ConvertFrom-Json
+$layout=if($Arch -eq 'x64'){'x64'}else{'arm64'}
+$release=Split-Path -Parent $prior.artifacts.app.path
+$nsisScript=Join-Path $release "nsis/$layout/installer.nsi"
+python scripts/verify-windows-packages.py --target $prior.target --app $prior.artifacts.app.path --msi $prior.artifacts.msi.path --nsis $prior.artifacts.nsis.path --nsis-script $nsisScript --prefix "v75-$Arch-audit-c" --inputs progress/v2/M12/v75-build-inputs-e.json *> ".tools/v75-inspect-$Arch-c.log"
+$taskCode=$LASTEXITCODE
+if($taskCode -ne 0){Get-Content ".tools/v75-inspect-$Arch-c.log" -Tail 10}
+exit $taskCode

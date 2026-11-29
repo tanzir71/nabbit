@@ -1,0 +1,72 @@
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+root = Path.cwd()
+folder = root/'progress/v2/M12'
+sha = lambda raw: hashlib.sha256(raw).hexdigest()
+run = lambda *args: subprocess.check_output(['git', *args])
+git = lambda *args: run(*args).decode().strip()
+read = lambda path: json.loads(path.read_text(encoding='utf-8-sig'))
+receipt = read(folder/'v75-acceptance.json')
+export = read(root/'.tools/v75-secrets-b-inputs.json')
+checks = read(folder/'v75-acceptance-checks.json')
+assert checks['passed'] and git('branch', '--show-current') == 'main'
+assert git('rev-parse', 'HEAD') == receipt['parentCommit'] == export['parentCommit']
+raw = run('ls-files', '--stage', '-z')
+assert sha(raw) == export['indexSnapshotSha256']
+index = {}
+for row in raw.split(b'\0'):
+    if row:
+        info, name = row.split(b'\t', 1)
+        mode, oid, stage = info.decode().split()
+        assert stage == '0'
+        index[name.decode()] = oid
+for item in receipt['pins']:
+    assert index[item['path']] == item['gitBlob'], item['path']
+    assert sha((root/item['path']).read_bytes()) == item['workingSha256'], item['path']
+for item in read(folder/'v75-build-inputs-e.json')['applicationSources']:
+    assert sha((root/item['path']).read_bytes()) == item['workingSha256'], item['path']
+assert sha((root/checks['x64Runtime']['executable']).read_bytes()) == checks['x64Runtime']['sha256']
+assert len(checks['x64Runtime']['trials']) == 3
+assert all(row['oneCoreCpuPercentOneDecimal'] == 0.0 and row['elapsedSeconds'] >= 60 for row in checks['x64Runtime']['trials'])
+assert git('diff', '--name-only') == '' and git('ls-files', '--others', '--exclude-standard') == ''
+changed = run('diff', '--cached', '--name-only', '-z').decode().split('\0')[:-1]
+allowed = {row['path'] for row in receipt['pins']} | {'progress/v2/M12/v75-acceptance.json',
+          'progress/v2/M12/v75-secret-seal.json', 'progress/v2/M12/v75-finalization-logs.json'}
+assert all(path in allowed or path == 'docs/demo/index.html' or path.startswith('progress/v2/M12/v75-final-logs/') for path in changed)
+assert len(changed) == export['staged']['files'] + len(export['deletedPaths'])
+assert export['deletedPaths'] == ['docs/demo/index.html'] and 'docs/demo/index.html' not in index
+assert receipt['deletedPaths'][0]['parentGitBlob'] == git('rev-parse','HEAD:docs/demo/index.html')
+assert git('diff', 'HEAD', '--name-only', '--', '.github/workflows', '.gitleaksignore') == ''
+handoff = (root/'NABBIT_V2_HANDOFF.md').read_text(encoding='utf-8')
+assert '- [x] V7.4 Packaging:' in handoff and '- [x] V7.5 Update' in handoff
+assert '- [ ] **MILESTONE M12' in handoff
+scans = []
+for scope in ['staged', 'archives']:
+    report = root/'.tools'/f'v75-secrets-b-{scope}.json'
+    report_raw = report.read_bytes()
+    assert json.loads(report_raw) == []
+    log = root/'.tools'/f'v75-secrets-b-{scope}.log'
+    assert 'no leaks found' in log.read_text(encoding='utf-8-sig')
+    scans.append({'scope': scope, 'exitCode': 0, 'findings': 0,
+                  'reportSha256': sha(report_raw), 'logSha256': sha(log.read_bytes())})
+result = {'ready': True, 'parentCommit': receipt['parentCommit'], 'indexSnapshotSha256': sha(raw),
+          'wholeIndexFiles': len(index), 'wholeIndexBytes': export['archives']['bytes'],
+          'stagedFiles': len(changed), 'receiptPins': len(receipt['pins']),
+          'receiptGitBlob': index['progress/v2/M12/v75-acceptance.json'],
+          'sealGitBlob': index['progress/v2/M12/v75-secret-seal.json'], 'scans': scans,
+          'executableSha256': checks['x64Runtime']['sha256']}
+with (root/'.tools/v75-commit-barrier.json').open('x', encoding='utf-8', newline='\n') as output:
+    json.dump(result, output, indent=2); output.write('\n')
+message = 'nabbit-v2: V7.5 complete docs landing and idle acceptance [skip ci]\n\n'
+message += 'Document implemented features and opt-in privacy boundaries, remove the obsolete demo, and replace the Files replica/social card with fixture-labelled real app captures. Cache stable native input facts and release unused SQLite caches after the last WebView closes, preserving data and input cadence. Complete the functional Definition of Done audit with explicit screen/source mapping, current native/notes/links checks and unsigned package refresh. Preserve all failed attempts and source-equivalence limits.\n\n'
+message += 'Validation: 618 frontend tests, 444 serial Rust tests (8 existing opt-in ignored), fmt, strict default all-targets Clippy and 10 package-verifier tests. All 44 expected payload instances match; eight unsigned-status checks pass. Actual extracted x64 app passes one cold and two fresh warm idle measurements, each with CPU rounding to 0.0% of one core over at least sixty seconds and unchanged native V0 +15% mean/peak memory limits. Raw CPU and narrow warm memory headroom remain recorded. Current native context/registry/input/visibility/accessibility/owner-routing/recovery/lifecycle and 24 browser-to-Rust Tack/notes/links cases pass; final site has 24 default axe scans and eight keyboard contexts. ARM64 physical runtime is excluded.\n\n'
+message += f"Acceptance-Receipt-Git-Blob: {result['receiptGitBlob']}\nSecret-Seal-Git-Blob: {result['sealGitBlob']}\nFinal-Index-SHA256: {result['indexSnapshotSha256']}\nFinal-Index-Files: {result['wholeIndexFiles']}\nFinal-Index-Bytes: {result['wholeIndexBytes']}\n"
+for scan in scans:
+    message += f"Final-{scan['scope']}-Scan: exit 0, zero findings; report SHA256 {scan['reportSha256']}; log SHA256 {scan['logSha256']}\n"
+message += 'Final scans include sealing metadata; whole-index archives depth one, no file-size cap, default Gitleaks 8.30.1 rules and unchanged historical fixture ignore. No PR, tag, release, signing, installation, workflow edit/dispatch or task push.\n\n[skip ci]\n'
+with (root/'.tools/v75-commit-message.txt').open('x', encoding='utf-8', newline='\n') as output:
+    output.write(message)
+print(json.dumps(result))

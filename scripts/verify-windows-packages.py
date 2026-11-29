@@ -147,8 +147,8 @@ def contained(path, parent):
 
 
 def evidence_prefix(value):
-    if not re.fullmatch(r'v74-(x64|arm64)-[a-z0-9-]+', value):
-        raise argparse.ArgumentTypeError('Use a fresh v74-x64-* or v74-arm64-* prefix')
+    if not re.fullmatch(r'v7[45]-(x64|arm64)-[a-z0-9-]+', value):
+        raise argparse.ArgumentTypeError('Use a fresh v74-* or v75-* architecture-prefixed name')
     return value
 
 
@@ -164,7 +164,7 @@ def inspect(args):
     root = Path(__file__).resolve().parent.parent
     target_root = root/'src-tauri/target'
     folder = root/'progress/v2/M12'
-    assert re.fullmatch(r'v74-(x64|arm64)-[a-z0-9-]+', args.prefix)
+    assert re.fullmatch(r'v7[45]-(x64|arm64)-[a-z0-9-]+', args.prefix)
     output = folder/(args.prefix+'.json')
     assert not output.exists() and not output.with_name(args.prefix+'-failure.json').exists(), 'Use a fresh evidence prefix'
     owned = root/'.tools'/(args.prefix+'-'+str(uuid.uuid4()))

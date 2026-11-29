@@ -1,53 +1,57 @@
 # Nabbit
 
-> A small island at the top of Windows for videos, file tools and notes in your own Tack. Nabbit v2 is open source, in development and building in public.
+> A local-first Windows island, tray utility and sticky-note companion for explicit video downloads, clipboard history, local file tools and optional Tack notes sync.
 
 Website: https://tanzir71.github.io/nabbit/
-Build progress and milestone screenshots: https://tanzir71.github.io/nabbit/#progress
 Repository: https://github.com/tanzir71/nabbit
-README and setup: https://github.com/tanzir71/nabbit/blob/main/README.md
-V2 specification and task status: https://github.com/tanzir71/nabbit/blob/main/NABBIT_V2_HANDOFF.md
-Implementation log and measured limitations: https://github.com/tanzir71/nabbit/blob/main/PROGRESS.md
+README: https://github.com/tanzir71/nabbit/blob/main/README.md
+Product and build requirements: https://github.com/tanzir71/nabbit/blob/main/NABBIT_V2_HANDOFF.md
+Implementation evidence and measured limitations: https://github.com/tanzir71/nabbit/blob/main/PROGRESS.md
 Privacy: https://github.com/tanzir71/nabbit/blob/main/PRIVACY.md
 License: https://github.com/tanzir71/nabbit/blob/main/LICENSE
-Simulated v0.1 tray demo: https://tanzir71.github.io/nabbit/demo/
 
-## Release state and previews
+## Release state and visuals
 
-There is no v2 release yet. The first v2 release follows milestone M12. Use the landing's Follow the build links rather than promising an installer or linking to a nonexistent latest release. The milestone list is the current source for completed work; the v2 handoff distinguishes completed tasks from planned features.
+There is no v2 release yet. Keep the website's Follow the build links until a public v2 release exists; do not promise an installer download or manufacture a release. The first v2 release follows milestone M12. The landing milestone list records published progress; the handoff and progress log record local implementation and acceptance.
 
-The landing hero shows the current compiled island shell, captured automatically with fixture data and published as an exact lossless image. Its caption and assets/island-hero.json record that scope and provenance. The other activity, download, note and file visuals remain Figma design previews, not screenshots proving those services are implemented. The browser demo simulates the accepted v0.1 tray app. It does not read the clipboard, contact YouTube, launch sidecars or write files.
+The hero, Downloads, Notes and Files visuals use automated app captures with fixture data. Their asset manifests pin the source reports and pixels. Live-activity and mode diagrams remain illustrative HTML/CSS. Browser captures exercise compiled UI with mocked IPC; native capture receipts identify actual WebView2/SQLite checks. Neither implies a connection to a real account, access to real user files or broad platform acceptance. The obsolete simulated v0.1 tray demo has been removed.
 
-## V2 product scope
+## Current product behavior
 
-- Windows 10 1809+ and Windows 11, x64 and ARM64 are target platforms; this does not claim every platform has been verified.
-- A glanceable island, a tray interface and sticky-note windows, with shared tools and configurable modes.
-- Explicit-click video downloads: copied links, top-edge drops, a browser bookmarklet and a hotkey stage a review before a download starts.
-- Local file tools and pins: convert or shrink dropped files, move them to a pinned folder, and invoke Send to Nabbit from Explorer. Outputs never overwrite inputs.
-- Notes sync with the Tack server the user hosts; local-only notes work without a Tack account. There is no Nabbit cloud or new account.
-- Clipboard history, now playing, a focus timer and microphone/camera indicators. Later milestones implement and verify the v2 surfaces and integrations.
+- Windows 10 1809+ and Windows 11, x64 and ARM64, are target platforms. Native runtime evidence comes from Windows 11 x64. Cross-built ARM64 packages are not physical ARM64 runtime tests; see the progress log's automated-scope exclusions.
+- Island + tray, Tray only and Widgets modes share the same tools. Alt+Space expands the island; Ctrl+Shift+V opens the tray. Shortcuts are remappable in Settings.
+- Copied, pasted, dropped and browser-sent URLs can fetch metadata. Media downloads require an explicit click or Ctrl+Alt+D. Presets are remembered per site; Custom, Trim, chapters, subtitles and playlists open review sheets.
+- Local tools convert media/images, target file-size limits, work with PDF pages, OCR and QR, and remove selected metadata. Run after review; outputs have separate names. Identity-checked Undo refuses edited or replaced outputs.
+- Shelf holds file references. Pins open files/folders and accept explicit move/copy destinations. Same-volume moves, cross-volume copies and modifier overrides use Windows Shell. Local complete destination backups may be retained for file-operation Undo.
+- Local clipboard history offers 30/60/90-day retention and sensitive-source/text filtering. Pinned entries survive cleanup. It is not a cloud clipboard; image clipboard capture is unavailable.
+- Notes, checklists, bookmarks, quick capture, conflict review and persistent stickies work locally. Ctrl+Alt+N opens capture; Ctrl+Alt+S offers selected-text context. Both require a save action. Bookmark import reads only the selected known bookmark sources, not browsing history or credentials.
+- Now playing, focus timers, battery state and the microphone/camera indicator use local Windows data. Nabbit does not record audio/video or sync those activity histories.
 
-## Existing v0.1 foundation
+## Optional Tack and network behavior
 
-The accepted app is Tauri v2 with a Rust core, React/TypeScript frontend, local SQLite, an event-driven Windows clipboard watcher and yt-dlp/ffmpeg sidecars. It already supplies searchable clipboard history and explicit-click downloads. V2 extends that code rather than replacing it.
+Notes start in Local only mode with no account and no Tack requests. The user may connect their own HTTPS Tack server, sign in, select a workspace and separately choose to upload existing local notes. Connected card edits/reminders sync to that workspace with an offline outbox and retained conflict revisions. There is no Nabbit cloud.
 
-## Build and automated checks
+Only the filtered session cookie and CSRF token are persisted in Windows Credential Manager, scoped to the server installation. Passwords and recovery codes are not persisted. Signing out pauses sync, exports unsynced edits, then clears the session; export failure leaves sync paused for retry. SQLite note content, revisions and local exports are not encrypted by Nabbit.
 
-npm ci
+Download cookies-from-browser permission is per job. yt-dlp can read cookies from the explicitly chosen browser for that job and its bounded recovery probe; Nabbit stores no cookie file and does not include browser choice in remembered site presets. Normal staging does not read browser profiles. Bookmark import is a separate action and never reads cookies/passwords.
+
+There is no telemetry. Staged-link metadata, explicit downloads, fixed-sample engine health checks, verified upstream engine updates, explicit link-title lookups and optional Tack sync can make network requests. Clipboard history, Shelf, pins and tool jobs stay local. Read PRIVACY.md for the full storage and request inventory.
+
+## Architecture and development
+
+Tauri v2, Rust, React/TypeScript and local SQLite extend the original clipboard/downloader core. The compact island uses Win32/DirectComposition; larger surfaces use WebView2. Rust owns typed activity, input, file, queue and sync state. No JavaScript polling runs while the island is collapsed. yt-dlp, ffmpeg and Deno run as hash-verified sidecars.
+
+Use npm ci and the pinned sidecar fetcher in README.md, then npm run tauri:dev. Normal local tauri builds produce unsigned MSI/NSIS with updater artifacts disabled. ARM64 cross-builds need the Rust target, MSVC/SDK ARM64 libraries and Clang. Do not use signed-release scripts during v2 development acceptance.
+
+Automated checks:
 npm run verify
 npm run verify:site
 cargo fmt --manifest-path src-tauri/Cargo.toml --check
 cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 cargo test --manifest-path src-tauri/Cargo.toml -- --test-threads=1
 
-The README documents sidecar setup. Run npm run tauri:dev for the existing tray app; its current shortcut is Ctrl+Shift+V. The v2 handoff documents the planned shortcut changes. The static docs/ website needs no production build, backend, analytics or third-party resource requests.
+Screenshot and accessibility harnesses use isolated browser IPC fixtures. Native acceptance uses disposable app data and injected providers; task receipts describe the scope. Installer execution, signing, hosted accounts, manual tests and display-setting changes are outside acceptance. Public internet media checks are optional, not gates.
 
-## Privacy and behavior
+The docs/ website is static HTML/CSS with bundled fonts, no production build, analytics or third-party resource requests. Milestone pushes publish it through GitHub Pages. Work is committed directly to main with [skip ci]; no implementation PRs, tags or workflow dispatches.
 
-- Clipboard history stays in local SQLite under OS app data; no cloud clipboard sync or telemetry.
-- Observed links are staged only. Downloads require an explicit click or user hotkey confirmation.
-- Retention options are 30, 60 or 90 days; pinned entries survive cleanup.
-- Password-manager exclusions, OS concealed-content flags and optional sensitive-text heuristics reduce accidental storage.
-- Tack sync goes only to the user's configured server. No hosted Tack credentials or account are needed for local-only use.
-
-Nabbit is a working codename. Download only content you own or have permission to save. DRM-protected media is unsupported; Nabbit is not affiliated with YouTube.
+Download only content you own or have permission to save. DRM-protected media is unsupported. Nabbit is not affiliated with YouTube.

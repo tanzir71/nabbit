@@ -1,0 +1,17 @@
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+Set-Location -LiteralPath $root
+foreach ($name in @('TAURI_SIGNING_PRIVATE_KEY', 'TAURI_SIGNING_PRIVATE_KEY_PATH', 'TAURI_SIGNING_PRIVATE_KEY_PASSWORD', 'TAURI_CONFIG')) {
+  Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue
+}
+# This script is launched only after the preceding Cargo test handle is terminal.
+npm run tauri -- build --ci *> .tools/v75-build-x64-b.log
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$taskCompilerBin = Join-Path $root '.tools/v74-llvm-23.1.6-c/clang+llvm-23.1.6-x86_64-pc-windows-msvc/bin'
+$taskCompiler = Join-Path $taskCompilerBin 'clang.exe'
+if ((Get-FileHash -LiteralPath $taskCompiler -Algorithm SHA256).Hash.ToLowerInvariant() -ne '0d1fb4523a41c8ec722cdb72909a0a8fff1343700125b3f11d5cf83063a4d7e3') {
+  throw 'The previously verified portable compiler changed.'
+}
+$env:PATH = "$taskCompilerBin;$env:PATH"
+npm run tauri -- build --ci --target aarch64-pc-windows-msvc *> .tools/v75-build-arm64-b.log
+exit $LASTEXITCODE

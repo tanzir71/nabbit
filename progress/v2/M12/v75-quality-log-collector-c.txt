@@ -1,0 +1,35 @@
+import hashlib,json,re,shutil
+from pathlib import Path
+root=Path.cwd().resolve();tools=root/'.tools';folder=root/'progress/v2/M12'
+assert not (tools/'v75-quality-log-inputs.json').exists()
+for name in ['v75-idle-cold-c.json','v75-idle-warm-d.json','v75-idle-warm-e.json']:
+ d=json.loads((folder/name).read_text(encoding='utf-8-sig'));assert d['idleBudgetPass'],name
+for prefix in ['v75-native-input-b','v75-native-a11y-b','v75-native-recovery-b','v75-native-input-c','v75-native-a11y-c','v75-native-recovery-c']:
+ name=prefix+('-checks.json' if 'recovery' in prefix else '-input-checks.json')
+ d=json.loads((folder/name).read_text(encoding='utf-8-sig'));source=Path(d['appStderrSource']).resolve();assert source.is_relative_to(tools)
+ for p in [source,source.parent/'stdout.log']:
+  if p.is_file():
+   dest=tools/(prefix+'-app-'+p.name);assert not dest.exists();shutil.copyfile(p,dest)
+for prefix in ['v75-lifecycle-b','v75-lifecycle-c']:
+ d=json.loads((folder/(prefix+'-native.json')).read_text(encoding='utf-8-sig'));trial=Path(d['disposableProfile']).resolve();assert trial.is_relative_to(tools)
+ for p in trial.glob('*.log'):
+  dest=tools/(prefix+'-app-'+p.name);assert not dest.exists();shutil.copyfile(p,dest)
+extra=[]
+for pattern in ['v75-*-rust-log.txt','v75-*-scene-log.txt']:
+ for p in folder.glob(pattern):
+  raw=p.read_bytes();dest=tools/('v75-original-'+p.stem+'.log');assert not dest.exists();dest.write_bytes(raw)
+  text=raw.decode('utf-8-sig').replace('\r\n','\n');text=re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]','',text)
+  canonical=('\n'.join(line.rstrip(' \t') for line in text.split('\n')).rstrip('\n')+'\n').encode() if text else b''
+  p.write_bytes(canonical);extra.append({'source':dest.name,'role':'Exact original of the separately retained native/bridge text; canonicalized in place before final pinning.','originalPath':p.relative_to(root).as_posix(),'canonicalSha256':hashlib.sha256(canonical).hexdigest()})
+failed={'v75-rust-tests-b.log':1,'v75-db-cache-test-a.log':-1,'v75-idle-warm-b.log':1,'v75-idle-warm-c.log':1,'v75-native-context-e.log':1,'v75-native-registry-g.log':1,'v75-native-visibility-e.log':1}
+for stem,letters in [('v75-tack-flow','a'),('v75-notes-flow','abc'),('v75-native-registry','abde'),('v75-native-context','c'),('v75-windows-acceptance','a'),('v75-native-visibility','abc'),('v75-visibility-baseline','a'),('v75-native-surfaces','abcde')]:
+ for letter in letters:failed[f'{stem}-{letter}.log']=1
+entries=[];added={x['source'] for x in extra}
+for p in sorted(tools.glob('v75-*.log')):
+ if p.name.startswith('v75-secrets-') or p.name in added:continue
+ item={'source':p.name,'role':'Retained terminal verification/build/capture output. Selected final gates use source snapshot E and runtime C; historical attempts remain separate.'}
+ if p.name in failed:item.update(exitCode=failed[p.name],status='Retained failed or explicitly interrupted attempt; not a passing final gate.')
+ entries.append(item)
+entries.extend(extra)
+with (tools/'v75-quality-log-inputs.json').open('x',encoding='utf-8',newline='\n') as out:json.dump(entries,out,indent=2);out.write('\n')
+print('Collected',len(entries),'terminal logs for exact gzip and canonical-text preservation.')

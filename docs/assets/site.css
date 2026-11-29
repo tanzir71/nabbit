@@ -3077,7 +3077,71 @@ h3 {
   }
 }
 
-/* Real downloader captures in the source design's desktop/mobile composition. */
+/* Exact app captures in the source design's desktop/mobile compositions. */
+.feature-files .files-captures {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  height: auto;
+  overflow: visible;
+}
+.files-desktop,
+.files-mobile {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(128.597deg, #9eadc7 0%, #c7c2c7 39.286%, #e5ccb8 71.429%);
+}
+.files-desktop {
+  aspect-ratio: 596 / 560;
+  border-radius: 24px;
+}
+.files-desktop img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.files-desktop .files-island {
+  width: 89.26174497%;
+  left: 5.36912752%;
+  top: 5.71428571%;
+  border-radius: 22px;
+}
+.files-desktop .files-drop {
+  width: 72.31543624%;
+  left: 23.82550336%;
+  top: 60.71428571%;
+  border-radius: 18px;
+  box-shadow: 0 16px 48px -8px #00000024;
+}
+.files-desktop .files-moved {
+  width: 52.34899329%;
+  left: 6.7114094%;
+  top: 89.28571429%;
+}
+.files-mobile {
+  border-radius: 20px;
+  padding: 20px 16px;
+}
+.files-mobile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.files-captures .caption {
+  position: absolute;
+  top: calc(100% + 12px);
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+  background: var(--bg-canvas);
+}
+@media (max-width: 600px) {
+  .files-captures .caption {
+    position: static;
+    margin-top: 12px;
+  }
+}
 .download-captures {
   position: relative;
   min-width: 0;

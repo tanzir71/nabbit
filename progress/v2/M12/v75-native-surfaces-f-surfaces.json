@@ -1,0 +1,4699 @@
+{
+  "noDownloads": true,
+  "foregroundUnchanged": true,
+  "records": [
+    {
+      "case": "idle",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Idle"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 2,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": null,
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 2
+        },
+        "desktop": {
+          "cursor": {
+            "x": 120,
+            "y": 400
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 1,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 40.0,
+              "w": 128.0,
+              "x": 296.0,
+              "y": 0.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 1,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 2,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 1
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 2,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 0,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "idle",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "native-live",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Downloading Tiny tray app in Rust, full walkthrough, 38%"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 3,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "download",
+                "event": {
+                  "eta": "1:12",
+                  "jobId": "surface-job",
+                  "kind": "downloadProgress",
+                  "percent": 38.0,
+                  "speed": "4.2 MB/s",
+                  "title": "Tiny tray app in Rust, full walkthrough"
+                },
+                "id": "download:surface-job"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 3
+        },
+        "desktop": {
+          "cursor": {
+            "x": 120,
+            "y": 400
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 2,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 40.0,
+              "w": 128.0,
+              "x": 296.0,
+              "y": 0.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 2,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 7,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 5
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 5,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 1,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "hover-peek",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Downloading Tiny tray app in Rust, full walkthrough, 38%"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 33,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "download",
+                "event": {
+                  "eta": "1:12",
+                  "jobId": "surface-job",
+                  "kind": "downloadProgress",
+                  "percent": 38.0,
+                  "speed": "4.2 MB/s",
+                  "title": "Tiny tray app in Rust, full walkthrough"
+                },
+                "id": "download:surface-job"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 33
+        },
+        "desktop": {
+          "cursor": {
+            "x": 120,
+            "y": 400
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 30,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": true,
+              "pollMs": 25
+            },
+            "hitrect": {
+              "h": 88.0,
+              "w": 416.0,
+              "x": 152.0,
+              "y": 0.0
+            },
+            "interactive": true,
+            "label": "island",
+            "revision": 35,
+            "source": "web"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 431,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 133
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 108,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 30,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "peek",
+            "webAllocated": true,
+            "webHwnd": 120786774,
+            "webOwner": true
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 1,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "closed-to-native",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Downloading Tiny tray app in Rust, full walkthrough, 38%. Also Link copied: example.invalid"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 40,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "link",
+                "event": {
+                  "duration": null,
+                  "kind": "linkDetected",
+                  "site": "example.invalid",
+                  "title": null,
+                  "url": "https://example.invalid/dropped-video"
+                },
+                "id": "link"
+              },
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "download",
+                "event": {
+                  "eta": "1:12",
+                  "jobId": "surface-job",
+                  "kind": "downloadProgress",
+                  "percent": 38.0,
+                  "speed": "4.2 MB/s",
+                  "title": "Tiny tray app in Rust, full walkthrough"
+                },
+                "id": "download:surface-job"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 7260,
+          "wakeups": 40
+        },
+        "desktop": {
+          "cursor": {
+            "x": 120,
+            "y": 400
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 35,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 40.0,
+              "w": 128.0,
+              "x": 296.0,
+              "y": 0.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 191,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 831,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 161
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 114,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 40,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      }
+    },
+    {
+      "after": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Downloading Tiny tray app in Rust, full walkthrough, 38%. Also Link copied: example.invalid"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 40,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "link",
+                "event": {
+                  "duration": null,
+                  "kind": "linkDetected",
+                  "site": "example.invalid",
+                  "title": null,
+                  "url": "https://example.invalid/dropped-video"
+                },
+                "id": "link"
+              },
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "download",
+                "event": {
+                  "eta": "1:12",
+                  "jobId": "surface-job",
+                  "kind": "downloadProgress",
+                  "percent": 38.0,
+                  "speed": "4.2 MB/s",
+                  "title": "Tiny tray app in Rust, full walkthrough"
+                },
+                "id": "download:surface-job"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 5953,
+          "wakeups": 40
+        },
+        "desktop": {
+          "cursor": {
+            "x": 120,
+            "y": 400
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 35,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 40.0,
+              "w": 128.0,
+              "x": 296.0,
+              "y": 0.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 191,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 834,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 164
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 116,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 40,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "before": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Downloading Tiny tray app in Rust, full walkthrough, 38%. Also Link copied: example.invalid"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 40,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "link",
+                "event": {
+                  "duration": null,
+                  "kind": "linkDetected",
+                  "site": "example.invalid",
+                  "title": null,
+                  "url": "https://example.invalid/dropped-video"
+                },
+                "id": "link"
+              },
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "download",
+                "event": {
+                  "eta": "1:12",
+                  "jobId": "surface-job",
+                  "kind": "downloadProgress",
+                  "percent": 38.0,
+                  "speed": "4.2 MB/s",
+                  "title": "Tiny tray app in Rust, full walkthrough"
+                },
+                "id": "download:surface-job"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 6758,
+          "wakeups": 40
+        },
+        "desktop": {
+          "cursor": {
+            "x": 120,
+            "y": 400
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 35,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 40.0,
+              "w": 128.0,
+              "x": 296.0,
+              "y": 0.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 191,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 832,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 162
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 115,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 40,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "case": "quiet-native"
+    }
+  ],
+  "isolatedProfile": true,
+  "executableSha256": "c93e757b2e475cf31dd8fbe9583b42cf1805550a2a7eac5b31c2ad610283f170",
+  "captures": [
+    {
+      "file": "v75-native-surfaces-f-idle.png",
+      "sha256": "de28ba1cc3676a656a2d4f846544fcf526f783a530ed52eb1f4ce8543bebc7f6",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Idle"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 2,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": null,
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 2
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 1,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 42.0,
+              "w": 128.0,
+              "x": 296.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 1,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 4,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 3
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 3,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 0,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "idle",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 3083,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-download.png",
+      "sha256": "758d7bace9cb8a8ac2f6fd94f6e23878e749998fd14bf8b59cfb07af10733b21",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Downloading Tiny tray app in Rust, full walkthrough, 38%"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 3,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "download",
+                "event": {
+                  "eta": "1:12",
+                  "jobId": "surface-job",
+                  "kind": "downloadProgress",
+                  "percent": 38.0,
+                  "speed": "4.2 MB/s",
+                  "title": "Tiny tray app in Rust, full walkthrough"
+                },
+                "id": "download:surface-job"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 3
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 2,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 336.0,
+              "x": 192.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 2,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 10,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 8
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 6,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 1,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 7205,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-link.png",
+      "sha256": "6a032baddbdb75425cb12ad591bad022092e6873119067bf83a741ea29d91497",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Link copied: Native link fixture"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 5,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "link",
+                "event": {
+                  "duration": 768,
+                  "kind": "linkDetected",
+                  "site": "Fixture",
+                  "title": "Native link fixture",
+                  "url": "https://example.invalid/video"
+                },
+                "id": "link"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 7227,
+          "wakeups": 5
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 4,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 352.0,
+              "x": 184.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 4,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 18,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 14
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 11,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 3,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 7474,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-media.png",
+      "sha256": "c1ea9f415ed0e9c60ac054aa5c737fd29e1305be8b3ce4e3b020862b3d9d7fda",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Playing: Night Drive, Kiln"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 7,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "media",
+                "event": {
+                  "art": null,
+                  "artist": "Kiln",
+                  "kind": "mediaChanged",
+                  "playing": true,
+                  "sessionId": "fixture-media",
+                  "timeline": {
+                    "durationS": 201,
+                    "positionS": 84
+                  },
+                  "title": "Night Drive"
+                },
+                "id": "media:fixture-media"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 7
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 6,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 288.0,
+              "x": 216.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 6,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 27,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 21
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 16,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 5,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 3916,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-timer.png",
+      "sha256": "7032c2b3e845cfbede65b229f8bddede34a15af2de986c58d53597bbf943de78",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Timer Focus, 24:13 remaining"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 9,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "timer",
+                "event": {
+                  "id": "fixture-timer",
+                  "kind": "timerTick",
+                  "label": "Focus",
+                  "remainingS": 1453
+                },
+                "id": "timer:fixture-timer"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 9
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 8,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 256.0,
+              "x": 232.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 8,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 35,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 27
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 21,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 7,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 5408,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-privacy.png",
+      "sha256": "0817c59a1dedac4579c34faf76a6ac16bd46b16feb7fb432f665a82cce7c1273",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Microphone in use by Fixture call"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 11,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "privacy",
+                "event": {
+                  "camera": [],
+                  "kind": "privacyChanged",
+                  "mic": [
+                    "Fixture call"
+                  ]
+                },
+                "id": "privacy"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 11
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 10,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 248.0,
+              "x": 236.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 10,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 43,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 33
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 26,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 9,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 5009,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-power.png",
+      "sha256": "54574d36f9a9bcaa201530b659a8aea463603619d17515af44348d677335c5c2",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Battery 82%, charging"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 13,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "power",
+                "event": {
+                  "charging": true,
+                  "kind": "powerChanged",
+                  "percent": 82,
+                  "pluggedIn": null
+                },
+                "id": "power"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 3215,
+          "wakeups": 13
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 12,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 248.0,
+              "x": 236.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 12,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 51,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 39
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 31,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 11,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 5490,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-done.png",
+      "sha256": "3acb1e4990b16cfb4581d54bfa17b06d1ba0e2dd9156cca96442feb5e83902c4",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Download complete: saved-video.mp4"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 15,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": true,
+                "bubbleOnly": false,
+                "category": "result",
+                "event": {
+                  "jobId": "fixture-done",
+                  "kind": "downloadDone",
+                  "path": "C:\\Capture\\saved-video.mp4"
+                },
+                "id": "downloadDone:fixture-done"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 3324,
+          "wakeups": 15
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 14,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 364.0,
+              "x": 178.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 14,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 59,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 45
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 36,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 13,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 7124,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-error.png",
+      "sha256": "2a2a2b96e0461eb4f6165e80609269a5b0ad71a62631d255cbf48420c20657b7",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Download failed: Download failed"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 17,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": true,
+                "bubbleOnly": false,
+                "category": "download",
+                "event": {
+                  "error": "Unknown",
+                  "jobId": "fixture-error",
+                  "kind": "downloadFailed"
+                },
+                "id": "downloadFailed:fixture-error"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 17
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 16,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 364.0,
+              "x": 178.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 16,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 68,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 52
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 41,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 15,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 6206,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-note.png",
+      "sha256": "dfdbfd46b2ab4b48f2614695ad5a00886687827ddf7e04de8f3cce9ad9720af7",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Note saved to Tack · Inbox"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 19,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": true,
+                "bubbleOnly": false,
+                "category": "result",
+                "event": {
+                  "cardId": "fixture-note",
+                  "destination": "Tack · Inbox",
+                  "kind": "noteSaved"
+                },
+                "id": "note:fixture-note"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 3237,
+          "wakeups": 19
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 18,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 288.0,
+              "x": 216.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 18,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 77,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 59
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 46,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 17,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 5664,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-moved.png",
+      "sha256": "0800e15f90988332f9dce1f5c4084182879d10ad3f8458281a6b965d3c40929c",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Moved 3 files to Invoices. Undo available"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 21,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": true,
+                "bubbleOnly": false,
+                "category": "result",
+                "event": {
+                  "count": 3,
+                  "destination": "C:\\Capture\\Invoices",
+                  "kind": "filesMoved",
+                  "opId": "fixture-move",
+                  "undoable": true,
+                  "verb": "moved"
+                },
+                "id": "files:fixture-move"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 7211,
+          "wakeups": 21
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 20,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 328.0,
+              "x": 196.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 20,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 86,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 66
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 51,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 19,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 7103,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-result.png",
+      "sha256": "a0f5b8d25aaa6e0fa4fd92f4f5ac76f2f105a1bced19285389e764b046eb1d02",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Result: clip.mp4"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 23,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": true,
+                "bubbleOnly": false,
+                "category": "result",
+                "event": {
+                  "afterBytes": 19600000,
+                  "beforeBytes": 42000000,
+                  "jobId": "fixture-result",
+                  "kind": "toolResult",
+                  "note": "Fits Discord",
+                  "path": "C:\\Capture\\clip.mp4"
+                },
+                "id": "toolResult:fixture-result"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 3219,
+          "wakeups": 23
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 22,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 356.0,
+              "x": 182.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 22,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 95,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 73
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 56,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 21,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 7268,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-tool.png",
+      "sha256": "c9250cff13faf6808844694ac984c7674a0a217eea96dad6dd32fb4bb01f3a65",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Fit for Discord · try 1 of 3, 64% (Running)"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 25,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "tool",
+                "event": {
+                  "jobId": "fixture-tool",
+                  "kind": "toolJob",
+                  "label": "Fit for Discord · try 1 of 3",
+                  "percent": 64.0,
+                  "state": "running",
+                  "toolId": "fit"
+                },
+                "id": "tool:fixture-tool"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 25
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 24,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 316.0,
+              "x": 202.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 24,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 104,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 80
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 61,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 23,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 6649,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-volume.png",
+      "sha256": "40ffefdb6dddb3cce4d7e4c4c4442fb91ea905e30d01d98be4c5896a8a31a24d",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Volume 64%"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 27,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": null,
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "result",
+                "event": {
+                  "kind": "volumeChanged",
+                  "muted": false,
+                  "percent": 64
+                },
+                "id": "volume"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": 721,
+          "wakeups": 27
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 26,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 288.0,
+              "x": 216.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 26,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 113,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 87
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 66,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 25,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 4394,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    },
+    {
+      "file": "v75-native-surfaces-f-split.png",
+      "sha256": "b9dbcca798eab59dc5fa1632a3a083118bd1ee0946334f7f1891e9244d0d2589",
+      "snapshot": {
+        "accessibilityNames": {
+          "island": "Nabbit island. Downloading Tiny tray app in Rust, full walkthrough, 38%. Also Timer Focus, 24:13 remaining"
+        },
+        "activity": {
+          "preferences": {
+            "disabled": [],
+            "focusMode": false,
+            "hiddenUntilMs": null,
+            "order": [
+              "privacy",
+              "timerEnding",
+              "download",
+              "tool",
+              "link",
+              "result",
+              "media",
+              "timer",
+              "power"
+            ],
+            "showAlertsOverFullscreen": false
+          },
+          "revision": 30,
+          "syncState": "localOnly",
+          "views": [
+            {
+              "bubble": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "timer",
+                "event": {
+                  "id": "split-timer",
+                  "kind": "timerTick",
+                  "label": "Focus",
+                  "remainingS": 1453
+                },
+                "id": "timer:split-timer"
+              },
+              "focusMode": false,
+              "fullscreen": false,
+              "gate": "visible",
+              "label": "island",
+              "primary": {
+                "alert": false,
+                "bubbleOnly": false,
+                "category": "download",
+                "event": {
+                  "eta": "1:12",
+                  "jobId": "surface-job",
+                  "kind": "downloadProgress",
+                  "percent": 38.0,
+                  "speed": "4.2 MB/s",
+                  "title": "Tiny tray app in Rust, full walkthrough"
+                },
+                "id": "download:surface-job"
+              },
+              "queue": [],
+              "userHidden": false
+            }
+          ]
+        },
+        "activityScheduler": {
+          "nextDeadlineMs": null,
+          "wakeups": 30
+        },
+        "desktop": {
+          "cursor": {
+            "x": 1000,
+            "y": 700
+          },
+          "monitors": [
+            {
+              "bounds": {
+                "height": 1080,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              },
+              "id": "primary",
+              "name": "Fixture primary",
+              "primary": true,
+              "scaleFactor": 1.0,
+              "workArea": {
+                "height": 1032,
+                "width": 1920,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "topTaskbar": null
+        },
+        "foreground": {
+          "cloaked": false,
+          "desktop": false,
+          "maximised": false,
+          "minimised": false,
+          "monitor": null,
+          "notificationState": null,
+          "ownProcess": false,
+          "rect": null,
+          "visible": false,
+          "windowId": 0
+        },
+        "hosts": [
+          {
+            "commits": 28,
+            "hwnd": 60099796,
+            "placement": {
+              "bounds": {
+                "height": 460,
+                "width": 720,
+                "x": 600,
+                "y": 0
+              },
+              "dpiScale": 1.0,
+              "label": "island",
+              "monitorId": "primary",
+              "renderScale": 1.0,
+              "shape": "island",
+              "sizeScale": 1.0
+            },
+            "warp": false
+          }
+        ],
+        "input": [
+          {
+            "decision": {
+              "dragging": false,
+              "hidden": false,
+              "interactive": false,
+              "pollMs": 500
+            },
+            "hitrect": {
+              "h": 48.0,
+              "w": 314.0,
+              "x": 203.0,
+              "y": -2.0
+            },
+            "interactive": false,
+            "label": "island",
+            "revision": 28,
+            "source": "native"
+          }
+        ],
+        "inputWatcher": {
+          "cursorSamples": 121,
+          "fixtureReadRetries": 0,
+          "foregroundEvents": 0,
+          "hookInstalled": true,
+          "ownForegroundEvents": 0,
+          "systemSamples": 93
+        },
+        "keyboard": {
+          "acquired": 0,
+          "cancelled": 0,
+          "denied": 0,
+          "injectedFocus": true,
+          "lease": null,
+          "lost": 0,
+          "request": null,
+          "requests": 0,
+          "restoreAttempts": 0,
+          "restored": 0,
+          "shortcutError": null
+        },
+        "lastError": null,
+        "preferences": {
+          "enabled": true,
+          "fadeOverMaximized": true,
+          "hideOverFullscreen": true,
+          "monitorId": null,
+          "monitorMode": "followMouse",
+          "peekOnHoverMs": 180,
+          "scrollToChangeVolume": true,
+          "shape": "island",
+          "size": "standard"
+        },
+        "reconciliations": 71,
+        "recovery": {
+          "automaticResume": false,
+          "interactive": true,
+          "resumes": 0,
+          "suspended": false
+        },
+        "recoveryError": null,
+        "renderer": "native",
+        "sessionNotificationError": null,
+        "sessionNotificationsRegistered": true,
+        "supported": true,
+        "surfaces": {
+          "island": {
+            "beforeDrag": null,
+            "closeAt": null,
+            "focusTab": null,
+            "generation": 27,
+            "hoverAt": null,
+            "opening": false,
+            "outgoingDrag": false,
+            "pending": null,
+            "state": "live",
+            "webAllocated": false,
+            "webHwnd": 0,
+            "webOwner": false
+          }
+        },
+        "topmostReassertions": 0,
+        "visibility": [
+          {
+            "base": "visible",
+            "label": "island",
+            "mode": "visible",
+            "opacity": 1.0,
+            "reason": "none",
+            "revision": 1
+          }
+        ],
+        "webviews": 0,
+        "windowOrder": [
+          {
+            "label": "island",
+            "webAboveNative": null
+          }
+        ]
+      },
+      "image": {
+        "width": 720,
+        "height": 460,
+        "bytes": 7801,
+        "originalDeviceResolution": true,
+        "transparentMargin": true
+      }
+    }
+  ],
+  "acceptanceMode": false,
+  "externalForegroundChanges": [],
+  "keyboardMode": false,
+  "gracefulExit": true,
+  "displaySettingsUntouched": true,
+  "realCursorUntouched": true,
+  "noAppOrDescendantActivation": true,
+  "scale": 1.0
+}

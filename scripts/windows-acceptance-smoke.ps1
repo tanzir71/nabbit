@@ -39,7 +39,8 @@ $RetentionOld = "nabbit retention old " + [guid]::NewGuid().ToString()
 $RetentionPinned = "nabbit retention pinned " + [guid]::NewGuid().ToString()
 $RetentionFresh = "nabbit retention fresh " + [guid]::NewGuid().ToString()
 $ClearMarker = "nabbit clear " + [guid]::NewGuid().ToString()
-$ClearBlobPath = Join-Path $SmokeAppDataRoot "clear-blob.bin"
+$ClearBlobPath = Join-Path $SmokeAppDataDir "clear-blob.bin"
+$ClearExternalPath = Join-Path $SmokeAppDataRoot "external-reference.bin"
 
 function Assert-Tool($Name) {
   if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) {
@@ -319,7 +320,10 @@ try {
   Add-Result "retention GC" "30-day launch GC deleted expired unpinned row and kept pinned/fresh rows"
 
   Set-Content -LiteralPath $ClearBlobPath -Value "blob" -Encoding UTF8
+  Set-Content -LiteralPath $ClearExternalPath -Value "external owned fixture" -Encoding UTF8
+  $externalHash = (Get-FileHash -LiteralPath $ClearExternalPath -Algorithm SHA256).Hash
   Invoke-SqliteExec "INSERT INTO clipboard_entries(id, content_type, content, preview, hash, source_app, pinned, created_at, last_used_at, blob_path) VALUES (?1, 'text', ?2, ?2, ?3, 'Smoke', 0, ?4, ?4, ?5)" @([guid]::NewGuid().ToString(), $ClearMarker, ("hash-" + [guid]::NewGuid().ToString()), $freshDate, $ClearBlobPath)
+  Invoke-SqliteExec "INSERT INTO clipboard_entries(id, content_type, content, preview, hash, source_app, pinned, created_at, last_used_at, blob_path) VALUES (?1, 'text', ?2, ?2, ?3, 'Smoke', 0, ?4, ?4, ?5)" @([guid]::NewGuid().ToString(), "$ClearMarker external", ("hash-" + [guid]::NewGuid().ToString()), $freshDate, $ClearExternalPath)
   $clearStatus = Invoke-AcceptanceCommand "clear-history" "clear-history.done"
   if ($clearStatus -ne "ok") {
     throw "App clear-history command failed: $clearStatus"
@@ -331,7 +335,10 @@ try {
   if (Test-Path -LiteralPath $ClearBlobPath) {
     throw "Clear-all verification left blob file at $ClearBlobPath."
   }
-  Add-Result "clear all history" "app command returned ok; clipboard_entries emptied and blob file removed"
+  if (-not (Test-Path -LiteralPath $ClearExternalPath) -or (Get-FileHash -LiteralPath $ClearExternalPath -Algorithm SHA256).Hash -ne $externalHash) {
+    throw 'Clear-all changed an external file reference outside the app-data directory.'
+  }
+  Add-Result "clear all history" "app command returned ok; clipboard_entries emptied, owned blob removed and external file reference preserved exactly"
 
   $videoJob = Start-FakeDownload "https://example.invalid/nabbit/video" "1080p"
   $audioJob = Start-FakeDownload "https://example.invalid/nabbit/audio" "audio_mp3"

@@ -1,0 +1,2716 @@
+{
+  "passed": false,
+  "failure": {
+    "message": "Capture must be stable\n+ actual - expected\n\n+ '65a19e6a096a70f0d62293ab3794bc19d11267cf6137208cefe7992976ae6861'\n- 'd90353cd33215e0d85d2e4f43ccded6984cd21be78bf798223558f4dc09d1557'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Capture must be stable\n+ actual - expected\n\n+ '65a19e6a096a70f0d62293ab3794bc19d11267cf6137208cefe7992976ae6861'\n- 'd90353cd33215e0d85d2e4f43ccded6984cd21be78bf798223558f4dc09d1557'\n\n    at capture (file:///D:/claude-upgrade-26/nabbit/scripts/capture-native-registry-acceptance.mjs:265:10)\n    at async file:///D:/claude-upgrade-26/nabbit/scripts/capture-native-registry-acceptance.mjs:485:9"
+  },
+  "checks": [
+    "The current executable matches the complete registry fixture; every file extension and clipboard image uses exactly the registry accepts contract.",
+    "All three quiet notification states suppress both primary and secondary drop tools; ordinary notification state restores accepted actions."
+  ],
+  "captures": [
+    {
+      "role": "defaults-encode-qr-qr",
+      "raster": {
+        "opaque": 455412,
+        "min": 13,
+        "max": 242
+      },
+      "file": "v75-native-registry-e-defaults-encode-qr-qr@2x.png",
+      "sha256": "77f5e87ed83c616bb4194d24093443c843b7aedb59f91e7d61e10ab45e7438ea",
+      "bytes": 43466,
+      "width": 880,
+      "height": 518,
+      "logicalBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 259
+      },
+      "contentBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 259
+      },
+      "scale": 2,
+      "repeatMatches": true
+    },
+    {
+      "role": "defaults-split-pdf-split",
+      "raster": {
+        "opaque": 622612,
+        "min": 13,
+        "max": 255
+      },
+      "file": "v75-native-registry-e-defaults-split-pdf-split@2x.png",
+      "sha256": "1285df24f2889c4a6873c61e0a517c5e4fdd12d7715121c295f4f0bf3a5acf5f",
+      "bytes": 48191,
+      "width": 880,
+      "height": 708,
+      "logicalBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 354
+      },
+      "contentBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 354
+      },
+      "scale": 2,
+      "repeatMatches": true
+    },
+    {
+      "role": "defaults-fit-size-discord",
+      "raster": {
+        "opaque": 937652,
+        "min": 13,
+        "max": 242
+      },
+      "file": "v75-native-registry-e-defaults-fit-size-discord@2x.png",
+      "sha256": "b69ba6ca1a4eec2c2cbf815d1784e4c39c287907d4a784427b13f8146957d1e6",
+      "bytes": 113731,
+      "width": 880,
+      "height": 1066,
+      "logicalBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 533
+      },
+      "contentBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 533
+      },
+      "scale": 2,
+      "repeatMatches": true
+    }
+  ],
+  "results": {
+    "jobs": [
+      {
+        "id": "aea0301f-3f52-4a2c-b706-104aeb6d0913",
+        "request": {
+          "requestId": "aea0301f-3f52-4a2c-b706-104aeb6d0913",
+          "toolId": "encode-qr",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\QR text.txt",
+          "presetId": "qr",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "qr",
+          "name": "QR",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:14.884098500+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\QR text (QR).png",
+        "beforeBytes": 36,
+        "afterBytes": 2049,
+        "note": "QR",
+        "error": null,
+        "outputHash": "cb8791b05f829d874d5fa3b7e0393a93fb24b794f095409abd7dc7540ad6161b",
+        "outputIdentity": "833977120:524288:2394904",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-aea0301f-3f52-4a2c-b706-104aeb6d0913.png",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": null,
+        "mediaReport": null,
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\QR text.txt",
+            "sha256": "ad0896cc5d4b23c3a63298c3732d3922d585022b22907a0f5cd07c673e6b537b"
+          }
+        ]
+      },
+      {
+        "id": "db8cc61b-736c-43d2-a969-859cfc1c20a8",
+        "request": {
+          "requestId": "db8cc61b-736c-43d2-a969-859cfc1c20a8",
+          "toolId": "merge-pdf",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Page 1.pdf",
+          "presetId": "pdf",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [
+              "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Page 2.pdf"
+            ],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "pdf",
+          "name": "Make PDF",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:16.348447300+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Page 1 (Make PDF).pdf",
+        "beforeBytes": 48960,
+        "afterBytes": 48281,
+        "note": "Make PDF",
+        "error": null,
+        "outputHash": "aec04ac7360a708b746d2b9b8cc61ced22b36ed3ef6cd4c8c103462f28d0317c",
+        "outputIdentity": "833977120:524288:2394905",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-db8cc61b-736c-43d2-a969-859cfc1c20a8.pdf",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": null,
+        "mediaReport": null,
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Page 1.pdf",
+            "sha256": "408754150037c9428d8d224af68aaa2abd076f213cc5dcff1aa4887d3742a191"
+          },
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Page 2.pdf",
+            "sha256": "09f16921dd48b5ebeba957276c99d5331be73929b1678b4be9ca0bfa331ca492"
+          }
+        ]
+      },
+      {
+        "id": "63493d65-d1b9-4ad6-8b20-c47dca15686f",
+        "request": {
+          "requestId": "63493d65-d1b9-4ad6-8b20-c47dca15686f",
+          "toolId": "split-pdf",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Page 1.pdf",
+          "presetId": "split",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": [
+              1
+            ]
+          }
+        },
+        "preset": {
+          "id": "split",
+          "name": "Split PDF",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:21.980785800+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Page 1 (Split PDF).pdf",
+        "beforeBytes": 24480,
+        "afterBytes": 24258,
+        "note": "Split PDF",
+        "error": null,
+        "outputHash": "d9ba69ef54886f5e09924cfbd9eeec0a9fdb604f4f8ff13767e90ab3a0d998f1",
+        "outputIdentity": "833977120:327680:2395436",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-63493d65-d1b9-4ad6-8b20-c47dca15686f.pdf",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": null,
+        "mediaReport": null,
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Page 1.pdf",
+            "sha256": "408754150037c9428d8d224af68aaa2abd076f213cc5dcff1aa4887d3742a191"
+          }
+        ]
+      },
+      {
+        "id": "9a705840-b54f-4347-9305-99963f1eb933",
+        "request": {
+          "requestId": "9a705840-b54f-4347-9305-99963f1eb933",
+          "toolId": "images-pdf",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1.png",
+          "presetId": "pdf",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [
+              "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 2.png"
+            ],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "pdf",
+          "name": "Make PDF",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:23.502448100+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1 (Make PDF).pdf",
+        "beforeBytes": 26934,
+        "afterBytes": 76477,
+        "note": "Make PDF",
+        "error": null,
+        "outputHash": "edb341af39e8daa8d7234d8beb2e0fd75e81a15aee339fa2093eebf3f3447389",
+        "outputIdentity": "833977120:458752:2395293",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-9a705840-b54f-4347-9305-99963f1eb933.pdf",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": null,
+        "mediaReport": null,
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1.png",
+            "sha256": "3a6db748f4e9f8962c8de945817f9afaa26eaadd8f82f1455d4ecdb5689a5a55"
+          },
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 2.png",
+            "sha256": "3a6db748f4e9f8962c8de945817f9afaa26eaadd8f82f1455d4ecdb5689a5a55"
+          }
+        ]
+      },
+      {
+        "id": "1a14669f-5023-4949-9d43-69fc20e877c8",
+        "request": {
+          "requestId": "1a14669f-5023-4949-9d43-69fc20e877c8",
+          "toolId": "pdf-png",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Page 1.pdf",
+          "presetId": "png",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": [
+              1
+            ]
+          }
+        },
+        "preset": {
+          "id": "png",
+          "name": "To PNG",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:24.911400+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Page 1 (To PNG).png",
+        "beforeBytes": 24480,
+        "afterBytes": 123526,
+        "note": "To PNG",
+        "error": null,
+        "outputHash": "1062103ac46a9ae17d343c960fb46b82ab74c9114b56563a44ff6f6c76782d75",
+        "outputIdentity": "833977120:327680:2395441",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-1a14669f-5023-4949-9d43-69fc20e877c8.png",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": null,
+        "mediaReport": null,
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Page 1.pdf",
+            "sha256": "408754150037c9428d8d224af68aaa2abd076f213cc5dcff1aa4887d3742a191"
+          }
+        ]
+      },
+      {
+        "id": "c44ebe69-9358-4388-8e8a-fd67a4eb89e1",
+        "request": {
+          "requestId": "c44ebe69-9358-4388-8e8a-fd67a4eb89e1",
+          "toolId": "image-text",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1.png",
+          "presetId": "text",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "text",
+          "name": "Text",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:29.508900100+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1 (Text).txt",
+        "beforeBytes": 13467,
+        "afterBytes": 10,
+        "note": "Text",
+        "error": null,
+        "outputHash": "353489517778586272c0fd3ad0ab6f274c4b1490d968c72a773533bf5470d65a",
+        "outputIdentity": "833977120:655360:2395015",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-c44ebe69-9358-4388-8e8a-fd67a4eb89e1.txt",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": null,
+        "mediaReport": null,
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1.png",
+            "sha256": "3a6db748f4e9f8962c8de945817f9afaa26eaadd8f82f1455d4ecdb5689a5a55"
+          }
+        ]
+      },
+      {
+        "id": "734d224c-dff4-4102-ac73-8b3aa04f6bbd",
+        "request": {
+          "requestId": "734d224c-dff4-4102-ac73-8b3aa04f6bbd",
+          "toolId": "decode-qr",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\QR text (QR).png",
+          "presetId": "text",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "text",
+          "name": "Text",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:31.191658100+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\QR text (QR) (Text).txt",
+        "beforeBytes": 2049,
+        "afterBytes": 36,
+        "note": "Text",
+        "error": null,
+        "outputHash": "ad0896cc5d4b23c3a63298c3732d3922d585022b22907a0f5cd07c673e6b537b",
+        "outputIdentity": "833977120:327680:2390590",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-734d224c-dff4-4102-ac73-8b3aa04f6bbd.txt",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": null,
+        "mediaReport": null,
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\QR text (QR).png",
+            "sha256": "cb8791b05f829d874d5fa3b7e0393a93fb24b794f095409abd7dc7540ad6161b"
+          }
+        ]
+      },
+      {
+        "id": "9ab02a51-bbe3-4e7e-b50c-39234b8398b5",
+        "request": {
+          "requestId": "9ab02a51-bbe3-4e7e-b50c-39234b8398b5",
+          "toolId": "smaller-image",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Noise.png",
+          "presetId": "smaller",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": 85,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "smaller",
+          "name": "Make smaller",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:33.009088300+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Noise (Make smaller).png",
+        "beforeBytes": 2769436,
+        "afterBytes": 2765813,
+        "note": "Make smaller",
+        "error": null,
+        "outputHash": "58f0c9fd7fe2629f5bd632ec6471f5f4bbc05e1046a4e44e52ab663988f58d76",
+        "outputIdentity": "833977120:393216:2394909",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-9ab02a51-bbe3-4e7e-b50c-39234b8398b5.png",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": null,
+        "mediaReport": null,
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Noise.png",
+            "sha256": "306e01ff8b440ed810fddb9cfc645fbd76a80140a75009560903fed7d98ef5c2"
+          }
+        ]
+      },
+      {
+        "id": "4dedb328-8113-40ec-91d1-536bbb1375b9",
+        "request": {
+          "requestId": "4dedb328-8113-40ec-91d1-536bbb1375b9",
+          "toolId": "to-mp4",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "mp4",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "mp4",
+          "name": "To MP4",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:35.363995600+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (To MP4).mp4",
+        "beforeBytes": 309569,
+        "afterBytes": 309569,
+        "note": "Remuxed without re-encoding",
+        "error": null,
+        "outputHash": "48b4042ff1d5d990328c522358dbda03f268d69fdd940e756126382402632aa5",
+        "outputIdentity": "833977120:458752:2394940",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-4dedb328-8113-40ec-91d1-536bbb1375b9.mp4",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "copy",
+          "remuxed": true,
+          "attempts": [],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "d8f0653b-22d8-4564-8b8a-b5efa1cb63b7",
+        "request": {
+          "requestId": "d8f0653b-22d8-4564-8b8a-b5efa1cb63b7",
+          "toolId": "fit-size",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "discord",
+          "options": {
+            "mode": "exact",
+            "maxMb": 20,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "discord",
+          "name": "Fit for Discord",
+          "maxMb": 20,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:42.779772800+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (Fit for Discord).mp4",
+        "beforeBytes": 309569,
+        "afterBytes": 904800,
+        "note": "Fits Discord",
+        "error": null,
+        "outputHash": "81f7a8a8ceb260d62397c0a1e7c33918fc5fe9833dc7d4f02b811911f6065cb1",
+        "outputIdentity": "833977120:524288:2395432",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-d8f0653b-22d8-4564-8b8a-b5efa1cb63b7.mp4",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "libx264",
+          "remuxed": false,
+          "attempts": [
+            {
+              "number": 1,
+              "encoder": "libx264",
+              "plan": {
+                "targetBytes": 20000000,
+                "seconds": 3,
+                "width": 480,
+                "height": 270,
+                "videoKbps": 51605,
+                "audioKbps": 128,
+                "mono": false,
+                "estimatedBytes": 19399875
+              },
+              "bytes": 904800,
+              "sourceHash": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc",
+              "fits": true
+            }
+          ],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "bfffba51-25a7-4ddb-8cb5-66af3807d1ab",
+        "request": {
+          "requestId": "bfffba51-25a7-4ddb-8cb5-66af3807d1ab",
+          "toolId": "fit-size",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "email",
+          "options": {
+            "mode": "exact",
+            "maxMb": 25,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "email",
+          "name": "Fit for email",
+          "maxMb": 25,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:46.391015100+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (Fit for email).mp4",
+        "beforeBytes": 309569,
+        "afterBytes": 905067,
+        "note": "Fits email",
+        "error": null,
+        "outputHash": "bd94348ca7db358f967a9b9fbe77cf6df20ae063d3f5f1d65f29298ba430ccb1",
+        "outputIdentity": "833977120:458752:2395445",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-bfffba51-25a7-4ddb-8cb5-66af3807d1ab.mp4",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "libx264",
+          "remuxed": false,
+          "attempts": [
+            {
+              "number": 1,
+              "encoder": "libx264",
+              "plan": {
+                "targetBytes": 25000000,
+                "seconds": 3,
+                "width": 480,
+                "height": 270,
+                "videoKbps": 64538,
+                "audioKbps": 128,
+                "mono": false,
+                "estimatedBytes": 24249750
+              },
+              "bytes": 905067,
+              "sourceHash": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc",
+              "fits": true
+            }
+          ],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "1a7b4fa2-e072-44a7-bc5e-56b954a9ab72",
+        "request": {
+          "requestId": "1a7b4fa2-e072-44a7-bc5e-56b954a9ab72",
+          "toolId": "fit-size",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "outlook",
+          "options": {
+            "mode": "exact",
+            "maxMb": 10,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "outlook",
+          "name": "Fit for Outlook",
+          "maxMb": 10,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:32:53.069967500+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (Fit for Outlook).mp4",
+        "beforeBytes": 309569,
+        "afterBytes": 904800,
+        "note": "Fits Outlook",
+        "error": null,
+        "outputHash": "284ccef5748a223fa7edc365e90cc4c24eeef93b1da4733f8eda98f4b3c3eead",
+        "outputIdentity": "833977120:327680:2395472",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-1a7b4fa2-e072-44a7-bc5e-56b954a9ab72.mp4",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "libx264",
+          "remuxed": false,
+          "attempts": [
+            {
+              "number": 1,
+              "encoder": "libx264",
+              "plan": {
+                "targetBytes": 10000000,
+                "seconds": 3,
+                "width": 480,
+                "height": 270,
+                "videoKbps": 25738,
+                "audioKbps": 128,
+                "mono": false,
+                "estimatedBytes": 9699750
+              },
+              "bytes": 904800,
+              "sourceHash": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc",
+              "fits": true
+            }
+          ],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "6993501a-c520-4a0c-8e7c-9417af2ae72b",
+        "request": {
+          "requestId": "6993501a-c520-4a0c-8e7c-9417af2ae72b",
+          "toolId": "fit-size",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "whatsapp",
+          "options": {
+            "mode": "exact",
+            "maxMb": 100,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "whatsapp",
+          "name": "Fit for WhatsApp",
+          "maxMb": 100,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:33:05.635720200+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (Fit for WhatsApp).mp4",
+        "beforeBytes": 309569,
+        "afterBytes": 905918,
+        "note": "Fits WhatsApp",
+        "error": null,
+        "outputHash": "76de15ea422077481e6211b42a3ad9b0942453382a466390609eedbf9285a622",
+        "outputIdentity": "833977120:327680:2395515",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-6993501a-c520-4a0c-8e7c-9417af2ae72b.mp4",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "libx264",
+          "remuxed": false,
+          "attempts": [
+            {
+              "number": 1,
+              "encoder": "libx264",
+              "plan": {
+                "targetBytes": 100000000,
+                "seconds": 3,
+                "width": 480,
+                "height": 270,
+                "videoKbps": 258538,
+                "audioKbps": 128,
+                "mono": false,
+                "estimatedBytes": 96999750
+              },
+              "bytes": 905918,
+              "sourceHash": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc",
+              "fits": true
+            }
+          ],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "19aae57d-ee58-4c74-872d-3f33ab3e0707",
+        "request": {
+          "requestId": "19aae57d-ee58-4c74-872d-3f33ab3e0707",
+          "toolId": "fit-size",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "custom-fit",
+          "options": {
+            "mode": "exact",
+            "maxMb": 20,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "custom-fit",
+          "name": "Fit under a size",
+          "maxMb": 20,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:33:31.455976600+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (Fit under a size).mp4",
+        "beforeBytes": 309569,
+        "afterBytes": 904800,
+        "note": "Fits Fit under a size",
+        "error": null,
+        "outputHash": "81f7a8a8ceb260d62397c0a1e7c33918fc5fe9833dc7d4f02b811911f6065cb1",
+        "outputIdentity": "833977120:393216:2395465",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-19aae57d-ee58-4c74-872d-3f33ab3e0707.mp4",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "libx264",
+          "remuxed": false,
+          "attempts": [
+            {
+              "number": 1,
+              "encoder": "libx264",
+              "plan": {
+                "targetBytes": 20000000,
+                "seconds": 3,
+                "width": 480,
+                "height": 270,
+                "videoKbps": 51605,
+                "audioKbps": 128,
+                "mono": false,
+                "estimatedBytes": 19399875
+              },
+              "bytes": 904800,
+              "sourceHash": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc",
+              "fits": true
+            }
+          ],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "2758ebbd-dae3-466c-b122-625f0087957f",
+        "request": {
+          "requestId": "2758ebbd-dae3-466c-b122-625f0087957f",
+          "toolId": "trim-video",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "trim",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": {
+              "startMs": 0,
+              "endMs": 3000
+            },
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "trim",
+          "name": "Trimmed",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:33:37.356119+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (Trimmed).mp4",
+        "beforeBytes": 309569,
+        "afterBytes": 188880,
+        "note": "Trimmed",
+        "error": null,
+        "outputHash": "f391d74426ddef75ab69f2d3f3bb18a37d4aaf57dfa975e13c1241ad8f86a943",
+        "outputIdentity": "833977120:458752:2395466",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-2758ebbd-dae3-466c-b122-625f0087957f.mp4",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "libx264",
+          "remuxed": false,
+          "attempts": [],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "f3a79698-17d4-4cdf-811e-8d960a908346",
+        "request": {
+          "requestId": "f3a79698-17d4-4cdf-811e-8d960a908346",
+          "toolId": "extract-mp3",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "mp3",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "mp3",
+          "name": "Extract audio",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:33:41.142772800+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (Extract audio).mp3",
+        "beforeBytes": 309569,
+        "afterBytes": 73197,
+        "note": "Extract audio",
+        "error": null,
+        "outputHash": "4401bc1b7f6e46ee93356f7932e1137d17361d175bdb1ebbffd24227929aaa8f",
+        "outputIdentity": "833977120:393216:2395601",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-f3a79698-17d4-4cdf-811e-8d960a908346.mp3",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "libmp3lame",
+          "remuxed": false,
+          "attempts": [],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "687f6e04-a674-4bfa-badb-54d689236721",
+        "request": {
+          "requestId": "687f6e04-a674-4bfa-badb-54d689236721",
+          "toolId": "extract-m4a",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "m4a",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "m4a",
+          "name": "Extract audio",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:33:45.439043200+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (Extract audio).m4a",
+        "beforeBytes": 309569,
+        "afterBytes": 46809,
+        "note": "Extract audio",
+        "error": null,
+        "outputHash": "e531fe63b74bbe56c17a0e8c07f827aa43a971070afee0d925b662721e96ea93",
+        "outputIdentity": "833977120:393216:2395606",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-687f6e04-a674-4bfa-badb-54d689236721.m4a",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "aac",
+          "remuxed": false,
+          "attempts": [],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "342415d9-dd37-4591-874a-eb5251d9b0bf",
+        "request": {
+          "requestId": "342415d9-dd37-4591-874a-eb5251d9b0bf",
+          "toolId": "to-gif",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "gif",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "gif",
+          "name": "To GIF",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:33:49.537687800+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (To GIF).gif",
+        "beforeBytes": 309569,
+        "afterBytes": 1333533,
+        "note": "To GIF",
+        "error": null,
+        "outputHash": "eade22c5a73192118d634833bc43506fcf8f54e7e880115531d3fc87e72a6f72",
+        "outputIdentity": "833977120:393216:2395590",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-342415d9-dd37-4591-874a-eb5251d9b0bf.gif",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "gif",
+          "remuxed": false,
+          "attempts": [],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "feede617-db57-477b-b2cb-64b3c011f5e4",
+        "request": {
+          "requestId": "feede617-db57-477b-b2cb-64b3c011f5e4",
+          "toolId": "animated-webp",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "animated-webp",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "animated-webp",
+          "name": "Animated WebP",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:33:57.618019+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (Animated WebP).webp",
+        "beforeBytes": 309569,
+        "afterBytes": 324354,
+        "note": "Animated WebP",
+        "error": null,
+        "outputHash": "2fe4b585ee92ec8548b1a1288bb0b698b80c12026975d8f91ad9d1a4e08b0bfe",
+        "outputIdentity": "833977120:458752:2395604",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-feede617-db57-477b-b2cb-64b3c011f5e4.webp",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "libwebp_anim",
+          "remuxed": false,
+          "attempts": [],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "d2a3d2ae-cc31-4dd4-80d8-0f91720f8ec4",
+        "request": {
+          "requestId": "d2a3d2ae-cc31-4dd4-80d8-0f91720f8ec4",
+          "toolId": "strip-metadata",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+          "presetId": "strip",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "original",
+            "quality": null,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "strip",
+          "name": "Metadata removed",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:34:04.329794+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip (Metadata removed).mp4",
+        "beforeBytes": 309569,
+        "afterBytes": 309569,
+        "note": "Metadata removed",
+        "error": null,
+        "outputHash": "5ee7277ab47296edbbe9157b8fd2245c59422360bab7bbc3489377d1e9e4c0fe",
+        "outputIdentity": "833977120:458752:2395464",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-d2a3d2ae-cc31-4dd4-80d8-0f91720f8ec4.mp4",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": {
+          "durationMs": 3000,
+          "width": 480,
+          "height": 270,
+          "fps": 15,
+          "video": true,
+          "audio": true,
+          "channels": 1,
+          "videoCodec": "mpeg4",
+          "audioCodec": "aac",
+          "bytes": 309569
+        },
+        "mediaReport": {
+          "encoder": "copy",
+          "remuxed": false,
+          "attempts": [],
+          "warning": null
+        },
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Clip.mp4",
+            "sha256": "fc901d46b49c5cca6853241cb27d69f4f6e20253bdb4b9a4c6138f8a0812f6cc"
+          }
+        ]
+      },
+      {
+        "id": "f56797ea-c2a8-4871-9dca-f5b13e4afc6d",
+        "request": {
+          "requestId": "f56797ea-c2a8-4871-9dca-f5b13e4afc6d",
+          "toolId": "to-jpg",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1.png",
+          "presetId": "jpg",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "jpg",
+            "quality": 85,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "jpg",
+          "name": "To JPG",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:34:08.676633700+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1 (To JPG).jpg",
+        "beforeBytes": 13467,
+        "afterBytes": 36021,
+        "note": "To JPG",
+        "error": null,
+        "outputHash": "fe2d6def54599974578a553852cb28ee1c0663107c72e6ff9edb145e9432cf36",
+        "outputIdentity": "833977120:458752:2395467",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-f56797ea-c2a8-4871-9dca-f5b13e4afc6d.jpg",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": null,
+        "mediaReport": null,
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1.png",
+            "sha256": "3a6db748f4e9f8962c8de945817f9afaa26eaadd8f82f1455d4ecdb5689a5a55"
+          }
+        ]
+      },
+      {
+        "id": "8ceac52b-852e-49e4-9f66-7697b3ef003f",
+        "request": {
+          "requestId": "8ceac52b-852e-49e4-9f66-7697b3ef003f",
+          "toolId": "to-jpg",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1.png",
+          "presetId": "png",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "png",
+            "quality": 85,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "png",
+          "name": "To PNG",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:34:13.319897200+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1 (To PNG).png",
+        "beforeBytes": 13467,
+        "afterBytes": 5498,
+        "note": "To PNG",
+        "error": null,
+        "outputHash": "786a45a17bdb1a444eb7b22d1e03ec8e08d50a5821dc79f91cf0c926774e6c44",
+        "outputIdentity": "833977120:393216:2395571",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-8ceac52b-852e-49e4-9f66-7697b3ef003f.png",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": null,
+        "mediaReport": null,
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1.png",
+            "sha256": "3a6db748f4e9f8962c8de945817f9afaa26eaadd8f82f1455d4ecdb5689a5a55"
+          }
+        ]
+      },
+      {
+        "id": "57c51f17-28e7-49ee-aae9-9e80f1f81fd0",
+        "request": {
+          "requestId": "57c51f17-28e7-49ee-aae9-9e80f1f81fd0",
+          "toolId": "to-jpg",
+          "input": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1.png",
+          "presetId": "webp",
+          "options": {
+            "mode": "exact",
+            "maxMb": null,
+            "keepAudio": true,
+            "downscale": true,
+            "audioKbps": null,
+            "maxHeight": 1080,
+            "trim": null,
+            "gifFps": 15,
+            "gifPixels": 720
+          },
+          "imageOptions": {
+            "format": "webp",
+            "quality": 85,
+            "maxWidth": null,
+            "stripMetadata": false,
+            "keepProfile": true,
+            "keepDates": true,
+            "outputDir": null
+          },
+          "documentOptions": {
+            "inputs": [],
+            "pages": []
+          }
+        },
+        "preset": {
+          "id": "webp",
+          "name": "To WebP",
+          "maxMb": null,
+          "quality": 85
+        },
+        "status": "completed",
+        "percent": 100,
+        "createdAt": "2026-11-29T02:34:18.140096400+00:00",
+        "output": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1 (To WebP).webp",
+        "beforeBytes": 13467,
+        "afterBytes": 5594,
+        "note": "To WebP",
+        "error": null,
+        "outputHash": "66f89f07b05def457ea35e7b9e57f5f0bb54c2792bcf76f61a5fcea2a5cad109",
+        "outputIdentity": "833977120:393216:2395581",
+        "stagingPath": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\.nabbit-57c51f17-28e7-49ee-aae9-9e80f1f81fd0.webp",
+        "attempt": 1,
+        "retryOf": null,
+        "mediaInfo": null,
+        "mediaReport": null,
+        "verifiedInputHashes": [
+          {
+            "path": "D:\\claude-upgrade-26\\nabbit\\.tools\\v75-native-registry-e-ee957b66-6068-4477-ad09-94ef67915bb6\\profile\\Photo 1.png",
+            "sha256": "3a6db748f4e9f8962c8de945817f9afaa26eaadd8f82f1455d4ecdb5689a5a55"
+          }
+        ]
+      }
+    ],
+    "matrix": [
+      {
+        "ext": "pdf",
+        "tools": [
+          "merge-pdf",
+          "split-pdf",
+          "pdf-png"
+        ]
+      },
+      {
+        "ext": "jpg",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "strip-metadata",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "jpeg",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "strip-metadata",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "png",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "strip-metadata",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "webp",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "strip-metadata",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "avif",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "heic",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "heif",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "svg",
+        "tools": [
+          "images-pdf",
+          "image-text",
+          "decode-qr",
+          "smaller-image",
+          "fit-size",
+          "to-jpg"
+        ]
+      },
+      {
+        "ext": "txt",
+        "tools": [
+          "encode-qr"
+        ]
+      },
+      {
+        "ext": "mp4",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "mov",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "mkv",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "webm",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "avi",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "m4v",
+        "tools": [
+          "to-mp4",
+          "fit-size",
+          "trim-video",
+          "extract-mp3",
+          "extract-m4a",
+          "to-gif",
+          "animated-webp",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "mp3",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "m4a",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "wav",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "aac",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "flac",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "ogg",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "opus",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      },
+      {
+        "ext": "wma",
+        "tools": [
+          "fit-size",
+          "extract-mp3",
+          "extract-m4a",
+          "strip-metadata"
+        ]
+      }
+    ],
+    "catalog": [
+      {
+        "id": "merge-pdf",
+        "name": "Merge PDFs",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "pdf",
+          "merge",
+          "combine",
+          "pages"
+        ],
+        "accepts": {
+          "filetypes": [
+            "pdf"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "pdf"
+        ],
+        "form": []
+      },
+      {
+        "id": "split-pdf",
+        "name": "Split PDF",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "pdf",
+          "split",
+          "pages",
+          "ranges"
+        ],
+        "accepts": {
+          "filetypes": [
+            "pdf"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "split"
+        ],
+        "form": []
+      },
+      {
+        "id": "images-pdf",
+        "name": "Make PDF",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "image",
+          "photo",
+          "pdf",
+          "combine"
+        ],
+        "accepts": {
+          "filetypes": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "pdf"
+        ],
+        "form": []
+      },
+      {
+        "id": "pdf-png",
+        "name": "PDF to PNG",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "pdf",
+          "png",
+          "render",
+          "pages"
+        ],
+        "accepts": {
+          "filetypes": [
+            "pdf"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "png"
+        ],
+        "form": []
+      },
+      {
+        "id": "image-text",
+        "name": "Text from image",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "ocr",
+          "text",
+          "image",
+          "extract"
+        ],
+        "accepts": {
+          "filetypes": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "text"
+        ],
+        "form": []
+      },
+      {
+        "id": "decode-qr",
+        "name": "Read QR from image",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "qr",
+          "code",
+          "decode",
+          "image"
+        ],
+        "accepts": {
+          "filetypes": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "text"
+        ],
+        "form": []
+      },
+      {
+        "id": "encode-qr",
+        "name": "Text file to QR",
+        "category": "documents",
+        "icon": "iconFile",
+        "keywords": [
+          "qr",
+          "code",
+          "encode",
+          "text"
+        ],
+        "accepts": {
+          "filetypes": [
+            "txt"
+          ],
+          "text": true,
+          "link": true,
+          "image": false
+        },
+        "presets": [
+          "qr"
+        ],
+        "form": []
+      },
+      {
+        "id": "smaller-image",
+        "name": "Make smaller",
+        "category": "images",
+        "icon": "iconImage",
+        "keywords": [
+          "image",
+          "photo",
+          "resize",
+          "compress"
+        ],
+        "accepts": {
+          "filetypes": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "smaller"
+        ],
+        "form": []
+      },
+      {
+        "id": "to-mp4",
+        "name": "To MP4",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "video",
+          "convert",
+          "mov",
+          "mkv",
+          "h264"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "mp4"
+        ],
+        "form": []
+      },
+      {
+        "id": "fit-size",
+        "name": "Fit under a size",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "compress",
+          "shrink",
+          "discord",
+          "email",
+          "whatsapp",
+          "size",
+          "mb"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v",
+            "mp3",
+            "m4a",
+            "wav",
+            "aac",
+            "flac",
+            "ogg",
+            "opus",
+            "wma",
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "discord",
+          "email",
+          "outlook",
+          "whatsapp",
+          "custom-fit"
+        ],
+        "form": []
+      },
+      {
+        "id": "trim-video",
+        "name": "Trim video",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "cut",
+          "section",
+          "clip"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "trim"
+        ],
+        "form": []
+      },
+      {
+        "id": "extract-mp3",
+        "name": "Extract MP3",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "audio",
+          "sound",
+          "music",
+          "mp3"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v",
+            "mp3",
+            "m4a",
+            "wav",
+            "aac",
+            "flac",
+            "ogg",
+            "opus",
+            "wma"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "mp3"
+        ],
+        "form": []
+      },
+      {
+        "id": "extract-m4a",
+        "name": "Extract M4A",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "audio",
+          "sound",
+          "aac",
+          "m4a"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v",
+            "mp3",
+            "m4a",
+            "wav",
+            "aac",
+            "flac",
+            "ogg",
+            "opus",
+            "wma"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "m4a"
+        ],
+        "form": []
+      },
+      {
+        "id": "to-gif",
+        "name": "To GIF",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "animation",
+          "gif"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "gif"
+        ],
+        "form": []
+      },
+      {
+        "id": "animated-webp",
+        "name": "Animated WebP",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "animation",
+          "webp"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v"
+          ],
+          "text": false,
+          "link": false,
+          "image": false
+        },
+        "presets": [
+          "animated-webp"
+        ],
+        "form": []
+      },
+      {
+        "id": "strip-metadata",
+        "name": "Remove location and camera data",
+        "category": "media",
+        "icon": "iconFile",
+        "keywords": [
+          "privacy",
+          "gps",
+          "metadata",
+          "strip",
+          "location",
+          "camera"
+        ],
+        "accepts": {
+          "filetypes": [
+            "mp4",
+            "mov",
+            "mkv",
+            "webm",
+            "avi",
+            "m4v",
+            "mp3",
+            "m4a",
+            "wav",
+            "aac",
+            "flac",
+            "ogg",
+            "opus",
+            "wma",
+            "jpg",
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "strip"
+        ],
+        "form": []
+      },
+      {
+        "id": "to-jpg",
+        "name": "Convert images",
+        "category": "images",
+        "icon": "iconImage",
+        "keywords": [
+          "image",
+          "photo",
+          "convert",
+          "jpeg",
+          "png",
+          "webp"
+        ],
+        "accepts": {
+          "filetypes": [
+            "jpg",
+            "jpeg",
+            "png",
+            "webp",
+            "avif",
+            "heic",
+            "heif",
+            "svg"
+          ],
+          "text": false,
+          "link": false,
+          "image": true
+        },
+        "presets": [
+          "jpg",
+          "png",
+          "webp",
+          "avif"
+        ],
+        "form": [
+          {
+            "key": "quality",
+            "label": "Quality",
+            "min": 1,
+            "max": 100,
+            "default": 85,
+            "advanced": true
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "discord",
+        "name": "Fit for Discord",
+        "maxMb": 20,
+        "quality": 85
+      },
+      {
+        "id": "email",
+        "name": "Fit for email",
+        "maxMb": 25,
+        "quality": 85
+      },
+      {
+        "id": "outlook",
+        "name": "Fit for Outlook",
+        "maxMb": 10,
+        "quality": 85
+      },
+      {
+        "id": "whatsapp",
+        "name": "Fit for WhatsApp",
+        "maxMb": 100,
+        "quality": 85
+      },
+      {
+        "id": "custom-fit",
+        "name": "Fit under a size",
+        "maxMb": 20,
+        "quality": 85
+      },
+      {
+        "id": "jpg",
+        "name": "To JPG",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "png",
+        "name": "To PNG",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "webp",
+        "name": "To WebP",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "avif",
+        "name": "To AVIF",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "mp4",
+        "name": "To MP4",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "trim",
+        "name": "Trimmed",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "mp3",
+        "name": "Extract audio",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "m4a",
+        "name": "Extract audio",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "gif",
+        "name": "To GIF",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "animated-webp",
+        "name": "Animated WebP",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "strip",
+        "name": "Metadata removed",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "smaller",
+        "name": "Make smaller",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "pdf",
+        "name": "Make PDF",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "split",
+        "name": "Split PDF",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "text",
+        "name": "Text",
+        "maxMb": null,
+        "quality": 85
+      },
+      {
+        "id": "qr",
+        "name": "QR",
+        "maxMb": null,
+        "quality": 85
+      }
+    ]
+  },
+  "executableSha256": "c93e757b2e475cf31dd8fbe9583b42cf1805550a2a7eac5b31c2ad610283f170",
+  "buildManifestSha256": "1ebc42e5c9605e5956987d11e1fcff6691efc82fd1f3a06e512982e7892ad5f3",
+  "scope": "Owned production executable, isolated profile, generated files, real tool executors and DOM-only input. No real clipboard, global input, user files, installed integrations, OS setting changes, Store, account or installer execution."
+}

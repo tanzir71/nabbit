@@ -1,0 +1,135 @@
+import datetime
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+from PIL import Image
+
+root = Path.cwd().resolve()
+folder = root/'progress/v2/M12'
+sha = lambda raw: hashlib.sha256(raw).hexdigest()
+read = lambda name: json.loads((folder/name).read_text(encoding='utf-8-sig'))
+run = lambda *args: subprocess.check_output(['git', *args])
+assert run('rev-parse', 'HEAD').decode().strip() == '1853e1454c4f31936f9fbbf30b579e08ce2b54ce'
+assert run('branch', '--show-current').decode().strip() == 'main'
+assert not run('diff', 'HEAD', '--name-only', '--', 'src', 'package.json', 'package-lock.json', '.github/workflows', '.gitleaksignore').strip()
+native_changes = set(run('diff','HEAD','--name-only','--','src-tauri').decode().splitlines())
+assert native_changes == {'src-tauri/src/island/input.rs','src-tauri/src/island/input_watcher.rs','src-tauri/src/island/native.rs','src-tauri/src/db/mod.rs','src-tauri/src/lib.rs'}
+assert not run('ls-files', '--others', '--exclude-standard', '--', 'src', 'src-tauri').strip()
+assert not (root/'docs/demo/index.html').exists()
+for name in ['README.md', 'docs/llms.txt', 'docs/index.html']:
+    text = (root/name).read_text(encoding='utf-8')
+    assert 'https://tanzir71.github.io/nabbit/' in text
+    assert '/nabbit/demo/' not in text and 'href="demo/"' not in text
+for name in ['README.md', 'PRIVACY.md', 'docs/llms.txt']:
+    text = (root/name).read_text(encoding='utf-8')
+    assert 'Credential Manager' in text and 'per job' in text.replace('per-job', 'per job')
+    assert 'Local only' in text and 'Tack' in text
+for link in re.findall(r'\[[^\]]*\]\(([^)]+)\)', (root/'README.md').read_text(encoding='utf-8')):
+    if not re.match(r'[a-z]+:', link):
+        assert (root/link.split('#')[0]).exists(), link
+
+files = json.loads((root/'docs/assets/files-capture.json').read_text(encoding='utf-8'))
+assert len(files['captures']) == 3
+for item in files['captures']:
+    source = (root/item['source']).read_bytes()
+    encoded = (root/'docs'/item['file']).read_bytes()
+    assert sha(source) == item['sourceSha256'] and sha(encoded) == item['sha256']
+    assert sha((root/item['sourceReport']).read_bytes()) == item['sourceReportSha256']
+    with Image.open(root/item['source']) as image:
+        image.load(); pixels = image.convert('RGBA')
+    with Image.open(root/'docs'/item['file']) as image:
+        image.load(); assert image.convert('RGBA').tobytes() == pixels.tobytes()
+    assert sha(pixels.tobytes()) == item['decodedRgbaSha256']
+    assert pixels.size == (item['width'], item['height'])
+
+tile_counts = {}
+for prefix in ['v75-landing-a', 'v75-landing-b', 'v75-landing-c']:
+    manifest = read(prefix+'-tiles.json')
+    checks = read(prefix+'-browser-checks.json')
+    assert len(manifest['captures']) == len(checks['contexts']) == 8
+    count = 0
+    for capture in manifest['captures']:
+        image = Image.new(capture['mode'], (capture['width'], capture['height']))
+        for tile in capture['tiles']:
+            path = folder/tile['file']
+            raw = path.read_bytes()
+            assert len(raw) == tile['bytes'] <= 300000 and sha(raw) == tile['sha256']
+            with Image.open(path) as part:
+                part.load()
+                assert part.mode == capture['mode']
+                assert part.size == tuple(tile['clipPhysicalPixels'][2:])
+                image.paste(part, tuple(tile['clipPhysicalPixels'][:2]))
+            count += 1
+        assert sha(image.tobytes()) == capture['decodedPixelSha256']
+    tile_counts[prefix] = count
+
+for prefix in ['v75-site-a', 'v75-site-b', 'v75-site-c']:
+    report = read(prefix+'-accessibility.json')
+    assert len(report['contexts']) == 8 and len(report['captures']) == 8
+    assert sum(len(item['scans']) for item in report['contexts']) == 24
+    for item in report['captures']:
+        raw = (folder/item['file']).read_bytes()
+        assert len(raw) == item['bytes'] <= 300000 and sha(raw) == item['sha256']
+
+prior = {}
+new_pngs = []
+for row in run('ls-tree', '-r', '-z', 'HEAD', '--', 'progress/v2/M12').split(b'\0'):
+    if row:
+        info, name = row.split(b'\t', 1)
+        if name.endswith(b'.png'):
+            prior[name.decode()] = info.split()[2].decode()
+assert len(prior) == 5834
+largest = 0
+for path in sorted(folder.rglob('*.png')):
+    name = path.relative_to(root).as_posix()
+    raw = path.read_bytes()
+    if name in prior:
+        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest() == prior[name]
+    else:
+        assert path.name.startswith('v75-')
+        assert len(raw) <= 300000
+        with Image.open(path) as image:
+            image.verify()
+        with Image.open(path) as image:
+            image.load()
+            new_pngs.append({'path': name, 'bytes': len(raw), 'sha256': sha(raw),
+                             'dimensions': list(image.size), 'rgbaSha256': sha(image.convert('RGBA').tobytes())})
+        largest = max(largest, len(raw))
+assert len(new_pngs) > 12+sum(tile_counts.values())+24
+for name in ['v75-nab-a-screenshots.json','v75-files-top-a-screenshots.json','v75-drop-pin-a-screenshots.json','v75-moved-a-screenshots.json']:
+    for capture in read(name)['captures']:
+        raw = (folder/capture['file']).read_bytes()
+        assert len(raw) == capture['bytes'] <= 300000 and sha(raw) == capture['sha256']
+        assert capture['repeatMatches'] and not capture['runtimeAndNetworkProblems']
+
+assets = read('v75-site-assets-b.json')
+assert assets['transferBytesExcludingFonts'] <= assets['budgetBytesExcludingFonts'] == 500000
+for item in assets['files']:
+    raw = (root/'docs'/item['file']).read_bytes()
+    assert len(raw) == item['bytes'] and sha(raw) == item['sha256'], item['file']
+remote = read('v75-remote-state-b.json')
+assert remote['repository']['visibility'] == 'public' and remote['repository']['defaultBranch'] == 'main'
+assert remote['releaseCount'] == 0 and remote['preReleaseCtasRequired']
+assert read('v75-live-site-b.json')['publishedMilestone'] == 'M11'
+workflow = read('v75-workflow-audit-b.json')
+assert workflow['repositoryWorkflowIdsUnchangedFromGoalBaseline'] and workflow['onlyOtherRunsAreBuiltinPages']
+
+result = {'recordedAtUtc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'passed': True,
+          'task': 'V7.5 documentation/site evidence', 'parentCommit': run('rev-parse', 'HEAD').decode().strip(),
+          'frontendSourcesAndDependenciesUnchanged': True, 'nativeIdleAndDatabaseCacheChangedPaths': sorted(native_changes), 'workflowAndHistoricalIgnoreUnchanged': True,
+          'demoRemoved': True, 'docPrivacyBoundariesPresent': True,
+          'filesCaptures': 12, 'losslessWebPs': 3, 'finalLandingContexts': 8,
+          'finalLandingTiles': tile_counts['v75-landing-c'],
+          'retainedInitialLandingTiles': tile_counts['v75-landing-a']+tile_counts['v75-landing-b'],
+          'finalSiteAccessibilityContexts': 8, 'finalAxeScans': 24, 'retainedInitialSiteAccessibilityContexts': 16,
+          'transferBytesExcludingFonts': assets['transferBytesExcludingFonts'], 'transferLimitBytes': 500000,
+          'publicRepository': True, 'publicReleases': 0, 'publishedSiteMilestone': 'M11',
+          'newPngs': new_pngs, 'maximumNewPngBytes': largest, 'priorM12PngsUnchanged': len(prior),
+          'definitionOfDoneReview': 'v75-documentation-audit.md',
+          'remainingGoalWork': 'M12 milestone-only push and live deployment proof. Final current-source native/screen/package evidence is recorded separately in v75-acceptance-checks.json. This receipt does not claim overall goal completion.'}
+with (folder/'v75-evidence-checks-d.json').open('x', encoding='utf-8', newline='\n') as output:
+    json.dump(result, output, indent=2); output.write('\n')
+print(json.dumps({key: result[key] for key in ['passed','filesCaptures','finalLandingContexts','finalLandingTiles','finalAxeScans','transferBytesExcludingFonts','maximumNewPngBytes','priorM12PngsUnchanged']}))
+print('Fully decoded new PNGs:', len(new_pngs))

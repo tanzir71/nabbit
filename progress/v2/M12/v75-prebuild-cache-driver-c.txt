@@ -1,0 +1,16 @@
+$ErrorActionPreference='Stop'
+Set-Location -LiteralPath 'D:\claude-upgrade-26\nabbit'
+function Run($name,[scriptblock]$operation){
+ & $operation *> ".tools/$name.log"
+ if($LASTEXITCODE -ne 0){throw "$name failed; exact output retained"}
+ Write-Output "$name passed"
+}
+# Start only after the preceding default serial Cargo handle is terminal zero.
+if(-not (Select-String -LiteralPath .tools/v75-rust-tests-d.log -SimpleMatch '444 passed; 0 failed; 8 ignored')){throw 'Full Rust D gate missing'}
+Run 'v75-verify-c' {npm run verify}
+Run 'v75-freeze-build-e' {python .tools/v75-freeze-cache-e.py}
+Run 'v75-record-test-binary-c' {python .tools/v75-record-test-binary-c.py}
+Run 'v75-tack-flow-d' {node scripts/verify-tack-flow.mjs v75-tack-flow-d M12 progress/v2/M12/v75-test-binary-c.json}
+Run 'v75-notes-flow-f' {node scripts/verify-note-editor-flow.mjs v75-notes-flow-f M12 progress/v2/M12/v75-test-binary-c.json}
+& pwsh -NoProfile -File .tools/v75-unsigned-builds-c.ps1
+if($LASTEXITCODE -ne 0){throw 'Unsigned packages C failed; exact logs retained'}

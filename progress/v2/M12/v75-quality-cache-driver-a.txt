@@ -1,0 +1,11 @@
+$ErrorActionPreference='Stop'
+Set-Location -LiteralPath 'D:\claude-upgrade-26\nabbit\src-tauri'
+cargo fmt --check *> ../.tools/v75-fmt-f.log
+if($LASTEXITCODE -ne 0){throw 'Formatting F failed'}
+Write-Output 'Formatting F passed'
+cargo clippy --all-targets -- -D warnings *> ../.tools/v75-clippy-f.log
+if($LASTEXITCODE -ne 0){throw 'Strict all-targets Clippy F failed'}
+Write-Output 'Clippy F passed'
+cargo test -- --test-threads=1 *> ../.tools/v75-rust-tests-d.log
+if($LASTEXITCODE -ne 0){throw 'Full default serial Rust D failed'}
+Write-Output 'Full default serial Rust D passed'

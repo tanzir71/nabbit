@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Error: strict mode violation: getByRole('button', { name: 'Sign in', exact: true }) resolved to 2 elements:
+    1) <button type="button">Sign in</button> aka getByRole('button', { name: 'Sign in' }).first()
+    2) <button type="submit" class="n-button n-button--primary n-button--md">…</button> aka getByRole('dialog').getByRole('button', { name: 'Sign in' })
+
+Call log:
+  - waiting for getByRole('button', { name: 'Sign in', exact: true })
+
+    at D:\claude-upgrade-26\nabbit\scripts\verify-tack-flow.mjs:192:68 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Sign in', exact: true })"
+  ]
+}
+
+Node.js v24.22.2

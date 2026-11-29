@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { spawn, execFileSync } from "node:child_process";
 import { createServer } from "node:net";
 import { readFile, writeFile, mkdir, rename, stat } from "node:fs/promises";
-import { resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import { fileURLToPath, URL } from "node:url";
 import { randomUUID, createHash } from "node:crypto";
 import { setTimeout } from "node:timers/promises";
@@ -15,11 +15,17 @@ const root = fileURLToPath(new URL("../", import.meta.url)),
   prefix = process.argv[2] ?? "v511-native-a";
 assert(/^[a-z0-9-]+$/.test(prefix));
 assert.equal(process.platform, "win32");
-const output = resolve(root, `progress/v2/M10/${prefix}-scene.json`),
-  pngOutput = resolve(root, `progress/v2/M10/${prefix}-text-menu@2x.png`),
-  exe = resolve(root, "src-tauri/target/release/nabbit.exe"),
+const milestone = process.argv[4] ?? "M10";
+assert(/^M(?:[0-9]|1[0-2])$/.test(milestone));
+const output = resolve(root, `progress/v2/${milestone}/${prefix}-scene.json`),
+  pngOutput = resolve(root, `progress/v2/${milestone}/${prefix}-text-menu@2x.png`),
+  exe = resolve(root, process.argv[3] ?? "src-tauri/target/release/nabbit.exe"),
   trial = resolve(root, `.tools/${prefix}-${randomUUID()}`),
   control = resolve(trial, "control");
+assert(
+  exe.startsWith(root) && basename(exe).toLowerCase() === "nabbit.exe",
+  "Only an owned application payload may be run",
+);
 for (const path of [output, pngOutput])
   await stat(path).then(
     () => {
@@ -146,6 +152,8 @@ async function capture(page, role, selector) {
     deviceScaleFactor: 2,
     mobile: false,
   });
+  // Move only the owned CDP pointer away from controls before hover settles.
+  await page.mouse.move(0, 0);
   await setTimeout(1200);
   await page.evaluate(() => globalThis.document.activeElement?.blur());
   await page.evaluate(async () => {
@@ -178,6 +186,17 @@ async function capture(page, role, selector) {
       ).data,
       "base64",
     );
+  // Flush the first raster after the DPR change, as in the registry harness.
+  // Retain that fixed warmup, then require two byte-identical final captures.
+  const warmup = await shot();
+  assert(warmup.length <= 300000);
+  const warmupFile = `${prefix}-${role}-raster-warmup@2x.png`;
+  await writeFile(resolve(root, `progress/v2/${milestone}`, warmupFile), warmup, { flag: "wx" });
+  await page.evaluate(async () => {
+    await new Promise(globalThis.requestAnimationFrame);
+    await new Promise(globalThis.requestAnimationFrame);
+  });
+  await setTimeout(100);
   const bytes = await shot(),
     repeat = await shot();
   if (hash(bytes) !== hash(repeat)) {
@@ -187,7 +206,7 @@ async function capture(page, role, selector) {
     ]) {
       assert(data.length <= 300000);
       await writeFile(
-        resolve(root, `progress/v2/M10/${prefix}-${role}-failed-${suffix}@2x.png`),
+        resolve(root, `progress/v2/${milestone}/${prefix}-${role}-failed-${suffix}@2x.png`),
         data,
         { flag: "wx" },
       );
@@ -228,7 +247,7 @@ async function capture(page, role, selector) {
   assert.equal(bytes.readUInt32BE(16), Math.round(box.width * 2));
   assert.equal(bytes.readUInt32BE(20), Math.round(box.height * 2));
   const file = `${prefix}-${role}@2x.png`;
-  await writeFile(resolve(root, "progress/v2/M10", file), bytes, { flag: "wx" });
+  await writeFile(resolve(root, `progress/v2/${milestone}`, file), bytes, { flag: "wx" });
   captures.push({
     role,
     raster,
@@ -241,6 +260,7 @@ async function capture(page, role, selector) {
     contentBounds,
     scale: 2,
     repeatMatches: true,
+    rasterWarmup: { file: warmupFile, bytes: warmup.length, sha256: hash(warmup) },
   });
   await session.send("Emulation.clearDeviceMetricsOverride");
   await session.detach();
@@ -267,6 +287,9 @@ try {
   await tray
     .getByRole("heading", { name: "Private by default", exact: true })
     .waitFor({ state: "hidden" });
+  // Context interactions belong to an open owned tray. Keep the real hidden
+  // reclamation behavior covered by the separate lifecycle/idle smokes.
+  await invoke(tray, "show_main_window");
   const profile = env.NABBIT_APP_DATA_DIR;
   const photos = [resolve(profile, "Owned one.png"), resolve(profile, "Owned two.png")];
   execFileSync(
@@ -363,6 +386,42 @@ try {
   assert.equal((await current()).kind, "link");
   assert.equal((await current()).entry.id, link.id);
   assert.deepEqual(await invoke(tray, "tool_jobs"), []);
+  await tray.getByRole("button", { name: "Clean link", exact: true }).click();
+  const cleanUrl = "https://example.invalid/docs#part";
+  const cleaned = await wait(async () => {
+    const entries = await invoke(tray, "list_clipboard_entries", { query: null });
+    assert(entries.some((entry) => entry.id === link.id && entry.content === link.content));
+    return entries.find((entry) => entry.content === cleanUrl);
+  }, "cleaned link stored alongside unchanged original");
+  await wait(
+    () =>
+      tray.evaluate(
+        (url) =>
+          globalThis.__contextEvents.some(
+            (event) => event.name === "context:clipboard-write" && event.payload === url,
+          ),
+        cleanUrl,
+      ),
+    "cleaned link copied through the recording acceptance port",
+  );
+  const linkWrites = await tray.evaluate(
+    (url) =>
+      globalThis.__contextEvents.filter(
+        (event) => event.name === "context:clipboard-write" && event.payload === url,
+      ).length,
+    cleanUrl,
+  );
+  assert.equal(linkWrites, 1);
+  assert.notEqual(cleaned.id, link.id);
+  results.cleanLink = {
+    originalId: link.id,
+    resultId: cleaned.id,
+    originalPreserved: true,
+    copies: linkWrites,
+  };
+  checks.push(
+    "The native Clean link button removes tracking, preserves the original history row and copies once through the recording port without touching the system clipboard.",
+  );
   for (const policy of [
     { exclude: true },
     { history: 0 },
@@ -448,6 +507,7 @@ try {
   assert.deepEqual(await invoke(review, "tool_media_sheet"), intent);
   assert.deepEqual(await invoke(tray, "tool_jobs"), []);
   await invoke(review, "tool_close_media_sheet", { id: intent.id });
+  await invoke(tray, "show_main_window");
   checks.push(
     "Copied images use an owned full PNG and thumbnail; Save never overwrites, and Text opens exact-input review without running a job.",
   );
@@ -570,6 +630,7 @@ try {
   await capture(batchReview, "explorer-review", ".media-review");
   assert.deepEqual(await invoke(tray, "tool_jobs"), []);
   await invoke(batchReview, "tool_close_media_sheet", { id: explorerIntent.id });
+  await invoke(tray, "show_main_window");
   await invoke(tray, "context_batch_dismiss", { id: batch.id });
   assert.equal((await invoke(tray, "context_batch")).batch, null);
   checks.push(
@@ -620,7 +681,9 @@ try {
     ) + "\n",
     { flag: "wx" },
   );
-  await writeFile(resolve(root, `progress/v2/M10/${prefix}-scene-log.txt`), logs, { flag: "wx" });
+  await writeFile(resolve(root, `progress/v2/${milestone}/${prefix}-scene-log.txt`), logs, {
+    flag: "wx",
+  });
 }
 globalThis.console.log(
   "Verified native context, UIA, privacy, Explorer batching, exact preset review and restart.",

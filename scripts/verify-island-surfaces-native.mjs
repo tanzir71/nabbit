@@ -203,7 +203,7 @@ try {
   await wait(
     async () =>
       page
-        .locator(".island-clipboard-copy")
+        .locator("[data-clipboard-copy]")
         .count()
         .then((count) => count === 36),
     "clipboard event refresh",
@@ -211,8 +211,8 @@ try {
   await page
     .getByRole("button", { name: "Text", exact: true })
     .evaluate((button) => button.click());
-  await page.getByRole("textbox", { name: "Search clipboard", exact: true }).fill("Saved surface");
-  await page.locator(".island-module-scroll").evaluate((element) => {
+  await page.getByRole("combobox", { name: "Search clipboard", exact: true }).fill("Saved surface");
+  await page.locator(".island-clipboard-results").evaluate((element) => {
     element.scrollTop = 260;
     element.dispatchEvent(new globalThis.Event("scroll"));
   });
@@ -220,8 +220,8 @@ try {
     async () =>
       page.evaluate(
         () =>
-          JSON.parse(globalThis.localStorage.getItem("nabbit.island.ui.v1.island")).scroll
-            .clipboard === 260,
+          JSON.parse(globalThis.localStorage.getItem("nabbit.island.ui.v1.island")).filters
+            .clipboardScroll === "260",
       ),
     "scroll memory",
   );
@@ -264,23 +264,23 @@ try {
   await page
     .getByRole("button", { name: "Search", exact: true })
     .evaluate((button) => button.click());
-  await page.getByRole("textbox", { name: "Search clipboard", exact: true }).waitFor();
+  await page.getByRole("combobox", { name: "Search clipboard", exact: true }).waitFor();
   await wait(
     async () =>
       page
-        .locator(".island-clipboard-copy")
+        .locator("[data-clipboard-copy]")
         .count()
         .then((count) => count === 36),
     "restored clipboard",
   );
   assert.equal(
-    await page.getByRole("textbox", { name: "Search clipboard", exact: true }).inputValue(),
+    await page.getByRole("combobox", { name: "Search clipboard", exact: true }).inputValue(),
     memory.filters.clipboardQuery,
   );
 
   await wait(
     async () =>
-      page.locator(".island-module-scroll").evaluate((element) => element.scrollTop === 260),
+      page.locator(".island-clipboard-results").evaluate((element) => element.scrollTop === 260),
     "restored scroll position",
   );
   assert.equal(
@@ -300,9 +300,11 @@ try {
   await rename(`${cursorPath}.surface`, cursorPath);
   await invoke("island_set_drag", { active: true });
   await invoke("island_surface_request", { state: "drop" });
-  await page.locator("[data-drop-zone=shelf]").waitFor();
-  await screenshot("drop");
-  await check("drop-owner");
+  await wait(
+    async () =>
+      page.evaluate(() => globalThis.document.querySelector("main").dataset.islandState === "drop"),
+    "Drop paint",
+  );
   await page.evaluate(() => {
     const input = globalThis.document.createElement("input");
     input.type = "file";
@@ -323,21 +325,35 @@ try {
     files: [resolve(folder, `${prefix}-idle.png`)],
   });
   await session.detach();
+  // Payload classification determines the available zones. Enter with the real
+  // disk-backed File before asking the current file-drop UI for its Shelf zone.
   await page.evaluate(() => {
     const transfer = new globalThis.DataTransfer();
     transfer.items.add(globalThis.document.querySelector("#nabbit-owned-drop-fixture").files[0]);
     globalThis.document
-      .querySelector("[data-drop-zone=note]")
+      .querySelector("main")
       .dispatchEvent(
         new globalThis.DragEvent("dragenter", { bubbles: true, dataTransfer: transfer }),
       );
   });
-  await page.locator("[data-drop-zone=note].is-over").waitFor();
+  await page.locator("[data-drop-zone=shelf]").waitFor();
+  await screenshot("drop");
+  await check("drop-owner");
+  await page.evaluate(() => {
+    const transfer = new globalThis.DataTransfer();
+    transfer.items.add(globalThis.document.querySelector("#nabbit-owned-drop-fixture").files[0]);
+    globalThis.document
+      .querySelector("[data-drop-zone=shelf]")
+      .dispatchEvent(
+        new globalThis.DragEvent("dragenter", { bubbles: true, dataTransfer: transfer }),
+      );
+  });
+  await page.locator("[data-drop-zone=shelf].is-over").waitFor();
   await page.evaluate(() => {
     const input = globalThis.document.querySelector("#nabbit-owned-drop-fixture"),
       data = new globalThis.DataTransfer();
     data.items.add(input.files[0]);
-    const zone = globalThis.document.querySelector("[data-drop-zone=note]"),
+    const zone = globalThis.document.querySelector("[data-drop-zone=shelf]"),
       rect = zone.getBoundingClientRect();
     zone.dispatchEvent(
       new globalThis.DragEvent("drop", {
@@ -350,16 +366,14 @@ try {
     );
   });
   const draft = await wait(async () => {
-    const value = await invoke("get_island_drop");
-    return value?.payload?.files?.length && value;
+    const value = await invoke("shelf_list");
+    return value.find(
+      (item) => item.path.toLowerCase() === resolve(folder, `${prefix}-idle.png`).toLowerCase(),
+    );
   }, "native disk-backed file bridge");
-  assert.equal(draft.zone, "note");
-  assert.equal(
-    draft.payload.files[0].toLowerCase(),
-    resolve(folder, `${prefix}-idle.png`).toLowerCase(),
-  );
+  assert.equal(draft.path.toLowerCase(), resolve(folder, `${prefix}-idle.png`).toLowerCase());
   await check("disk-backed-file-selected-zone");
-  await page.getByRole("heading", { name: "New note", exact: true }).waitFor();
+  await page.getByText(`${prefix}-idle.png`, { exact: true }).waitFor();
   const text = "An isolated native drop note";
   const url = "https://example.invalid/dropped-video";
   for (const [kind, value, zone] of [
@@ -406,10 +420,11 @@ try {
         async () => (await invoke("get_staged_url")) === url,
         "URL enters review without enqueue",
       );
-      await page.getByRole("heading", { name: url, exact: true }).waitFor();
+      await page.locator(`.nab-details h2[title=${JSON.stringify(url)}]`).waitFor();
     }
     await check(zone === "note" ? "text-staged-for-note" : "URL-staged-for-review");
   }
+  assert.deepEqual(await invoke("list_downloads"), []);
   assert.deepEqual(errors, []);
   await writeFile(
     resolve(folder, `${prefix}-webview.json`),

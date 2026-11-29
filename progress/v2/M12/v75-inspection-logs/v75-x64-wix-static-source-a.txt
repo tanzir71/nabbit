@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Product Id="{9D86115C-18BE-4B9E-8C26-2643B20A0CD7}" Codepage="1252" Language="1033" Manufacturer="nabbit" Name="Nabbit" UpgradeCode="{41320760-2E43-5751-8AAF-103C14F4E211}" Version="0.1.0">
+        <Package Comments="This installer database contains the logic and data required to install Nabbit." Compressed="yes" Description="Nabbit" InstallerVersion="450" Languages="0" Manufacturer="nabbit" Platform="x64" />
+        <CustomAction Id="LaunchApplication" FileKey="Path" ExeCommand="[LAUNCHAPPARGS]" Return="asyncNoWait" />
+        <CustomAction Id="SetARPNOMODIFY" Property="ARPNOMODIFY" Value="1" />
+        <CustomAction Id="DownloadAndInvokeBootstrapper" Directory="INSTALLDIR" ExeCommand="powershell.exe -NoProfile -windowstyle hidden try [\{] [\[]Net.ServicePointManager[\]]::SecurityProtocol = [\[]Net.SecurityProtocolType[\]]::Tls12 [\}] catch [\{][\}]; Invoke-WebRequest -Uri &quot;https://go.microsoft.com/fwlink/p/?LinkId=2124703&quot; -OutFile &quot;$env:TEMP\MicrosoftEdgeWebview2Setup.exe&quot; ; Start-Process -FilePath &quot;$env:TEMP\MicrosoftEdgeWebview2Setup.exe&quot; -ArgumentList ('/silent', '/install') -Wait" Execute="deferred" />
+        <CustomAction Id="SetARPINSTALLLOCATION" Property="ARPINSTALLLOCATION" Value="[INSTALLDIR]" />
+        <CustomAction Id="NabbitRemoveUserContext" FileKey="Path" ExeCommand="--unregister-context" />
+        <Directory Id="TARGETDIR" Name="SourceDir">
+            <Component Id="NabbitContextCleanup" Guid="{FBCCE06A-7CBD-57D2-B2C8-FAD232980F7B}" Win64="yes">
+                <RegistryValue Id="reg7032081E2396A4270EB4A08F13B24B17" Root="HKCU" Key="Software\Nabbit\Installer" Name="ContextCleanup" Value="1" Type="integer" KeyPath="yes" />
+            </Component>
+            <Directory Id="DesktopFolder" Name="Desktop">
+                <Component Id="ApplicationShortcutDesktop" Guid="{0D4846B8-0B58-5906-96B4-02EA65B71C30}" Win64="yes">
+                    <Condition>NOT WIX_UPGRADE_DETECTED OR DESKTOPSHORTCUTEXISTS</Condition>
+                    <RegistryValue Id="reg662969A19BFDE6932BF4F9C512E10278" Root="HKCU" Key="Software\nabbit\Nabbit" Name="Desktop Shortcut" Value="1" Type="integer" KeyPath="yes" />
+                    <RemoveFolder Id="DesktopFolder" Directory="DesktopFolder" On="uninstall" />
+                    <Shortcut Id="ApplicationDesktopShortcut" Directory="DesktopFolder" Name="Nabbit" Target="[!Path]" Description="Runs Nabbit" WorkingDirectory="INSTALLDIR" />
+                </Component>
+            </Directory>
+            <Directory Id="ProgramFiles64Folder" Name="PFiles">
+                <Directory Id="INSTALLDIR" Name="Nabbit">
+                    <Component Id="Path" Guid="{648D289A-3601-5A5C-90B8-AADE41D2C126}" Win64="yes">
+                        <File Id="Path" Name="nabbit.exe" KeyPath="yes" Checksum="yes" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\Path" />
+                    </Component>
+                    <Component Id="RegistryEntries" Guid="{A3E75C8D-2161-5091-9699-5F82102AFE84}" Win64="yes">
+                        <RegistryValue Id="reg023304351FED770A5CD761D0EB219747" Root="HKCU" Key="Software\nabbit\Nabbit" Name="InstallDir" Value="[INSTALLDIR]" Type="string" KeyPath="yes" />
+                        <RegistryValue Id="reg1E541DB46276456938C5C8A7393A27B0" Root="HKLM" Key="Software\Classes\nabbit" Name="URL Protocol" Value="" Type="string" />
+                        <RegistryValue Id="regFFFCAE1CFA374262C016EA3F4ABF172F" Root="HKLM" Key="Software\Classes\nabbit" Value="URL: protocol" Type="string" />
+                        <RegistryValue Id="reg85889B15E3A30E871A25FD0B4FF2A1E6" Root="HKLM" Key="Software\Classes\nabbit\DefaultIcon" Value="&quot;[!Path]&quot;,0" Type="string" />
+                        <RegistryValue Id="reg5E345439DA90C44E518C23A88005C673" Root="HKLM" Key="Software\Classes\nabbit\shell\open\command" Value="&quot;[!Path]&quot; &quot;%1&quot;" Type="string" />
+                    </Component>
+                    <Component Id="yt_dlp.exe" Guid="{E60B2A4D-84E4-4635-A451-591B062E2FFF}" Win64="yes">
+                        <File Id="Bin_yt_dlp.exe" Name="yt-dlp.exe" KeyPath="yes" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\Bin_yt_dlp.exe" />
+                    </Component>
+                    <Component Id="ffmpeg.exe" Guid="{EAB5B31E-DF16-464A-8083-BBCEDD7BD570}" Win64="yes">
+                        <File Id="Bin_ffmpeg.exe" Name="ffmpeg.exe" KeyPath="yes" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\Bin_ffmpeg.exe" />
+                    </Component>
+                    <Component Id="deno.exe" Guid="{2D48F3BF-70FF-4CEA-970E-97D9F94A271D}" Win64="yes">
+                        <File Id="Bin_deno.exe" Name="deno.exe" KeyPath="yes" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\Bin_deno.exe" />
+                    </Component>
+                    <Component Id="Ibaa5d40c81844c2ea0e6fc1d6e8bd6b0" Guid="{01503F2A-E1D9-4FF7-9E26-82FFBD1646F8}" KeyPath="yes" Win64="yes">
+                        <CreateFolder Directory="INSTALLDIR" />
+                        <File Id="PathFile_Ibaa5d40c81844c2ea0e6fc1d6e8bd6b0" Name="nabbit_lib.dll" ShortName="licptlq_.dll" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\PathFile_Ibaa5d40c81844c2ea0e6fc1d6e8bd6b0" />
+                    </Component>
+                    <Component Id="CMP_UninstallShortcut" Guid="{737EE3EF-0D5C-5A99-8FAB-274443850EB8}" Win64="yes">
+                        <RegistryValue Id="regA0F34C6112E1D9C97DCF8D2AE8E0DD9C" Root="HKCU" Key="Software\nabbit\Nabbit" Name="Uninstaller Shortcut" Value="1" Type="integer" KeyPath="yes" />
+                        <RemoveFolder Id="INSTALLDIR" Directory="INSTALLDIR" On="uninstall" />
+                        <Shortcut Id="UninstallShortcut" Directory="INSTALLDIR" Name="Uninstall Nabbit" ShortName="mwdeigwr" Description="Uninstalls Nabbit" Arguments="/x [ProductCode]" Advertise="yes" />
+                    </Component>
+                    <Directory Id="I2f1928cc5fd64df48385dfb7f2f324de" Name="_up_">
+                        <Component Id="Icf6b502c50a64abea41464dc2efc45d4" Guid="{00AF9852-99F9-4F85-A46C-90C0F84C114D}" KeyPath="yes" Win64="yes">
+                            <CreateFolder Directory="I2f1928cc5fd64df48385dfb7f2f324de" />
+                            <File Id="PathFile_Icf6b502c50a64abea41464dc2efc45d4" Name="PRIVACY.md" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\PathFile_Icf6b502c50a64abea41464dc2efc45d4" />
+                        </Component>
+                        <Directory Id="Ia879d02ad0bc4fbe9012093807a0898c" Name="third-party" ShortName="8o1evxuh">
+                            <Component Id="Iabee788bb5ae4b29b6ebcf3d63f0bf05" Guid="{89405C05-B0F5-4D1D-820A-78409A0F2B9C}" KeyPath="yes" Win64="yes">
+                                <CreateFolder Directory="Ia879d02ad0bc4fbe9012093807a0898c" />
+                                <File Id="PathFile_Iabee788bb5ae4b29b6ebcf3d63f0bf05" Name="notices.json" ShortName="-tzuwnyt.jso" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\PathFile_Iabee788bb5ae4b29b6ebcf3d63f0bf05" />
+                            </Component>
+                            <Directory Id="I5aaca96df4b940b9a0e59c4c874c482f" Name="ffmpeg">
+                                <Component Id="Ie94caaec9b10435e8f0a003a81d52e2a" Guid="{EF1982C9-1ED0-4FDB-BBEC-97C62DF7B514}" KeyPath="yes" Win64="yes">
+                                    <CreateFolder Directory="I5aaca96df4b940b9a0e59c4c874c482f" />
+                                    <File Id="PathFile_Ie94caaec9b10435e8f0a003a81d52e2a" Name="aarch64-pc-windows-msvc-LICENSE.txt" ShortName="ud4fol-t.txt" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\PathFile_Ie94caaec9b10435e8f0a003a81d52e2a" />
+                                </Component>
+                                <Component Id="I2826be4524054e169c66a01b0e75336e" Guid="{771841A3-CCB2-4296-81F4-E3DEB0D4E911}" KeyPath="yes" Win64="yes">
+                                    <CreateFolder Directory="I5aaca96df4b940b9a0e59c4c874c482f" />
+                                    <File Id="PathFile_I2826be4524054e169c66a01b0e75336e" Name="builds.json" ShortName="812j6khz.jso" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\PathFile_I2826be4524054e169c66a01b0e75336e" />
+                                </Component>
+                                <Component Id="I57d9f322f5b84b92bcdf3f21c6ea8c43" Guid="{FDDCEFF2-E3FD-4EF3-8E13-265959976625}" KeyPath="yes" Win64="yes">
+                                    <CreateFolder Directory="I5aaca96df4b940b9a0e59c4c874c482f" />
+                                    <File Id="PathFile_I57d9f322f5b84b92bcdf3f21c6ea8c43" Name="SOURCE-OFFER.txt" ShortName="4lh8mryu.txt" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\PathFile_I57d9f322f5b84b92bcdf3f21c6ea8c43" />
+                                </Component>
+                                <Component Id="I17a350c1a8184d4fba3e52fd5608f28b" Guid="{365E9B49-973C-465F-9082-3AE5A5FFC68C}" KeyPath="yes" Win64="yes">
+                                    <CreateFolder Directory="I5aaca96df4b940b9a0e59c4c874c482f" />
+                                    <File Id="PathFile_I17a350c1a8184d4fba3e52fd5608f28b" Name="x86_64-pc-windows-msvc-LICENSE.txt" ShortName="n-gq0n0-.txt" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\PathFile_I17a350c1a8184d4fba3e52fd5608f28b" />
+                                </Component>
+                            </Directory>
+                        </Directory>
+                        <Directory Id="Ia9902248eb174d739806434c466bde7f" Name="src">
+                            <Directory Id="Ia4fda714959b46cd98cefa3c89f693e4" Name="assets">
+                                <Directory Id="Ie6f79d08c22c44e4bbf87c0493f624c5" Name="fonts">
+                                    <Component Id="I02896a25b88f4744b2e1361acd7a5632" Guid="{C42707BC-8D95-45AA-BD7C-71398017DA8B}" KeyPath="yes" Win64="yes">
+                                        <CreateFolder Directory="Ie6f79d08c22c44e4bbf87c0493f624c5" />
+                                        <File Id="PathFile_I02896a25b88f4744b2e1361acd7a5632" Name="OFL.txt" DiskId="1" Source="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\File\PathFile_I02896a25b88f4744b2e1361acd7a5632" />
+                                    </Component>
+                                </Directory>
+                            </Directory>
+                        </Directory>
+                    </Directory>
+                </Directory>
+            </Directory>
+            <Directory Id="ProgramMenuFolder">
+                <Directory Id="ApplicationProgramsFolder" Name="Nabbit">
+                    <Component Id="ApplicationShortcut" Guid="{47A6228B-855F-5BEE-AC38-4C5631C83ECC}" Win64="yes">
+                        <RegistryValue Id="reg0A0A0610862EE477C22509A1E065CA55" Root="HKCU" Key="Software\nabbit\Nabbit" Name="Start Menu Shortcut" Value="1" Type="integer" KeyPath="yes" />
+                        <RemoveFolder Id="ApplicationProgramsFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+                        <Shortcut Id="ApplicationStartMenuShortcut" Directory="ApplicationProgramsFolder" Name="Nabbit" Target="[!Path]" Description="Runs Nabbit" Icon="ProductIcon" WorkingDirectory="INSTALLDIR">
+                            <ShortcutProperty Id="scpA928DBE89B302EBC9C3D7CA666BC5A03" Key="System.AppUserModel.ID" Value="com.nabbit.app" />
+                        </Shortcut>
+                    </Component>
+                </Directory>
+            </Directory>
+        </Directory>
+        <Feature Id="MainProgram" Absent="disallow" AllowAdvertise="no" ConfigurableDirectory="INSTALLDIR" Description="Installs Nabbit." Display="expand" Level="1" Title="Application">
+            <ComponentRef Id="RegistryEntries" />
+            <ComponentRef Id="Ibaa5d40c81844c2ea0e6fc1d6e8bd6b0" />
+            <ComponentRef Id="Icf6b502c50a64abea41464dc2efc45d4" />
+            <ComponentRef Id="I02896a25b88f4744b2e1361acd7a5632" />
+            <ComponentRef Id="Iabee788bb5ae4b29b6ebcf3d63f0bf05" />
+            <ComponentRef Id="Ie94caaec9b10435e8f0a003a81d52e2a" />
+            <ComponentRef Id="I2826be4524054e169c66a01b0e75336e" />
+            <ComponentRef Id="I57d9f322f5b84b92bcdf3f21c6ea8c43" />
+            <ComponentRef Id="I17a350c1a8184d4fba3e52fd5608f28b" />
+            <Feature Id="ShortcutsFeature" Level="1" Title="Shortcuts">
+                <ComponentRef Id="Path" />
+                <ComponentRef Id="ApplicationShortcutDesktop" />
+                <ComponentRef Id="CMP_UninstallShortcut" />
+                <ComponentRef Id="ApplicationShortcut" />
+            </Feature>
+            <Feature Id="Environment" Description="Add the install location of the Nabbit executable to the PATH system environment variable. This allows the Nabbit executable to be called from any location." Level="1" Title="PATH Environment Variable">
+                <ComponentRef Id="Path" />
+                <ComponentRef Id="yt_dlp.exe" />
+                <ComponentRef Id="ffmpeg.exe" />
+                <ComponentRef Id="deno.exe" />
+            </Feature>
+        </Feature>
+        <Feature Id="External" Absent="disallow" AllowAdvertise="no" Level="1">
+            <ComponentRef Id="NabbitContextCleanup" />
+        </Feature>
+        <Icon Id="ProductIcon" SourceFile="D:\claude-upgrade-26\nabbit\.tools\v75-x64-audit-a-67cdbcaa-28b2-451c-add3-b63dbbba80e0\msi-payload\Icon\ProductIcon" />
+        <MajorUpgrade AllowDowngrades="yes" Schedule="afterInstallFinalize" />
+        <Media Id="1" Cabinet="app.cab" EmbedCab="yes" />
+        <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+        <Property Id="ALLUSERS" Value="1" />
+        <Property Id="ARPNOREPAIR" Value="yes" Secure="yes" />
+        <Property Id="REINSTALLMODE" Value="amus" />
+        <Property Id="ARPPRODUCTICON" Value="ProductIcon" />
+        <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Nabbit" />
+        <Property Id="AUTOLAUNCHAPP" Secure="yes" />
+        <Property Id="DESKTOPSHORTCUTEXISTS" Secure="yes">
+            <DirectorySearch Id="DesktopShortcutSearch" Path="[DesktopFolder]" Depth="0">
+                <DirectorySearch Id="DesktopShortcutFile">
+                    <FileSearch Id="DesktopShortcutFile" ShortName="Nabbit.lnk" />
+                </DirectorySearch>
+            </DirectorySearch>
+        </Property>
+        <Property Id="LAUNCHAPPARGS" Secure="yes" />
+        <Property Id="WIX_UPGRADE_DETECTED" Secure="yes" />
+        <Property Id="INSTALLDIR">
+            <RegistrySearch Id="PrevInstallDirWithName" Root="HKCU" Key="Software\nabbit\Nabbit" Name="InstallDir" Type="raw" Win64="yes" />
+            <RegistrySearch Id="PrevInstallDirNoName" Root="HKCU" Key="Software\nabbit\Nabbit" Type="raw" Win64="yes" />
+        </Property>
+        <Property Id="INSTALLED_WEBVIEW2_VERSION">
+            <RegistrySearch Id="Webview2VersionSystemx64" Root="HKLM" Key="SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Name="pv" Type="raw" Win64="yes" />
+            <RegistrySearch Id="Webview2VersionSystemx86" Root="HKLM" Key="SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Name="pv" Type="raw" Win64="yes" />
+            <RegistrySearch Id="Webview2VersionUser" Root="HKCU" Key="SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Name="pv" Type="raw" Win64="yes" />
+        </Property>
+        <UIRef Id="WixUI_InstallDir" />
+        <InstallExecuteSequence>
+            <Custom Action="SetARPINSTALLLOCATION" After="CostFinalize" />
+            <Custom Action="SetARPNOMODIFY" After="InstallValidate" />
+            <Custom Action="NabbitRemoveUserContext" Before="RemoveFiles">Installed AND REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>
+            <Custom Action="DownloadAndInvokeBootstrapper" Before="InstallFinalize">NOT(REMOVE OR INSTALLED_WEBVIEW2_VERSION)</Custom>
+            <Custom Action="LaunchApplication" After="InstallFinalize">AUTOLAUNCHAPP AND NOT Installed</Custom>
+            <RemoveShortcuts>Installed AND NOT UPGRADINGPRODUCTCODE</RemoveShortcuts>
+        </InstallExecuteSequence>
+        <InstallUISequence>
+            <Custom Action="SetARPINSTALLLOCATION" After="CostFinalize" />
+        </InstallUISequence>
+    </Product>
+</Wix>

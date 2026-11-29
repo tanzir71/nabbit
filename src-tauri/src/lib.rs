@@ -580,6 +580,11 @@ pub fn run() {
                         let current = cleanup.clone();
                         let _ = cleanup.run_on_main_thread(move || {
                             if current.webview_windows().is_empty() {
+                                if let Err(error) =
+                                    current.state::<AppState>().db.release_unused_memory()
+                                {
+                                    eprintln!("Unused database cache cleanup: {error}");
+                                }
                                 unsafe {
                                     windows::Win32::System::Com::CoFreeUnusedLibrariesEx(0, None);
                                 }

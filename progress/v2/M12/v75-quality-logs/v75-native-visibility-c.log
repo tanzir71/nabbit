@@ -1,0 +1,26 @@
+Verified island visible 1x: 720x460, maximum alpha 255.
+Verified island faded 1x: 720x460, maximum alpha 89.
+Verified island hidden 1x: 720x460, maximum alpha 0.
+Verified notch visible 1x: 720x460, maximum alpha 255.
+Verified notch faded 1x: 720x460, maximum alpha 89.
+Verified notch hidden 1x: 720x460, maximum alpha 0.
+Verified island visible 1.5x: 1080x690, maximum alpha 255.
+Verified island faded 1.5x: 1080x690, maximum alpha 89.
+Verified island hidden 1.5x: 1080x690, maximum alpha 0.
+Verified notch visible 1.5x: 1080x690, maximum alpha 255.
+Verified notch faded 1.5x: 1080x690, maximum alpha 89.
+Verified notch hidden 1.5x: 1080x690, maximum alpha 0.
+file:///D:/claude-upgrade-26/nabbit/scripts/verify-island-visibility-native.mjs:17
+    throw new Error(`Timed out: ${label}`);
+          ^
+
+Error: Timed out: island navigation
+    at wait (file:///D:/claude-upgrade-26/nabbit/scripts/verify-island-visibility-native.mjs:17:11)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-island-visibility-native.mjs:19:16
+
+Node.js v24.22.2
+Exception: D:\claude-upgrade-26\nabbit\scripts\windows-island-visibility-smoke.ps1:31
+Line |
+  31 |  … tion Assert($value,[string]$message){if(-not $value){throw $message}}
+     |                                                         ~~~~~~~~~~~~~~
+     | Actual WebView2 visibility bridge failed

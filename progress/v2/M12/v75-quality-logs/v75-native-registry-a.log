@@ -1,0 +1,21 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Capture must be stable
++ actual - expected
+
++ 'd0d5776e1494ec714d93af955224920852ffeff447f50b0f71d44c955e8d1bc1'
+- '77f5e87ed83c616bb4194d24093443c843b7aedb59f91e7d61e10ab45e7438ea'
+
+    at capture (file:///D:/claude-upgrade-26/nabbit/scripts/capture-native-registry-acceptance.mjs:232:10)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/capture-native-registry-acceptance.mjs:450:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'd0d5776e1494ec714d93af955224920852ffeff447f50b0f71d44c955e8d1bc1',
+  expected: '77f5e87ed83c616bb4194d24093443c843b7aedb59f91e7d61e10ab45e7438ea',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.2

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { mkdir, readFile, writeFile, stat } from "node:fs/promises";
-import { resolve } from "node:path";
+import { relative, resolve } from "node:path";
 import { fileURLToPath, URL } from "node:url";
 import { randomUUID, createHash } from "node:crypto";
 import { setTimeout } from "node:timers/promises";
@@ -20,7 +20,9 @@ import { verifyNotesAcceptance } from "./verify-notes-acceptance.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url)),
   prefix = process.argv[2] ?? "v45-flow";
 assert(/^[a-z0-9-]+$/.test(prefix));
-const folder = resolve(root, "progress/v2/M9"),
+const milestone = process.argv[3] ?? "M9";
+assert(/^M(?:[0-9]|1[0-2])$/.test(milestone));
+const folder = resolve(root, "progress/v2", milestone),
   trial = resolve(root, `.tools/${prefix}-${randomUUID()}`),
   reportPath = resolve(folder, `${prefix}-flow.json`);
 await mkdir(folder, { recursive: true });
@@ -72,27 +74,38 @@ try {
     logLevel: "error",
   });
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
-  child = spawn(
-    "cargo",
-    [
-      "test",
-      "--manifest-path",
-      "src-tauri/Cargo.toml",
-      "--lib",
-      "tack::tests::browser_bridge::browser_connection_bridge",
-      "--",
-      "--ignored",
-      "--exact",
-      "--test-threads=1",
-      "--nocapture",
-    ],
-    {
-      cwd: root,
-      env: { ...process.env, NABBIT_TACK_TEST_BRIDGE_DIR: trial, NABBIT_TACK_TEST_ORIGIN: origin },
-      windowsHide: true,
-      stdio: ["ignore", "pipe", "pipe"],
-    },
-  );
+  const bridgeTest = "tack::tests::browser_bridge::browser_connection_bridge";
+  let binary = "cargo";
+  let args = [
+    "test",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "--lib",
+    bridgeTest,
+    "--",
+    "--ignored",
+    "--exact",
+    "--test-threads=1",
+    "--nocapture",
+  ];
+  if (process.argv[4]) {
+    const receipt = JSON.parse(await readFile(resolve(root, process.argv[4]), "utf8"));
+    binary = resolve(root, receipt.binary);
+    assert(
+      /^src-tauri\/target\/debug\/deps\/nabbit_lib-[a-f0-9]+\.exe$/.test(
+        relative(root, binary).replaceAll("\\", "/"),
+      ),
+    );
+    assert.equal(receipt.fullDefaultSerialTestsPassed, 444);
+    assert.equal(hash(await readFile(binary)), receipt.sha256);
+    args = [bridgeTest, "--ignored", "--exact", "--test-threads=1", "--nocapture"];
+  }
+  child = spawn(binary, args, {
+    cwd: root,
+    env: { ...process.env, NABBIT_TACK_TEST_BRIDGE_DIR: trial, NABBIT_TACK_TEST_ORIGIN: origin },
+    windowsHide: true,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
   child.stdout.on("data", (bytes) => {
     logs += bytes;
   });

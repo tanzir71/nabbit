@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-drop-zone=shelf]') to be visible
+
+    at D:\claude-upgrade-26\nabbit\scripts\verify-island-surfaces-native.mjs:303:48 {
+  log: [ "  - waiting for locator('[data-drop-zone=shelf]') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.2
+Exception: D:\claude-upgrade-26\nabbit\scripts\windows-island-surfaces-smoke.ps1:30
+Line |
+  30 |  … tion Assert($condition,$message){if(-not $condition){throw $message}}
+     |                                                         ~~~~~~~~~~~~~~
+     | Native WebView surface flow failed

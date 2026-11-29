@@ -1,0 +1,16 @@
+import datetime,gzip,hashlib,io,json,re
+from pathlib import Path
+root=Path.cwd();folder=root/'progress/v2/M12';target=folder/'v75-native-report-originals-b';target.mkdir();rows=[]
+sha=lambda b:hashlib.sha256(b).hexdigest()
+names=['v75-windows-acceptance-c.json','v75-native-input-b-input-checks.json','v75-native-a11y-b-input-checks.json','v75-native-a11y-b-native-uia.json','v75-native-recovery-b-checks.json','v75-native-visibility-d-visibility-checks.json','v75-lifecycle-b-native.json','v75-idle-cold-b.json','v75-idle-warm-c.json','v75-idle-warm-d.json']
+for name in names:
+ p=folder/name;raw=p.read_bytes();text=raw.decode('utf-8-sig').replace('\r\n','\n');text='\n'.join(x.rstrip(' \t') for x in text.split('\n')).rstrip('\n')+'\n';canonical=text.encode()
+ assert json.loads(raw)==json.loads(canonical)
+ buffer=io.BytesIO()
+ with gzip.GzipFile(fileobj=buffer,mode='wb',filename='',mtime=0) as out:out.write(raw)
+ zipped=buffer.getvalue();archive=target/(name+'.original.gz')
+ with archive.open('xb') as out:out.write(zipped)
+ assert gzip.decompress(zipped)==raw
+ p.write_bytes(canonical);rows.append({'path':p.relative_to(root).as_posix(),'originalSha256':sha(raw),'originalBytes':len(raw),'originalGzip':archive.relative_to(root).as_posix(),'gzipSha256':sha(zipped),'canonicalSha256':sha(canonical),'canonicalBytes':len(canonical),'jsonValuesUnchanged':True})
+with (folder/'v75-native-report-canonicalization-b.json').open('x',encoding='utf-8',newline='\n') as out:json.dump({'recordedAtUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'method':'Exact original bytes in deterministic gzip; canonical JSON presentation changes only UTF-8 BOM, CRLF, trailing whitespace and final newline. JSON values compared equal. Canonicalization precedes final report pinning.','records':rows},out,indent=2);out.write('\n')
+print('Preserved exact originals and canonicalized',len(rows),'native/idle reports without changing JSON values.')

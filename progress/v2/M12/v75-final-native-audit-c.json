@@ -1,0 +1,139 @@
+{
+  "recordedAtUtc": "2026-11-29T05:05:47.965779+00:00",
+  "passed": true,
+  "executableSha256": "68e17340513ddd768e1a5833143208acfd35134f19dd79808342c55ceecfa55b",
+  "executableSource": "Statically inspected extracted final x64 NSIS application; no installer execution",
+  "nativeContextChecks": 11,
+  "nativeDefaultToolPresetPairs": 24,
+  "nativeToolJobs": 26,
+  "registryFileExtensionClasses": 24,
+  "v01WindowsSmokeChecks": 14,
+  "nativeInputCases": 17,
+  "nativeWebviewAccessibilityChecks": 7,
+  "passiveWindowsUia": true,
+  "nativeRecoveryCases": 15,
+  "nativeTrayLifecycleCases": 5,
+  "nativeVisibilityCases": 28,
+  "nativeActivityCases": 33,
+  "typedActivityEvents": 104,
+  "tackConnectionFlowCases": 5,
+  "notesLinksFlowCases": 19,
+  "secureStorageNegativeTests": [
+    "service_errors_keep_queue_and_never_persist_password_or_untrusted_error_text",
+    "logout_offline_clears_session_and_vault_failure_never_falls_back",
+    "windows_credential_manager_roundtrip_contains_only_cookie_and_csrf",
+    "signout_exports_before_pause_and_keeps_unsynced_data_without_auth_secrets",
+    "failed_unsynced_export_persists_pause_and_does_not_clear_credentials_or_notes"
+  ],
+  "pins": [
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-runtime-inputs-c.json",
+      "bytes": 800,
+      "sha256": "4b9a22f4ecff30d1ad25cac31a5d1f74ef673c259041d30e2283164440d8a8a3"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-context-f-scene.json",
+      "bytes": 9184,
+      "sha256": "c13dd6d4e2b4c6e4724ff39bece088132d0aa964564ed2ef75af2d11d973710e"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-registry-h-scene.json",
+      "bytes": 96323,
+      "sha256": "d61b5c9e7ab6c5d8ad945b2dc0c59c97bb8492c3ffbca88ef4404a4f1866d391"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-windows-acceptance-d.json",
+      "bytes": 2386,
+      "sha256": "1d7e4d468a9a6a26c6929144344ff508b710c66df4f550563e58f361a6b3da77"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-input-c-input-checks.json",
+      "bytes": 54000,
+      "sha256": "a61057404997acf9bdb1832459b1e74d71200b178b9c775f4f92ba7d48fda2c4"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-a11y-c-input-checks.json",
+      "bytes": 53823,
+      "sha256": "ce63f813d66f5517c073e825994079fdd7d0fafaa3ae6da8f8800d5c55f6700e"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-input-c-web-input-checks.json",
+      "bytes": 16310,
+      "sha256": "6932ce2aad59948a5cb2a07f3f5723aac31d30b488e6068ef6f0ebce5f8a420c"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-a11y-c-native-accessibility.json",
+      "bytes": 46296,
+      "sha256": "864156b071d11f3a5c059d59e24a56812f93737f83534593310a2525062a3bde"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-a11y-c-native-uia.json",
+      "bytes": 1106,
+      "sha256": "5c2b5c632b44bad056662e68c784f98ce41f8605a43365c31683bda295b74690"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-recovery-c-checks.json",
+      "bytes": 148295,
+      "sha256": "942a315727ade3c83b17a7dfaf620e8f6b202747904e22871ae1750d3f3446ae"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-lifecycle-c.json",
+      "bytes": 26620,
+      "sha256": "8d3bc97739f4b285377a9305a2ae79c145ae355321e552e2a8301bee1d9d2a41"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-lifecycle-c-native.json",
+      "bytes": 9323,
+      "sha256": "29df9c1623bc8f7a0012c0f7eabc72d33187caaa1d5371e89de5fd852d02527e"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-tack-flow-d-flow.json",
+      "bytes": 1289,
+      "sha256": "d23ba16a1a1a66f8ac31cb9ae253aa5380f1b4553d9906a73adb9d96e1eba802"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-notes-flow-f-flow.json",
+      "bytes": 3650,
+      "sha256": "38480af678f7b721d672d0b28cb59d95d22f71f29c4bdb0b564ca0d533391391"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-test-binary-c.json",
+      "bytes": 725,
+      "sha256": "06e48ee14e168d9c26f81fe7c5531bfa7dccd54a6e6c3adbb92030def50f2276"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-tool-parity-b.json",
+      "bytes": 7001,
+      "sha256": "7429576412b9acdc0c96193f16509c6c17f7dc14d512b0d7d97943bcbdfcc2aa"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-visibility-f-visibility-checks.json",
+      "bytes": 174527,
+      "sha256": "8ea8ae33c9528cd9f4ff4829abe8ae300ceaceea4dfaee9c929058b504a26f72"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-visibility-f-web-visibility-checks.json",
+      "bytes": 145112,
+      "sha256": "31b390aa09af32f99e2c24517c1887cff8acc8592b162db098a2f736f210eb9d"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-visibility-f-activity-checks.json",
+      "bytes": 335593,
+      "sha256": "c9225c20b4e38f2a9e43a5b3ba6c88b1560f31a798c67e8bbacec87de7a22d1e"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-surfaces-g-surfaces.json",
+      "bytes": 124797,
+      "sha256": "5c762d360464a6173155de9802ca93a249a6355e15e66f26d3e8d41269285e72"
+    },
+    {
+      "path": "D:/claude-upgrade-26/nabbit/progress/v2/M12/v75-native-surfaces-g-webview.json",
+      "bytes": 54458,
+      "sha256": "3c3985bed4a668b558261229269f60497e168118ec80f7364e82bb70b5071f1a"
+    }
+  ],
+  "scope": "Owned isolated app/WebView/provider/temporary-file profiles only. No real clipboard/cursor/global input/foreground change, user browser profile, hosted account, installer, signing, registration or OS setting change. Long media cases retain explicit source-equivalence proof; no new physical-platform or frame-drop claim.",
+  "nativeProductionSurfaceCases": 9,
+  "nativeCompactCaptures": 15,
+  "databaseCacheReleaseRegression": "idle_cache_release_frees_pages_preserves_data_and_skips_busy_connection"
+}

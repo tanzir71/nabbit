@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { spawn, execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile, stat } from "node:fs/promises";
-import { resolve } from "node:path";
+import { relative, resolve } from "node:path";
 import { fileURLToPath, URL } from "node:url";
 import { randomUUID, createHash } from "node:crypto";
 import { setTimeout } from "node:timers/promises";
@@ -13,6 +13,7 @@ import { preview } from "vite";
 import { chromium } from "playwright";
 import { fixtureData } from "./screenshots/fixtures.mjs";
 import { installMockIpc } from "./screenshots/mock-ipc.mjs";
+import { settingsFixture } from "./screenshots/settings-fixtures.mjs";
 
 function installBridge(info) {
   const original = globalThis.__TAURI_INTERNALS__.invoke;
@@ -63,7 +64,9 @@ function installBridge(info) {
 const root = fileURLToPath(new URL("../", import.meta.url)),
   prefix = process.argv[2] ?? "v44-flow";
 assert(/^[a-z0-9-]+$/.test(prefix));
-const folder = resolve(root, "progress/v2/M8"),
+const milestone = process.argv[3] ?? "M8";
+assert(/^M(?:[0-9]|1[0-2])$/.test(milestone));
+const folder = resolve(root, "progress/v2", milestone),
   trial = resolve(root, `.tools/${prefix}-${randomUUID()}`),
   reportPath = resolve(folder, `${prefix}-flow.json`);
 await mkdir(folder, { recursive: true });
@@ -115,27 +118,43 @@ try {
     logLevel: "error",
   });
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
-  child = spawn(
-    "cargo",
-    [
-      "test",
-      "--manifest-path",
-      "src-tauri/Cargo.toml",
-      "--lib",
-      "tack::tests::browser_bridge::browser_connection_bridge",
-      "--",
-      "--ignored",
-      "--exact",
-      "--test-threads=1",
-      "--nocapture",
-    ],
-    {
-      cwd: root,
-      env: { ...process.env, NABBIT_TACK_TEST_BRIDGE_DIR: trial, NABBIT_TACK_TEST_ORIGIN: origin },
-      windowsHide: true,
-      stdio: ["ignore", "pipe", "pipe"],
-    },
-  );
+  const bridgeTest = "tack::tests::browser_bridge::browser_connection_bridge";
+  let binary = "cargo";
+  let args = [
+    "test",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "--lib",
+    bridgeTest,
+    "--",
+    "--ignored",
+    "--exact",
+    "--test-threads=1",
+    "--nocapture",
+  ];
+  if (process.argv[4]) {
+    const receipt = JSON.parse(await readFile(resolve(root, process.argv[4]), "utf8"));
+    binary = resolve(root, receipt.binary);
+    assert(
+      /^src-tauri\/target\/debug\/deps\/nabbit_lib-[a-f0-9]+\.exe$/.test(
+        relative(root, binary).replaceAll("\\", "/"),
+      ),
+    );
+    assert.equal(receipt.fullDefaultSerialTestsPassed, 444);
+    assert.equal(
+      createHash("sha256")
+        .update(await readFile(binary))
+        .digest("hex"),
+      receipt.sha256,
+    );
+    args = [bridgeTest, "--ignored", "--exact", "--test-threads=1", "--nocapture"];
+  }
+  child = spawn(binary, args, {
+    cwd: root,
+    env: { ...process.env, NABBIT_TACK_TEST_BRIDGE_DIR: trial, NABBIT_TACK_TEST_ORIGIN: origin },
+    windowsHide: true,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
   child.stdout.on("data", (bytes) => {
     logs += bytes;
   });
@@ -172,7 +191,7 @@ try {
   data.settings.lastTab = "notes";
   data.settings.engineAutoUpdate = false;
   await context.addInitScript({
-    content: `(${installMockIpc.toString()})(${JSON.stringify({ data, label: "main", theme: "light" })});(${installBridge.toString()})(${JSON.stringify(info)});`,
+    content: `const seed = location.pathname.endsWith('/settings.html') ? ${JSON.stringify({ ...settingsFixture(), label: "settings", theme: "light" })} : ${JSON.stringify({ data, label: "main", theme: "light" })}; (${installMockIpc.toString()})(seed);(${installBridge.toString()})(${JSON.stringify(info)});`,
   });
   page = await context.newPage();
   page.on("pageerror", (error) => problems.push(error.message));
@@ -189,7 +208,7 @@ try {
   await page.getByRole("button", { name: "Check server", exact: true }).click();
   await page.getByLabel("Username", { exact: true }).fill("Fixture");
   await page.getByLabel("Password", { exact: true }).fill("fixture-passphrase-42");
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Sign in", exact: true }).click();
   await page.getByRole("heading", { name: "Save your recovery code", exact: true }).waitFor();
   const code = await page.getByLabel("Recovery code", { exact: true }).textContent();
   assert(code && code.length > 10);
@@ -207,7 +226,7 @@ try {
   assert.equal(await page.getByLabel("Recovery code", { exact: true }).count(), 0);
   assert.equal(await page.getByLabel("Password", { exact: true }).inputValue(), "");
   await page.getByLabel("Password", { exact: true }).fill("fixture-passphrase-42");
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Sign in", exact: true }).click();
   await page.getByRole("heading", { name: "Save your recovery code", exact: true }).waitFor();
   const currentCode = await page.getByLabel("Recovery code", { exact: true }).textContent();
   assert(currentCode && currentCode !== code, "A new login rotates an unconfirmed recovery code");
@@ -274,6 +293,21 @@ try {
     "Explicit Team selection, persisted task/label scope, unchecked one-time local upload, real server ref, no duplicate after reopening/reload, no password or recovery code in DB/logs",
   );
   await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await wait(
+    () =>
+      page.evaluate(() =>
+        globalThis.__NABBIT_CAPTURE__
+          .snapshot()
+          .calls.some((call) => call.command === "open_settings_window"),
+      ),
+    "native settings-window request",
+  );
+  await page.goto(`${origin}/settings.html`, { waitUntil: "domcontentloaded" });
+  await page.getByRole("heading", { level: 1, name: "General", exact: true }).waitFor();
+  await page
+    .getByRole("navigation", { name: "Settings sections" })
+    .getByRole("button", { name: "Notes & Tack", exact: true })
+    .click();
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
   await page.getByText("Keep notes on this PC or connect your Tack", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Connect Tack", exact: true }).last().click();
@@ -283,17 +317,26 @@ try {
   assert.equal(await page.getByLabel("Password", { exact: true }).inputValue(), "");
   await call("test.fault", { status: 503 });
   await page.getByLabel("Password", { exact: true }).fill("fixture-passphrase-42");
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Sign in", exact: true }).click();
   await page.getByRole("alert").filter({ hasText: "could not be reached" }).waitFor();
   assert.equal(await page.getByLabel("Password", { exact: true }).inputValue(), "");
   assert(!(await page.locator("body").innerText()).includes("untrusted fixture response detail"));
   await call("test.fault", { status: 429 });
   await page.getByLabel("Password", { exact: true }).fill("fixture-passphrase-42");
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Sign in", exact: true }).click();
   await page.getByRole("alert").filter({ hasText: "limited attempts" }).waitFor();
-  assert(await page.getByRole("button", { name: "Sign in", exact: true }).isDisabled());
+  assert(
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Sign in", exact: true })
+      .isDisabled(),
+  );
   await wait(
-    async () => await page.getByRole("button", { name: "Sign in", exact: true }).isEnabled(),
+    async () =>
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "Sign in", exact: true })
+        .isEnabled(),
     "Retry-After expiration",
   );
   const beforeLocalOnly = (await inspect()).actions.length;

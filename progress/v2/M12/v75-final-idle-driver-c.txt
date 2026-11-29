@@ -1,0 +1,11 @@
+$ErrorActionPreference='Stop'
+Set-Location -LiteralPath 'D:\claude-upgrade-26\nabbit'
+$runtime=Get-Content progress/v2/M12/v75-runtime-inputs-c.json -Raw|ConvertFrom-Json
+foreach($trial in @(@{prefix='v75-idle-cold-c';warm=$false},@{prefix='v75-idle-warm-d';warm=$true},@{prefix='v75-idle-warm-e';warm=$true})){
+ if(Get-Process -Name nabbit -ErrorAction SilentlyContinue){throw 'Existing Nabbit left untouched.'}
+ $options=@('-NoProfile','-File','scripts/windows-island-idle-acceptance.ps1','-Exe',$runtime.executable,'-Prefix',$trial.prefix,'-Milestone','M12')
+ if($trial.warm){$options+='-WarmTray'}
+ & pwsh @options *> ".tools/$($trial.prefix).log"
+ if($LASTEXITCODE -ne 0){throw "$($trial.prefix) failed with $LASTEXITCODE; trial retained"}
+ Write-Output "$($trial.prefix) passed"
+}

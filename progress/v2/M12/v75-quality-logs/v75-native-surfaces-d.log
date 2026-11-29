@@ -1,0 +1,21 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('searchbox', { name: 'Search clipboard', exact: true })
+
+    at D:\claude-upgrade-26\nabbit\scripts\verify-island-surfaces-native.mjs:216:6 {
+  log: [
+    "  - waiting for getByRole('searchbox', { name: 'Search clipboard', exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.2
+Exception: D:\claude-upgrade-26\nabbit\scripts\windows-island-surfaces-smoke.ps1:30
+Line |
+  30 |  … tion Assert($condition,$message){if(-not $condition){throw $message}}
+     |                                                         ~~~~~~~~~~~~~~
+     | Native WebView surface flow failed

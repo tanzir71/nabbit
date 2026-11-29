@@ -1,235 +1,161 @@
 # Nabbit
 
-Nabbit is a tiny Tauri tray utility for two daily jobs:
+Nabbit is a local-first Windows utility with a small island at the top of the
+screen, a tray interface and sticky notes. Save videos after an explicit action,
+keep searchable clipboard history, file and convert local files, and work with
+notes locally or connect your own Tack server.
 
-- Stage YouTube links from the clipboard and download them with yt-dlp after one explicit click.
-- Keep a local, searchable clipboard history with 30/60/90-day retention.
+V2 is in development. There is no public v2 release yet. Follow the
+[website](https://tanzir71.github.io/nabbit/), the
+[implementation log](PROGRESS.md) and the
+[v2 handoff](NABBIT_V2_HANDOFF.md) for current task and milestone status.
+The website uses automated app captures with fixture data; the obsolete v0.1
+browser demo has been removed.
 
-## Website & demo
+## Everyday use
 
-- Landing page: https://tanzir71.github.io/nabbit/
-- Simulated tray demo: https://tanzir71.github.io/nabbit/demo/
+- **Island and modes:** hover to peek, click or press Alt+Space to expand.
+  Settings offers Island + tray, Tray only and Widgets modes, placement, size,
+  visibility rules, appearance and remappable shortcuts. Ctrl+Shift+V opens the
+  tray. Safe hidden tray WebViews are reclaimed after sixty seconds; unfinished
+  forms remain available.
+- **Nab:** copy or paste a supported link, drop it on the top edge, or use the
+  website's Send to Nabbit bookmarklet. Review presets, Custom options, Trim,
+  chapters or playlist selections before downloading. Ctrl+Alt+D explicitly
+  downloads the current accepted clipboard link with its site's remembered
+  preset. Metadata requests can occur when a link is staged; media downloads
+  require a click or explicit hotkey action.
+- **Notes and Links:** create local notes, checklists and bookmarks, search or
+  filter them, and pop notes into persistent sticky windows. Ctrl+Alt+N opens
+  quick capture; Ctrl+Alt+S offers context from the selected text. Both open a
+  review before saving. Browser bookmark import reads selected bookmark sources,
+  not browsing history, cookies or passwords.
+- **Clipboard:** search local history, copy a row, or explicitly paste into the
+  app that opened the island. Choose 30/60/90-day retention; pinned entries
+  survive cleanup. Password-manager exclusions, protected clipboard formats and
+  optional sensitive-text filters reduce accidental storage. Image clipboard
+  capture is not available.
+- **Files and Pins:** keep temporary file references on the Shelf, pin folders
+  and files, and use a folder peek or Move to destination. Same-volume transfers
+  move and cross-volume transfers copy; Shift forces move and Ctrl forces copy.
+  Cloud-root move-out, network destinations and batches over 50 ask for extra
+  confirmation. File history provides identity-checked Undo across restarts.
+- **Local tools:** review and explicitly run size-targeted media conversion,
+  MP4, trim, MP3/M4A, GIF/WebP, image conversion/metadata removal, PDF page tools,
+  OCR and QR actions. Outputs receive separate names and never replace inputs.
+  Cancel, Retry, Reveal and identity-checked Undo are available in Files. HEIC
+  decoding depends on installed Windows codecs; Nabbit does not install them.
+- **At a glance:** Now playing, a persistent focus timer, battery changes and
+  microphone/camera activity use Windows events. The privacy indicator reports
+  activity supplied by Windows; it does not record audio or video.
 
-The public demo is canned browser state. It never reads the clipboard, contacts YouTube, launches yt-dlp/ffmpeg, or writes files.
+## Optional Tack sync and privacy
 
-It lives in the system tray, starts hidden, and opens as a small popover on a shortcut or tray click. Nothing leaves your machine except the downloads you explicitly trigger; see [PRIVACY.md](PRIVACY.md).
+Notes start in **Local only** mode and need no account. Connecting Tack is
+optional: enter your own HTTPS server, sign in and choose a workspace. Uploading
+existing local notes is a separate choice. Connected note/bookmark edits sync
+with that workspace and remain available offline; conflicts keep both versions
+for review. Clipboard history, Shelf, file jobs and media activity are not synced.
 
-## Native file tools (v2 foundation)
+On Windows, only the filtered Tack session cookie and CSRF token enter
+Credential Manager, scoped to the server installation. Passwords and recovery
+codes are not persisted. Signing out pauses sync, preserves unsynced edits in a
+local export and clears the secure session. Local SQLite, revisions and exports
+contain note content and are not encrypted by Nabbit.
 
-Search and Shelf actions use one native registry for Fit under a size, To MP4,
-precise local trim, MP3/M4A extraction, GIF, animated WebP, audio/video metadata
-removal, and To JPG. Media tools open a separate review window; choose a local
-file and run it explicitly. Files shows progress, Cancel, Retry, Reveal and Undo.
-Cancelled jobs stay in the queue; interrupted work waits for Retry. Quitting
-during a tool job shows a warning. Undo recycles the generated output only when
-its identity and content still match the recorded result.
+**Browser sign-in for downloads is per job.** Choosing a browser explicitly lets
+yt-dlp read that browser's cookies for the selected job and its bounded recovery
+probe. Nabbit does not save a cookie file or remember the browser choice in a
+site preset. Normal link staging does not read a browser profile.
 
-Fit reserves audio first and leaves 3% headroom. Exact uses libx264 two-pass;
-Fast tests available GPU encoders on a one-second synthetic clip and shows the
-first working encoder. Probe results are cached against the actual adapters,
-driver versions and pinned engine; unknown driver versions disable cache reuse.
-Oversized outputs get at most three attempts, always from the original. Video
-resolution steps down only when the bitrate budget needs it. Audio shares the
-same size presets. MP4 tries lossless remux before H.264/AAC conversion; GIF
-uses a palette graph with a 720-pixel/15-fps cap. Animated WebP is available
-when the bundled engine provides its encoder.
+There is no telemetry or Nabbit cloud. Staged-link metadata, explicit downloads,
+engine updates/health checks, explicit link-title lookups and optional Tack sync
+can make network requests. File operations can retain complete local destination
+backups for Undo. Read the [privacy statement](PRIVACY.md) for storage,
+network, import and cleanup details.
 
-Outputs are created beside the input as `<name> (<Preset>).<ext>`, then ` 2`,
-` 3`, and so on for name clashes. Publication never replaces another file;
-modified and created dates are copied where supported. Settings → Files stores
-editable share limits: Discord 20 MB, email 25 MB, Outlook 10 MB and WhatsApp
-100 MB. Drop suggestions prefer To MP4 for MOV/MKV and Fit for Discord for
-other videos over the saved Discord cap. Cloud-only inputs are rejected before
-opening or hashing their contents. Remaining image/PDF/context tools belong to
-the following handoff tasks and are not advertised as runnable entries yet.
-
-Windows conversions use only the pinned BtbN static GPL `ffmpeg.exe` as a
-separate process. The setup script installs no ffprobe, ffplay or libav DLL.
-Settings → About → Third-party licences includes the generated dependency
-notices, GPL text, source offer and original x64/ARM64 configure lines.
-
-Development verification requires cargo-deny 0.22.2 on PATH, or the verified
-Windows x64 helper installed with `node scripts/fetch-cargo-deny.mjs`.
-`npm run verify` includes `npm run verify:licenses`: it checks the locked crate
-graph and negative GPL/AGPL/LGPL/libav-binding fixtures. After dependency or
-sidecar pin changes, run `python scripts/generate-licenses.py` to regenerate the
-offline notice catalogue. No installer, administrator access or signing key
-is used for these checks.
-
-## Files and Pins
-
-The Files island tab keeps the Shelf above eight visible file/folder Pins. Search
-finds additional pins; Alt+1–9 opens assigned slots while expanded. Pin actions
-include Open, Reveal, Copy path, Open With, and installed Terminal/VS Code.
-Removing a pin removes its reference. Hover a folder for about 350 ms to see its
-six newest entries; click holds the peek open. Local metadata watches exist only
-while visible; network folders refresh when opened and are never watched.
-Keyboard activation focuses the preview's Close button. Tab moves through its
-entries and actions; leaving the preview dismisses it. Escape or Close returns
-focus to the pin. Hovering alone keeps the current keyboard focus.
-
-Drop files on a folder pin or choose **Move to…** from selected Shelf items or a
-finished download. Same-volume operations move, other volumes copy; Shift forces
-move, Ctrl forces copy (Ctrl wins together), and a pin can default to Always move.
-Only cloud-root move-out, network destinations, or batches over 50 ask for an
-extra confirmation. Recent extension/site destinations precede pins and the
-folder picker. Windows handles transfers and conflict dialogs through
-`IFileOperation` on Nabbit's shared Shell STA worker.
-
-The eight-second Moved/Copied pill and File history offer journal-backed Undo,
-including after a restart. Undo checks result identity and content before
-reversing an operation. Existing destination files are backed up inside local
-app-data before native conflict resolution; these backups and operation records
-are currently retained, including unused backups after Keep both/skip. They can
-contain complete file contents. Edited results or occupied original paths produce
-an error rather than an overwrite. Clipboard copies, opening apps, and moving
-files always follow explicit actions.
-
-Known folders respect Windows redirection. Pin browsing reads metadata only;
-cached Shell thumbnails are preferred and cloud-only items use icons without
-hydration. Rust file I/O uses verbatim paths, with an embedded long-path manifest
-and a clear error when Windows long paths are disabled. See the
-[V5.8 evidence](progress/v2/M10/README.md) and [privacy statement](PRIVACY.md).
+Download only content you own or have permission to save. DRM-protected media
+is unsupported. Nabbit is not affiliated with YouTube.
 
 ## Architecture
 
-```
-        clipboard changes                     you press the shortcut
-              │                                        │
-              ▼                                        ▼
-┌───────────────────────── Nabbit (Tauri v2) ─────────────────────────┐
-│                                                                      │
-│  Rust backend (src-tauri/)              Web UI popover (src/)        │
-│  ├─ clipboard watcher ──► local SQLite  ├─ searchable history list   │
-│  │   history + retention (30/60/90 d)   ├─ staged YouTube queue      │
-│  ├─ YouTube link detector (stages,      │   with progress/cancel/    │
-│  │   never auto-downloads)              │   retry                    │
-│  └─ download engine: spawns yt-dlp +    └─ settings (hotkeys,        │
-│      ffmpeg sidecar binaries                retention, formats)      │
-│         │                                                             │
-│         ▼                                                             │
-│  ~ app-data dir: history DB · settings   (override: NABBIT_APP_DATA_DIR) │
-└──────────────────────────────────────────────────────────────────────┘
-```
+The Tauri v2 application uses React/TypeScript surfaces and a Rust core. A native
+Win32/DirectComposition compact island stays resident without collapsed
+JavaScript polling; WebView2 supplies larger island, tray, settings, review and
+sticky surfaces. Typed events connect them to Rust-owned state.
 
-Two deliberate design points: downloads happen **only after one explicit click** (the watcher just stages links), and yt-dlp/ffmpeg run as separate sidecar executables — so the media engine can be updated without rebuilding Nabbit.
+SQLite stores clipboard history, jobs, notes/outbox/revisions, settings, pins and
+file-operation journals in OS app-data. `NABBIT_APP_DATA_DIR` can select a
+disposable development profile. Windows clipboard, media, power, UI Automation
+and Shell integrations remain in Rust. yt-dlp, ffmpeg and Deno run as separate,
+hash-verified sidecars. Tack HTTP and secure-session storage stay in Rust too.
 
-## Requirements
+## Development
 
-- Node.js 20+
-- Rust 1.80+
-- Platform requirements for Tauri v2
-- `yt-dlp`, `ffmpeg` and `deno` sidecars in `src-tauri/binaries`, or available on `PATH`
+Windows 10 1809+ and Windows 11, x64 and ARM64, are target platforms. Current
+native automated runtime evidence is from Windows 11 x64; simulated platform
+providers and cross-built ARM64 packages do not establish physical coverage of
+other machines. The [progress log](PROGRESS.md) records measured limitations and
+the automated-only scope. macOS/Linux scaffolding is outside v2 Windows acceptance.
 
-## Setup
-
-```bash
-npm install
-npm run verify
-cargo build --manifest-path src-tauri/Cargo.toml
-```
-
-On Windows, fetch the downloader engine:
+Use Node.js 20+, a current stable Rust MSVC toolchain, Visual Studio C++ build
+tools and the Windows SDK required by Tauri. Fetch the pinned native sidecars:
 
 ```powershell
+npm ci
 .\scripts\fetch-binaries.ps1 -Target x86_64-pc-windows-msvc
-```
-
-The script provisions all three Windows sidecars from `scripts/engine-pins.json`, verifies SHA-256 before replacing files and selects native x64/ARM64 assets. Both setup wrappers use `scripts/fetch-engines.mjs`; the shell wrapper also supports Linux and macOS targets. macOS keeps the existing ffmpeg-on-PATH/custom-sidecar requirement. Release binaries stay gitignored.
-
-Settings shows **Download engine** health, Check now, Stable/Nightly and Repair. Rust checks all three versions and runs a bounded 3-second simulated extraction of the fixed Creative Commons sample daily. It pushes cached results to the card and a single island Error state; no collapsed JavaScript polling or automatic media downloads. Offline/time-out samples are skipped. Updates verify upstream asset digests, probe staged replacements, atomically swap each binary and re-probe. Island acceptance launches disable this worker; legacy download acceptance runs local version probes with network/update work disabled. See [the engine evidence](progress/v2/M6/README.md) and [privacy statement](PRIVACY.md).
-
-## Run
-
-```bash
 npm run tauri:dev
 ```
 
-Nabbit starts hidden by default. Use the tray icon or the configured shortcut to open the popover.
-
-## Verification
-
-The v2 screenshot harness captures seven mocked UI scenarios in light/dark at
-1×/1.5×, with PNGs and a manifest under `progress/v2/M<n>/`. Install the locked
-Chromium once with `npm run screenshots:install`, then use a fresh output prefix:
+The fetcher verifies archives against `scripts/engine-pins.json`; executables stay
+gitignored. Choose `aarch64-pc-windows-msvc` for ARM64. Cross-building also needs
+the Rust target, ARM64 MSVC/SDK libraries and Clang for ring. No signing key is
+needed for normal local builds.
 
 ```powershell
-npm run screenshots -- --milestone M2 --prefix local-proof --repeat-check
+npm run tauri -- build --ci
+npm run tauri -- build --ci --target aarch64-pc-windows-msvc
 ```
 
-See [harness usage and extension points](scripts/screenshots/README.md). Captures
-use isolated browser fixtures; they never launch the native app or access the
-real clipboard, downloader or OS preferences. Run `npm run build` afterwards to
-restore the default production entries.
+These commands build unsigned MSI/NSIS with updater artifacts disabled. x64
+outputs are in `src-tauri/target/release/bundle/`; ARM64 outputs are in
+`src-tauri/target/aarch64-pc-windows-msvc/release/bundle/`. The
+[V7.4 packaging evidence](progress/v2/M12/v74-packaging-audit.md) records both
+architectures' hashes, native payloads and static inspection. It does not claim
+installation or signed-release testing. V2 development does not create releases,
+tags or dispatch repository workflows.
 
-The accessibility audit covers 256 app states in light/dark, at 1x/1.5x and with
-normal/reduced motion. After a production build, run
-`node scripts/verify-app-accessibility-shards.mjs v72-local-proof` with a fresh
-prefix. Four disjoint partitions each retain the full eight-way matrix. Reports
-preserve default axe results, keyboard focus/occlusion checks, reduced-motion
-checks, source/build hashes and repeated focus captures. Use
-`python scripts/verify-accessibility-artifacts.py --help` for the independent
-PNG/hash/matrix validator; pass all four reports with `--full-app`. The components
-preview has a separate eight-way audit after `npm run build:components`.
-
-After an unsigned no-bundle release build, run the owned native keyboard/UIA
-check with a fresh prefix:
+## Automated verification
 
 ```powershell
-pwsh -Mta -NoProfile -File scripts/windows-island-input-smoke.ps1 -Prefix v72-local-native -Milestone M12 -Driver scripts/verify-native-accessibility.mjs
-```
-
-The helper uses disposable app data and injected cursor/focus providers, refuses
-to reuse an existing Nabbit process, and reads Windows UI Automation without
-activating the app.
-
-```bash
 npm run verify
+npm run verify:site
 cargo fmt --manifest-path src-tauri/Cargo.toml --check
 cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
-cargo test --manifest-path src-tauri/Cargo.toml
+cargo test --manifest-path src-tauri/Cargo.toml -- --test-threads=1
 ```
 
-Manual coverage lives in [tests/manual-e2e.md](tests/manual-e2e.md).
+Licence verification needs cargo-deny 0.22.2 on PATH or the verified helper from
+`node scripts/fetch-cargo-deny.mjs`. After dependency or sidecar pin changes,
+`python scripts/generate-licenses.py` regenerates offline third-party notices.
+Windows conversions use the pinned static GPL ffmpeg as a separate process;
+Nabbit does not link libav libraries. Settings → About includes licences,
+configure lines and the source offer.
 
-On Windows, after building `src-tauri/target/release/nabbit.exe`, run the packaged-app smoke:
+The [screenshot harness](scripts/screenshots/README.md) uses isolated mocked IPC,
+light/dark appearance, 1×/1.5× device pixels and exact repeat checks. Install the
+locked Chromium with `npm run screenshots:install`. Use a fresh output prefix
+for every capture; the full accessibility registry covers 256 app states in
+eight appearance/scale/motion combinations. Existing task receipts under
+`progress/v2/` distinguish browser fixtures from actual native checks.
 
-```powershell
-.\scripts\windows-acceptance-smoke.ps1
-```
+The Windows acceptance scripts use disposable app data and dedicated fixture
+providers. Task receipts record their exact isolation and coverage. Public
+internet media checks are optional and are not acceptance gates. Manual tests,
+hosted accounts, installer execution, signing and changes to display settings
+are outside the v2 acceptance scope.
 
-The smoke uses `NABBIT_APP_DATA_DIR` to point Nabbit at a disposable temporary app-data directory, so it does not touch the user's real clipboard history database. It also sets test-only acceptance env vars: `NABBIT_ACCEPTANCE_COMMAND_DIR` lets the running app execute acceptance checks such as clearing clipboard history and managing fake downloads, while `NABBIT_ACCEPTANCE_FAKE_DOWNLOAD` keeps queue/progress/cancel/retry checks deterministic without touching the network.
-
-For opt-in real yt-dlp/ffmpeg media verification, run:
-
-```powershell
-.\scripts\windows-real-download-smoke.ps1
-```
-
-That script sets `NABBIT_ACCEPTANCE_DOWNLOAD_SECTION` so the running app downloads only a short section while still exercising the real 1080p MP4 merge, MP3 extraction, playlist detection, video-only, and playlist range paths.
-
-## Release Builds
-
-Normal local builds keep updater artifacts off so they do not require private signing material. Release builds use `src-tauri/tauri.release.conf.json`, which enables signed updater artifacts and points the updater at the GitHub Releases `latest.json` endpoint. Update that endpoint if the production repository is not `tanzir/nabbit`.
-
-The updater public key is committed in the release config. Keep the private key out of Git and expose it only through one of these environment variables:
-
-```bash
-TAURI_SIGNING_PRIVATE_KEY
-TAURI_SIGNING_PRIVATE_KEY_PATH
-TAURI_SIGNING_PRIVATE_KEY_PASSWORD
-```
-
-To build signed updater artifacts locally (with the signing key variables above set):
-
-```powershell
-.\scripts\build-release.ps1 -Target x86_64-pc-windows-msvc
-```
-
-For Unix runners:
-
-```bash
-./scripts/build-release.sh x86_64-unknown-linux-gnu
-```
-
-The GitHub release workflow builds Windows, macOS Intel, macOS Apple Silicon, and Linux artifacts through `tauri-apps/tauri-action`. Configure repository secrets `TAURI_SIGNING_PRIVATE_KEY` and optionally `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` before publishing. Apple/Windows code-signing certificates are still required for a production-trusted release.
+The website in `docs/` is static HTML/CSS with bundled fonts, no production build
+step, analytics or third-party resource requests. GitHub Pages publishes it from
+`main` at milestone pushes. Work is committed directly to `main` with `[skip ci]`;
+there are no implementation PRs or task-by-task pushes.

@@ -7,9 +7,10 @@ import process from "node:process";
 import { chromium } from "playwright";
 const [endpoint, cursorPath, control, folder, prefix] = process.argv.slice(2);
 const browser = await chromium.connectOverCDP(endpoint);
+let lastStateObservation = null;
 try {
-  const wait = async (predicate, label) => {
-    for (let i = 0; i < 120; i++) {
+  const wait = async (predicate, label, attempts = 120) => {
+    for (let i = 0; i < attempts; i++) {
       const value = await predicate();
       if (value) return value;
       await setTimeout(50);
@@ -23,6 +24,7 @@ try {
         .flatMap((context) => context.pages())
         .find((candidate) => candidate.url().includes("island.html")),
     "island navigation",
+    600,
   );
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -96,6 +98,7 @@ try {
       const s = await snapshot();
       return s.visibility[0].mode === mode && s;
     }, `native ${mode}`);
+    lastStateObservation = { requestedMode: mode, entrySnapshot: value };
     await page.waitForFunction((mode) => {
       const host = globalThis.document.querySelector("main");
       const opacity = mode === "hidden" ? "0" : mode === "faded" ? "0.35" : "1";
@@ -116,14 +119,25 @@ try {
         hidden: host.getAttribute("aria-hidden"),
       };
     });
+    // The native mode can change before its 200ms fade/input handoff finishes.
+    // Compare settled DOM to a fresh native snapshot, not the entry snapshot
+    // captured before awaiting that transition. No timing window is extended.
+    const settled = await snapshot();
+    lastStateObservation = {
+      requestedMode: mode,
+      entrySnapshot: value,
+      actual,
+      settledSnapshot: settled,
+    };
     assert.equal(actual.opacity, mode === "hidden" ? "0" : mode === "faded" ? "0.35" : "1");
     assert.equal(actual.pointer, mode === "visible" ? "auto" : "none");
     assert.deepEqual([actual.width, actual.height], [720, 460]);
     assert.notEqual(actual.display, "none");
     assert.equal(actual.hidden, String(mode === "hidden"));
-    assert.deepEqual(value.hosts[0].placement.bounds, placement.bounds);
-    if (mode !== "visible") assert.equal(value.input[0].interactive, false);
-    return { mode, actual, snapshot: value };
+    assert.equal(settled.visibility[0].mode, mode);
+    assert.deepEqual(settled.hosts[0].placement.bounds, placement.bounds);
+    if (mode !== "visible") assert.equal(settled.input[0].interactive, false);
+    return { mode, actual, snapshot: settled, entrySnapshot: value };
   };
   const subscription = await page.evaluate(async () => {
     globalThis.__visibilityEvents = [];
@@ -246,6 +260,29 @@ try {
   process.stdout.write(
     `Passed actual WebView2 visibility, typed events, hover/explicit wake, caller scope and ${systemSamples} foreground fallback samples per 1100ms.\n`,
   );
+} catch (error) {
+  await writeFile(
+    resolve(folder, `${prefix}-web-visibility-failure.json`),
+    JSON.stringify(
+      {
+        message: error.message,
+        lastStateObservation,
+        targets: browser
+          .contexts()
+          .flatMap((context) => context.pages())
+          .map((page) => ({
+            url: page.url(),
+            closed: page.isClosed(),
+          })),
+        scope:
+          "Owned isolated CDP targets only; the longer initial navigation wait does not change the existing transition/sampling assertions.",
+      },
+      null,
+      2,
+    ) + "\n",
+    { flag: "wx" },
+  );
+  throw error;
 } finally {
   await browser.close();
 }

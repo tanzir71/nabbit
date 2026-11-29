@@ -1,0 +1,113 @@
+diff --git a/src-tauri/src/island/input_watcher.rs b/src-tauri/src/island/input_watcher.rs
+index 913c0e3..1260842 100644
+--- a/src-tauri/src/island/input_watcher.rs
++++ b/src-tauri/src/island/input_watcher.rs
+@@ -26,9 +26,9 @@ struct IdleCache {
+     delay_ms: u64,
+ }
+ impl IdleCache {
+-    fn reuse(&self, sample: Option<Sample>, generation: u64, system_sampled: bool) -> Option<u64> {
++    fn reuse(&self, sample: Option<Sample>, generation: u64, system_changed: bool) -> Option<u64> {
+         (self.allowed
+-            && !system_sampled
++            && !system_changed
+             && generation == self.generation
+             && sample.is_some_and(|sample| sample.valid())
+             && sample == self.sample)
+@@ -162,11 +162,14 @@ impl Watcher {
+                     let system_dirty = watcher.system_dirty.swap(false, Ordering::Relaxed);
+                     let has_hosts = manager.has_hosts();
+                     let system_sampled = has_hosts && (started >= next_system || system_dirty);
+-                    if system_sampled {
+-                        manager.sample_system();
++                    let system_changed = if system_sampled {
++                        let changed = manager.sample_system();
+                         watcher.system_samples.fetch_add(1, Ordering::Relaxed);
+                         next_system = started + Duration::from_millis(500);
+-                    }
++                        changed
++                    } else {
++                        false
++                    };
+                     let delay = if has_hosts && !matches!(fixture, Some(None)) {
+                         watcher.samples.fetch_add(1, Ordering::Relaxed);
+                         let sample = match &fixture {
+@@ -200,10 +203,12 @@ impl Watcher {
+                         };
+                         // Keep reading the cursor at the existing 4/25ms rate.
+                         // Reuse only a stable, far-away, plain compact result;
+-                        // every wake, input change and 500ms system poll still
+-                        // executes the complete state machine immediately.
++                        // Every wake, input change and changed system snapshot
++                        // executes the complete state machine immediately. The
++                        // full provider poll retains its 500ms fallback; equal
++                        // facts need no repeated allocations or activity snapshot.
+                         let delay_ms = idle_cache
+-                            .reuse(sample, generation, system_sampled)
++                            .reuse(sample, generation, system_changed)
+                             .unwrap_or_else(|| {
+                                 let delay_ms = manager.sample_input(sample);
+                                 idle_cache = IdleCache {
+@@ -289,7 +294,7 @@ mod idle_cache_tests {
+         );
+     }
+     #[test]
+-    fn every_system_poll_recomputes_even_when_the_cursor_is_stationary() {
++    fn changed_system_facts_recompute_even_when_the_cursor_is_stationary() {
+         let sample = Sample {
+             x: 9000.0,
+             y: 9000.0,
+@@ -302,6 +307,7 @@ mod idle_cache_tests {
+             delay_ms: 25,
+         };
+         assert_eq!(cache.reuse(Some(sample), 2, true), None);
++        assert_eq!(cache.reuse(Some(sample), 2, false), Some(25));
+         cache.allowed = false;
+         assert_eq!(cache.reuse(Some(sample), 2, false), None);
+     }
+diff --git a/src-tauri/src/island/native.rs b/src-tauri/src/island/native.rs
+index 50ff7d0..17faaa5 100644
+--- a/src-tauri/src/island/native.rs
++++ b/src-tauri/src/island/native.rs
+@@ -499,6 +499,13 @@ impl Manager {
+         }
+     }
+     fn reconcile(&self) -> Result<(), String> {
++        // A failed native operation can still have changed the owned host map.
++        // Invalidate cached input on both outcomes, after all mutations finish.
++        let result = self.reconcile_inner();
++        self.watcher.system_changed();
++        result
++    }
++    fn reconcile_inner(&self) -> Result<(), String> {
+         if self.stopped.load(Ordering::Relaxed) {
+             return Ok(());
+         }
+@@ -667,7 +674,6 @@ impl Manager {
+             state.error = None;
+         }
+         self.update_hook(preferences.enabled)?;
+-        self.watcher.system_changed();
+         let _ = self.app.emit("nabbit://island-config", self.snapshot());
+         Ok(())
+     }
+@@ -1049,11 +1055,17 @@ impl Manager {
+                     && surface.close_at.is_none()
+             })
+     }
+-    pub fn sample_system(&self) {
++    pub fn sample_system(&self) -> bool {
+         let fixture = lock(&self.state).foreground_fixture.clone();
+         let foreground = fixture.unwrap_or_else(super::foreground::read);
+-        lock(&self.state).foreground = foreground;
++        let changed = {
++            let mut state = lock(&self.state);
++            let changed = state.foreground != foreground;
++            state.foreground = foreground;
++            changed
++        };
+         self.observe_keyboard();
++        changed
+     }
+     // Window geometry matters only for the foreground thread. Subscribing to
+     // every process's LOCATIONCHANGE delivers unrelated accessibility traffic

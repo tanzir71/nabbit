@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { spawn, execFileSync } from "node:child_process";
 import { createServer } from "node:net";
 import { readFile, writeFile, mkdir, rename, stat } from "node:fs/promises";
-import { resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import { fileURLToPath, URL } from "node:url";
 import { randomUUID, createHash } from "node:crypto";
 import { setTimeout } from "node:timers/promises";
@@ -15,11 +15,17 @@ const root = fileURLToPath(new URL("../", import.meta.url)),
   prefix = process.argv[2] ?? "v512-registry-a";
 assert(/^[a-z0-9-]+$/.test(prefix));
 assert.equal(process.platform, "win32");
-const output = resolve(root, `progress/v2/M10/${prefix}-scene.json`),
-  pngOutput = resolve(root, `progress/v2/M10/${prefix}-catalog@2x.png`),
-  exe = resolve(root, "src-tauri/target/release/nabbit.exe"),
+const milestone = process.argv[4] ?? "M10";
+assert(/^M(?:[0-9]|1[0-2])$/.test(milestone));
+const output = resolve(root, `progress/v2/${milestone}/${prefix}-scene.json`),
+  pngOutput = resolve(root, `progress/v2/${milestone}/${prefix}-catalog@2x.png`),
+  exe = resolve(root, process.argv[3] ?? "src-tauri/target/release/nabbit.exe"),
   trial = resolve(root, `.tools/${prefix}-${randomUUID()}`),
   control = resolve(trial, "control");
+assert(
+  exe.startsWith(root) && basename(exe).toLowerCase() === "nabbit.exe",
+  "Only an owned application payload may be run",
+);
 for (const path of [output, pngOutput])
   await stat(path).then(
     () => {
@@ -125,11 +131,37 @@ async function island(fields) {
     }
   }, "island control");
 }
-const invoke = (page, command, args = {}) =>
-  page.evaluate(({ command, args }) => globalThis.__TAURI_INTERNALS__.invoke(command, args), {
-    command,
-    args,
-  });
+const invoke = async (page, command, args = {}) => {
+  // Long tool runs can outlive the hidden tray's sixty-second reclamation.
+  // Reacquire its owned target before invoking; never replay an IPC mutation.
+  if (page.isClosed()) {
+    const find = () =>
+      browser
+        .contexts()
+        .flatMap((context) => context.pages())
+        .find(
+          (candidate) =>
+            !candidate.isClosed() &&
+            candidate.url().includes("tauri.localhost") &&
+            !candidate.url().includes("island.html") &&
+            !candidate.url().includes("?media-sheet"),
+        );
+    page = find();
+    if (!page) {
+      await island({ prepareTray: true });
+      page = await wait(find, "recreated owned tray after hidden reclamation");
+      results.trayRecreations = (results.trayRecreations ?? 0) + 1;
+      await page.getByRole("button", { name: "Nab", exact: true }).waitFor();
+    }
+  }
+  return page.evaluate(
+    ({ command, args }) => globalThis.__TAURI_INTERNALS__.invoke(command, args),
+    {
+      command,
+      args,
+    },
+  );
+};
 async function capture(page, role, selector) {
   await page.evaluate(async () => {
     await globalThis.document.fonts.ready;
@@ -137,15 +169,27 @@ async function capture(page, role, selector) {
   });
   // DOM-only emulation in this owned WebView; OS DPI/display settings stay untouched.
   const session = await page.context().newCDPSession(page);
+  await page.locator(selector).scrollIntoViewIfNeeded();
+  const initialBox = await page.locator(selector).boundingBox();
   const before = await page.evaluate(() => ({
     width: globalThis.innerWidth,
     height: globalThis.innerHeight,
   }));
+  // A newly resized native review may still expose its initial 440px viewport
+  // while an image review already lays out at 460px. Keep the capture clip fully
+  // inside the emulated viewport rather than relying on screenshot-time resizing.
+  const viewport = {
+    width: Math.ceil(Math.max(before.width, initialBox.x + initialBox.width)),
+    height: Math.ceil(Math.max(before.height, initialBox.y + initialBox.height)),
+  };
   await session.send("Emulation.setDeviceMetricsOverride", {
-    ...before,
+    ...viewport,
     deviceScaleFactor: 2,
     mobile: false,
   });
+  // Keep the owned CDP pointer off controls before waiting for hover transitions.
+  // This does not move the Windows cursor or alter any application pixels.
+  await page.mouse.move(0, 0);
   await setTimeout(1200);
   await page.evaluate(() => globalThis.document.activeElement?.blur());
   await page.evaluate(async () => {
@@ -166,6 +210,10 @@ async function capture(page, role, selector) {
   await page.locator(selector).scrollIntoViewIfNeeded();
   const box = await page.locator(selector).boundingBox();
   const contentBounds = role === "peek" ? await page.locator(".island-morph").boundingBox() : box;
+  await page.evaluate(async () => {
+    await new Promise(globalThis.requestAnimationFrame);
+    await new Promise(globalThis.requestAnimationFrame);
+  });
   const shot = async () =>
     Buffer.from(
       (
@@ -178,8 +226,42 @@ async function capture(page, role, selector) {
       ).data,
       "base64",
     );
+  // A forced capture flushes the first raster after the DPR change. Retain it
+  // separately, then require two byte-identical settled captures; no tolerance,
+  // pixel modification or retry-until-pass is used.
+  const warmup = await shot();
+  assert(warmup.length <= 300000);
+  const warmupFile = `${prefix}-${role}-raster-warmup@2x.png`;
+  await writeFile(resolve(root, `progress/v2/${milestone}`, warmupFile), warmup, { flag: "wx" });
+  await page.evaluate(async () => {
+    await new Promise(globalThis.requestAnimationFrame);
+    await new Promise(globalThis.requestAnimationFrame);
+  });
+  await setTimeout(500);
+  const captureState = () =>
+    page.evaluate(() => ({
+      width: globalThis.innerWidth,
+      height: globalThis.innerHeight,
+      scale: globalThis.devicePixelRatio,
+      hovered: [...globalThis.document.querySelectorAll(":hover")].map((element) => ({
+        tag: element.tagName,
+        className: element.className,
+      })),
+      animations: globalThis.document.getAnimations().map((animation) => ({
+        playState: animation.playState,
+        currentTime: animation.currentTime,
+      })),
+    }));
+  const firstState = await captureState();
   const bytes = await shot(),
     repeat = await shot();
+  const secondState = await captureState();
+  const captureDiagnostics = { before, initialBox, viewport, box, firstState, secondState };
+  await writeFile(
+    resolve(root, `progress/v2/${milestone}/${prefix}-${role}-capture-state.json`),
+    JSON.stringify(captureDiagnostics, null, 2) + "\n",
+    { flag: "wx" },
+  );
   if (hash(bytes) !== hash(repeat)) {
     for (const [suffix, data] of [
       ["first", bytes],
@@ -187,7 +269,7 @@ async function capture(page, role, selector) {
     ]) {
       assert(data.length <= 300000);
       await writeFile(
-        resolve(root, `progress/v2/M10/${prefix}-${role}-failed-${suffix}@2x.png`),
+        resolve(root, `progress/v2/${milestone}/${prefix}-${role}-failed-${suffix}@2x.png`),
         data,
         { flag: "wx" },
       );
@@ -228,9 +310,10 @@ async function capture(page, role, selector) {
   assert.equal(bytes.readUInt32BE(16), Math.round(box.width * 2));
   assert.equal(bytes.readUInt32BE(20), Math.round(box.height * 2));
   const file = `${prefix}-${role}@2x.png`;
-  await writeFile(resolve(root, "progress/v2/M10", file), bytes, { flag: "wx" });
+  await writeFile(resolve(root, `progress/v2/${milestone}`, file), bytes, { flag: "wx" });
   captures.push({
     role,
+    rasterWarmup: { file: warmupFile, sha256: hash(warmup), bytes: warmup.length },
     raster,
     file,
     sha256: hash(bytes),
@@ -241,6 +324,7 @@ async function capture(page, role, selector) {
     contentBounds,
     scale: 2,
     repeatMatches: true,
+    captureDiagnostics,
   });
   await session.send("Emulation.clearDeviceMetricsOverride");
   await session.detach();
@@ -266,6 +350,7 @@ try {
   await tray
     .getByRole("heading", { name: "Private by default", exact: true })
     .waitFor({ state: "hidden" });
+  await invoke(tray, "show_main_window");
   const profile = env.NABBIT_APP_DATA_DIR;
   await invoke(tray, "context_fixture", { request: { kind: "notification", state: 1 } });
   execFileSync(
@@ -387,6 +472,7 @@ ex=Image.Exif();ex[34853]={1:'N',2:(23.0,45.0,0.0),3:'E',4:(90.0,30.0,0.0)};Imag
     );
   const open = async (tool, presetId, inputs) => {
     const id = randomUUID();
+    await invoke(tray, "show_main_window");
     await invoke(tray, "tool_open_media_sheet", {
       intent: { id, toolId: tool.id, presetId, input: inputs[0], inputs },
     });
@@ -443,6 +529,9 @@ ex=Image.Exif();ex[34853]={1:'N',2:(23.0,45.0,0.0),3:'E',4:(90.0,30.0,0.0)};Imag
       if (["discord", "avif", "split", "qr"].includes(presetId))
         await capture(page, `defaults-${tool.id}-${presetId}`, ".media-review");
       await run.click();
+      // Observe long jobs from the open owned tray, without a hidden deadline
+      // racing a status read. Reclamation is tested by separate native smokes.
+      await invoke(tray, "show_main_window");
       const job = await wait(async () => {
         const current = await invoke(tray, "tool_jobs");
         const added = current.filter((j) => !before.some((old) => old.id === j.id));
@@ -511,6 +600,7 @@ ex=Image.Exif();ex[34853]={1:'N',2:(23.0,45.0,0.0),3:'E',4:(90.0,30.0,0.0)};Imag
       [path("GPS.jpg")],
     );
     await run.click();
+    await invoke(tray, "show_main_window");
     const next = await wait(
       async () =>
         (await invoke(tray, "tool_jobs")).find((j) => !before.some((old) => old.id === j.id)),
@@ -572,6 +662,8 @@ ex=Image.Exif();ex[34853]={1:'N',2:(23.0,45.0,0.0),3:'E',4:(90.0,30.0,0.0)};Imag
     ) + "\n",
     { flag: "wx" },
   );
-  await writeFile(resolve(root, `progress/v2/M10/${prefix}-scene-log.txt`), logs, { flag: "wx" });
+  await writeFile(resolve(root, `progress/v2/${milestone}/${prefix}-scene-log.txt`), logs, {
+    flag: "wx",
+  });
 }
 globalThis.console.log("Verified every native registry preset with defaults and explicit Run.");

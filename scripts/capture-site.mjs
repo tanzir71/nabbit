@@ -124,11 +124,8 @@ try {
           assert.equal(rect.height, 16);
         }
         await capture("progress", page.locator("#progress"));
-        await page.locator('footer a[href="demo/"]').click();
-        await page.waitForURL("**/nabbit/demo/");
-        assert((await page.locator(".bar").textContent()).includes("does not read your clipboard"));
-        await page.getByRole("button", { name: "Stage", exact: true }).click();
-        assert(await page.getByRole("button", { name: "Download", exact: true }).isVisible());
+        assert.equal(await page.locator('a[href="demo/"]').count(), 0);
+        assert.equal(await page.locator('footer a[href="llms.txt"]').count(), 1);
         await page.goto(`${base}404.html`, { waitUntil: "networkidle" });
         assert.equal(
           await page.getByRole("link", { name: "Back to Nabbit" }).getAttribute("href"),

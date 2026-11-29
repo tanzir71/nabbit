@@ -1,0 +1,32 @@
+{
+  "recordedAtUtc": "2026-11-29T01:08:08.562233+00:00",
+  "source": "Read-only gh api actions/runs?per_page=100; complete collection fits one page",
+  "sourceSha256": "ba25ab1d1f650e5e0f9bac47dc84a4ffe31f27326c2147e44208a4b347fbfded",
+  "totalRuns": 27,
+  "builtInPagesRuns": 25,
+  "repositoryWorkflowRuns": [
+    {
+      "created_at": "2026-07-13T05:02:15Z",
+      "event": "push",
+      "head_sha": "59d8ad92f4a44badff3283f8c4fa01c04c23530e",
+      "id": 29225324035,
+      "name": "CI",
+      "path": ".github/workflows/ci.yml",
+      "status": "completed"
+    },
+    {
+      "created_at": "2026-07-09T20:37:08Z",
+      "event": "push",
+      "head_sha": "b9289a6e568d70edbafd10a54bc32bfcf4b3d73f",
+      "id": 29048534241,
+      "name": "CI",
+      "path": ".github/workflows/ci.yml",
+      "status": "completed"
+    }
+  ],
+  "newRepositoryWorkflowRunsDuringV2": 0,
+  "latestPublishedHead": "a392b060c92700de17d70935f5c0d8a4898b24f6",
+  "latestBuiltInPagesRun": 46144653494,
+  "connectorFallback": "Connected GitHub fetch rejects workflow-run endpoints as outside its allowlist. Read-only gh api used; the release.yml-specific run endpoint returns 404, while the complete run collection contains only the two historical July CI runs and built-in Pages deployments.",
+  "operations": "Read only; no workflow dispatch, edit, release, tag, PR or push."
+}

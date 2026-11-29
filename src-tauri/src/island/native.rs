@@ -499,6 +499,13 @@ impl Manager {
         }
     }
     fn reconcile(&self) -> Result<(), String> {
+        // A failed native operation can still have changed the owned host map.
+        // Invalidate cached input on both outcomes, after all mutations finish.
+        let result = self.reconcile_inner();
+        self.watcher.system_changed();
+        result
+    }
+    fn reconcile_inner(&self) -> Result<(), String> {
         if self.stopped.load(Ordering::Relaxed) {
             return Ok(());
         }
@@ -667,7 +674,6 @@ impl Manager {
             state.error = None;
         }
         self.update_hook(preferences.enabled)?;
-        self.watcher.system_changed();
         let _ = self.app.emit("nabbit://island-config", self.snapshot());
         Ok(())
     }
@@ -1034,9 +1040,18 @@ impl Manager {
                         .scene_visibility
                         .get(&host.placement.label)
                         .is_some_and(|visibility| {
-                            visibility.base == Gate::Visible
-                                && visibility.mode == Gate::Visible
-                                && visibility.reason == super::visibility::Reason::None
+                            matches!(
+                                (visibility.base, visibility.mode, visibility.reason),
+                                (
+                                    Gate::Visible,
+                                    Gate::Visible,
+                                    super::visibility::Reason::None
+                                ) | (
+                                    Gate::Faded,
+                                    Gate::Faded,
+                                    super::visibility::Reason::Maximised
+                                )
+                            )
                         })
             })
             && state.surfaces.values().all(|surface| {
@@ -1049,11 +1064,17 @@ impl Manager {
                     && surface.close_at.is_none()
             })
     }
-    pub fn sample_system(&self) {
+    pub fn sample_system(&self) -> bool {
         let fixture = lock(&self.state).foreground_fixture.clone();
         let foreground = fixture.unwrap_or_else(super::foreground::read);
-        lock(&self.state).foreground = foreground;
+        let changed = {
+            let mut state = lock(&self.state);
+            let changed = state.foreground != foreground;
+            state.foreground = foreground;
+            changed
+        };
         self.observe_keyboard();
+        changed
     }
     // Window geometry matters only for the foreground thread. Subscribing to
     // every process's LOCATIONCHANGE delivers unrelated accessibility traffic

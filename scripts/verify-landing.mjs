@@ -149,6 +149,39 @@ try {
             [image.x, image.y, image.width, image.height].forEach((value, axis) =>
               near(value, expectedImages[index][axis]),
             );
+          const filesGeometry = await page.locator("#files .files-captures").evaluate((stage) => {
+            const visible = stage.querySelector(
+              globalThis.innerWidth > 600 ? ".files-desktop" : ".files-mobile",
+            );
+            const caption = stage.querySelector("figcaption");
+            const rect = stage.getBoundingClientRect();
+            return {
+              height: rect.height,
+              width: rect.width,
+              visualHeight: visible.getBoundingClientRect().height,
+              captionBottom: caption.getBoundingClientRect().bottom,
+              sectionBottom: stage.closest("section").getBoundingClientRect().bottom,
+              overflow: globalThis.getComputedStyle(stage).overflow,
+              imagesReady: [...stage.querySelectorAll("img")].every(
+                (img) => img.complete && img.naturalWidth > 0,
+              ),
+            };
+          });
+          assert(filesGeometry.imagesReady && filesGeometry.overflow === "visible");
+          assert(
+            filesGeometry.captionBottom <= filesGeometry.sectionBottom,
+            "Files fixture caption must remain visible inside its section",
+          );
+          if (width === 1440) {
+            near(filesGeometry.width, 596);
+            near(filesGeometry.visualHeight, 560);
+          } else {
+            assert(
+              filesGeometry.height < 300,
+              "Mobile Files capture must hug its actual image and caption, without a desktop-height blank gap",
+            );
+            assert(filesGeometry.height >= filesGeometry.visualHeight);
+          }
           assert.equal(await page.locator("[data-download-cta]").count(), 3);
           for (const cta of await page.locator("[data-download-cta]").all())
             assert.equal((await cta.textContent()).trim(), "Follow the build");
