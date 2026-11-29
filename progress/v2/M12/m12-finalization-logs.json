@@ -1,0 +1,150 @@
+{
+  "recordedAtUtc": "2026-11-29T05:55:09.639052+00:00",
+  "preservation": "Exact original bytes in deterministic gzip (mtime 0, no filename); canonical UTF-8/LF text alongside; ANSI, line-final spaces/tabs and excess final blank lines removed only from canonical presentation.",
+  "records": [
+    {
+      "source": "m12-readiness-a.log",
+      "exitCode": 0,
+      "role": "independent-final-readiness",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-readiness-a.log",
+      "canonicalSha256": "0a84c96c203b359c73ff1f991fe2e3580f31ee0e600f6a5edad9b469c7d57ed7",
+      "canonicalBytes": 132,
+      "originalSha256": "41b0597c2e086cf99dbe9324d651e7eb902c00fa65721923dec6fd5d5564ff4c",
+      "originalBytes": 133,
+      "originalGzip": "m12-readiness-a.log.original.gz",
+      "gzipSha256": "0586e86eca8dfc32f14db42ebd4ea6c5c7c904eb400eedf053c9e85c33a1ab71"
+    },
+    {
+      "source": "m12-metadata-a.log",
+      "exitCode": 1,
+      "role": "retained-encoding-driver-assertion-before-any-write",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-metadata-a.log",
+      "canonicalSha256": "dbe83c1474ddd5f68f7cd31f2b683268e954068cc9f95f7f5233dcfc4c5bc183",
+      "canonicalBytes": 247,
+      "originalSha256": "4d8282e2b84d8517b893aa8e738bccde2e0a4c73e718bf15b056145504c9405f",
+      "originalBytes": 252,
+      "originalGzip": "m12-metadata-a.log.original.gz",
+      "gzipSha256": "8c231e84c8cae3e7244f75ba406dc18cfc59f258d048e5a9e296d9aab17ffd6d"
+    },
+    {
+      "source": "m12-metadata-b.log",
+      "exitCode": 0,
+      "role": "corrected-explicit-utf8-metadata-driver",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-metadata-b.log",
+      "canonicalSha256": "8260cd84bca29b34471e9b767a9f955f400144aa46ad9c8bca492b11aa1e778d",
+      "canonicalBytes": 86,
+      "originalSha256": "921e502ff0dee84ea062b0533dc1ef9b566f98d99d15eaa8773821927acd32e1",
+      "originalBytes": 87,
+      "originalGzip": "m12-metadata-b.log.original.gz",
+      "gzipSha256": "30af429015160b0a4ac211884395d142155f618d42d996947a4a354f645e02a8"
+    },
+    {
+      "source": "m12-stage-a.log",
+      "exitCode": 0,
+      "role": "explicit-scoped-staging",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-stage-a.log",
+      "canonicalSha256": "ed95e7abd1c6b143acba20633926578e7195353e63e45af95b22d61c15f56610",
+      "canonicalBytes": 3985,
+      "originalSha256": "ff0333d7c2dd365954ee383d3de39707ce2af9c1656cb4898b437c05281ee2f6",
+      "originalBytes": 4015,
+      "originalGzip": "m12-stage-a.log.original.gz",
+      "gzipSha256": "b105305d37979367e6d753068f854fa4613e94996c19a97060fef2eac2ac0381"
+    },
+    {
+      "source": "m12-receipt-a.log",
+      "exitCode": 0,
+      "role": "exact-staged-receipt",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-receipt-a.log",
+      "canonicalSha256": "ae47fb248e708e5e81b306106d8d32cdb5b86368df76f9460e0a1363bc124007",
+      "canonicalBytes": 56,
+      "originalSha256": "68f7b78c9e8233a266f79c0cc8affa1db28a962e22b427efa35b68347498f53d",
+      "originalBytes": 57,
+      "originalGzip": "m12-receipt-a.log.original.gz",
+      "gzipSha256": "afa5fa31ac102f21319685124f256a49feeff3e72a3bdc7bb1edc2d9185bb80a"
+    },
+    {
+      "source": "m12-diff-check-a.log",
+      "exitCode": 0,
+      "role": "staged-whitespace-check",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-diff-check-a.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "m12-diff-check-a.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "m12-export-a.log",
+      "exitCode": 0,
+      "role": "exact-index-export",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-export-a.log",
+      "canonicalSha256": "9fe032a68e2bd0adfb1cda94d45f1b9c5379eea284bf0eb6d930685388632970",
+      "canonicalBytes": 173,
+      "originalSha256": "79091b626e1ae26368adde5c284183ae044c4276216cd062cb91800c0cefa65e",
+      "originalBytes": 174,
+      "originalGzip": "m12-export-a.log.original.gz",
+      "gzipSha256": "7dcb76df34c8a05c210b4a737e166dc2f32ae15c9da09cbcb07d3e9fe4311a12"
+    },
+    {
+      "source": "m12-secrets-a-staged.json",
+      "exitCode": 0,
+      "role": "staged-zero-findings",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-secrets-a-staged.json",
+      "canonicalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "canonicalBytes": 3,
+      "originalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "originalBytes": 3,
+      "originalGzip": "m12-secrets-a-staged.json.original.gz",
+      "gzipSha256": "abc129be8d26e8d4afe9ce45f9d5a73c8ed9aa62810ca24ee789fe4581dc4a80"
+    },
+    {
+      "source": "m12-secrets-a-staged.log",
+      "exitCode": 0,
+      "role": "staged-scan",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-secrets-a-staged.log",
+      "canonicalSha256": "1622f3da0bc1b3f7f34610f37bde972d13abc9f946e19a5107467a4541fe0004",
+      "canonicalBytes": 81,
+      "originalSha256": "f19938fd14fb0779ea31e944ceb456fdea5dfda296a7f4cf0e7c6f779ac2a1b5",
+      "originalBytes": 83,
+      "originalGzip": "m12-secrets-a-staged.log.original.gz",
+      "gzipSha256": "b3728aa82818498c5e780fd344b6fd1a110a815426fd001ba7f233e12d119ac0"
+    },
+    {
+      "source": "m12-secrets-a-archives.json",
+      "exitCode": 0,
+      "role": "whole-index-archive-zero-findings",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-secrets-a-archives.json",
+      "canonicalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "canonicalBytes": 3,
+      "originalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "originalBytes": 3,
+      "originalGzip": "m12-secrets-a-archives.json.original.gz",
+      "gzipSha256": "abc129be8d26e8d4afe9ce45f9d5a73c8ed9aa62810ca24ee789fe4581dc4a80"
+    },
+    {
+      "source": "m12-secrets-a-archives.log",
+      "exitCode": 0,
+      "role": "whole-index-archive-scan",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-secrets-a-archives.log",
+      "canonicalSha256": "29f7d59ee99bfc02a45d3cec0b35102f776b7b460ff2cb8710a32a8a857bf2ee",
+      "canonicalBytes": 85,
+      "originalSha256": "efd2fa86dc3d0500069deb7cad9eaf31e15b0fbc6ed0fe3ed980808d3f04dad6",
+      "originalBytes": 87,
+      "originalGzip": "m12-secrets-a-archives.log.original.gz",
+      "gzipSha256": "073134739653d952d83c12ddb76bc3da9b132de518db991753f299c94eb76b3d"
+    },
+    {
+      "source": "m12-seal-a.log",
+      "exitCode": 0,
+      "role": "pre-seal-record",
+      "canonical": "progress/v2/M12/m12-final-logs/m12-seal-a.log",
+      "canonicalSha256": "873c383b127f2804cd6ec738c5f74f3b25e3040c1ef1099af4030f90af07bc79",
+      "canonicalBytes": 65,
+      "originalSha256": "d8db81a3e3c63d8a1c3d525e808499656f769eeef6f93882478039d8c3087ddb",
+      "originalBytes": 66,
+      "originalGzip": "m12-seal-a.log.original.gz",
+      "gzipSha256": "0fc97bca770eb71431ae580131abce81ecd9beeef63570da2e65738b71027dcd"
+    }
+  ]
+}

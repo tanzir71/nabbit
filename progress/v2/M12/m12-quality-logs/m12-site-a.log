@@ -1,0 +1,23 @@
+
+> nabbit@0.1.0 verify:site
+> node scripts/verify-site.mjs && node scripts/verify-landing-assets.mjs && node scripts/verify-site-meta.mjs
+
+Verified Pages base path, links/assets, 13 milestone states, 3 pre-release CTAs, retired demo and 404 (405374 bytes excluding fonts).
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+50 !== 51
+
+    at file:///D:/claude-upgrade-26/nabbit/scripts/verify-landing-assets.mjs:21:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 50,
+  expected: 51,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.2

@@ -1,6 +1,27 @@
-# M12 — Hardening and wrap-up (in progress)
+# M12 — v2 complete (publication pending)
 
-M11 is published. V7.1–V7.5 are complete locally within the automated scope; M12 publication/live proof remains unchecked. No M12 push or release has occurred.
+M12 functional and quality checks pass locally on application commit `a78d90c`.
+Final index sealing, the milestone push and live proof remain pending; the M12
+checkbox stays unchecked until that proof. No release or tag is created.
+
+The [requirement audit](m12-dod-audit.md), [task/source/package/PNG audit](m12-task-audit.json),
+[readiness report](m12-readiness.json), [original quality logs](m12-quality-logs.json),
+[landing capture/repeat checks](m12-landing-a-browser-checks.json),
+[lossless PNG tiles](m12-landing-a-tiles.json), [accessibility](m12-final-a-accessibility.json)
+and [remote baseline](m12-prepublication.json) identify the final evidence.
+Fresh gates pass 618 frontend tests, 444 serial Rust tests (eight existing opt-in
+ignores), fmt, strict default all-target Clippy and site verification. Eight
+landing contexts, 24 default axe scans and eight keyboard/focus contexts pass.
+All 6,556 M12 PNGs fully decode below 300,000 bytes; 6,470 earlier PNGs are
+unchanged. The landing transfers 405,374/500,000 bytes excluding fonts.
+
+Automated reproduction commands are in the requirement audit. To run the app
+from source: `npm run tauri:dev`; Alt+Space opens the island; Notes/Clipboard/Files
+and Settings expose the implemented surfaces. Tack remains optional. Unsigned
+x64/ARM64 packages are inspected locally; no installer execution, physical ARM64,
+signing or additional platform/motion/menu-pixel claim is made.
+
+## V7.5 application checkpoint
 
 V7.5 updates documentation/privacy, removes the simulated demo and publishes real fixture-labelled Files/social captures. Its [audit](v75-documentation-audit.md), [independent acceptance](v75-acceptance-checks.json), [native checks](v75-final-native-audit-c.json), [screen map](v75-screen-map-d.json) and [sealed source receipt](v75-acceptance.json) identify the final current source and evidence. Four unsigned x64/ARM64 packages pass static inspection; current x64 native/service acceptance and cold/two-warm idle trials pass unchanged limits. CPU rounds to 0.0% in each; raw CPU is 0 / 0 / 0.015625 seconds and warm means are 44.886/44.970 MB, retaining 201–285 KB mean headroom. All 636 new PNGs decode below 300 KB; 5,834 historical M12 PNGs are unchanged. Final quality is 618 frontend/444 Rust tests (eight prior opt-in ignores), format and strict Clippy. The site passes 24 axe scans, eight keyboard contexts and a 406,243/500,000-byte transfer budget. Every failed attempt remains explicit. Physical ARM64/installer/signing and earlier frame/platform/menu exclusions remain. M12 is the next milestone pass; pre-release Follow the build CTAs stay until an actual release exists.
 
