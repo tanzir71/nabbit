@@ -6,7 +6,10 @@
 is published from `dd4f346` with unsigned x64/ARM64 MSI and Setup EXE installers
 and SHA256SUMS. All five public asset bodies were downloaded and rehashed. The
 three Download for Windows CTAs and release metadata pass local layout, links,
-24 default axe scans and eight keyboard contexts; live Pages proof is pending. See the
+24 default axe scans and eight keyboard contexts. [Live proof](release20-site-live.json)
+verifies all three public buttons, 74 exact asset bodies, the Latest
+redirect and built-in Pages run `46248351008` for site commit `a0458dc`.
+Repository workflow IDs, attempts and timestamps are unchanged. See the
 [release audit](release20-audit.md), [readiness](release20-readiness.json),
 [installer hashes](release20-assets.json) and [original logs](release20-quality-logs.json).
 Existing physical-platform, installer/signing and motion limits remain.

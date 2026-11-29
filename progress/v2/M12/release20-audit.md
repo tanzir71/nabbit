@@ -78,3 +78,15 @@ keyboard and asserts the same visible CTA/navigation, with a stricter 300,000-by
 PNG cap. All new PNGs fully decode below 300,000 bytes. Live Pages proof
 is pending the site commit/push. Application inputs remain identical to the
 published Windows release; the earlier unsigned/platform limits still apply.
+
+## Live landing verification
+
+[Live proof](release20-site-live.json) verifies site commit `a0458dced9c337e8509a3d6141646a8423b96df9` on main:
+all three public Download for Windows buttons target Latest, which resolves to
+release 2.0.0; all 74 source asset bodies (including CSS, release metadata and
+the social preview) match, the nested custom 404 matches, unsigned status is
+visible and all thirteen milestones remain Done. Built-in Pages run
+`46248351008` succeeded. Tag and all five uploaded asset digests are
+unchanged from the fully downloaded public release proof. Repository workflow
+IDs, attempts and timestamps are unchanged; only built-in Pages runs were added.
+This append-only proof commit changes no application, landing or verifier input.
