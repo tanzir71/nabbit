@@ -177,7 +177,7 @@ try {
               assert.equal(sha(await image.body()), sha(ogImage));
               const llms = await context.request.get(`${origin}/nabbit/llms.txt`);
               assert.equal(llms.status(), 200);
-              assert((await llms.text()).includes("There is no v2 release yet"));
+              assert((await llms.text()).includes("Nabbit v2.0.0 is available"));
             } else if (scale === 1) assert.equal(sha(png), sha(ogImage));
             assert.deepEqual(errors, []);
             assert.deepEqual(external, []);

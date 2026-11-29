@@ -2,9 +2,11 @@
 
 ## Post-M12 Windows release
 
-The user authorized publishing the first Windows v2 release. Version 2.0.0 is
-built and locally verified for unsigned x64/ARM64 MSI and Setup EXE installers;
-publication and the landing switch are pending at this checkpoint. See the
+[Nabbit v2.0.0 for Windows](https://github.com/tanzir71/nabbit/releases/tag/2.0.0)
+is published from `dd4f346` with unsigned x64/ARM64 MSI and Setup EXE installers
+and SHA256SUMS. All five public asset bodies were downloaded and rehashed. The
+three Download for Windows CTAs and release metadata pass local layout, links,
+24 default axe scans and eight keyboard contexts; live Pages proof is pending. See the
 [release audit](release20-audit.md), [readiness](release20-readiness.json),
 [installer hashes](release20-assets.json) and [original logs](release20-quality-logs.json).
 Existing physical-platform, installer/signing and motion limits remain.

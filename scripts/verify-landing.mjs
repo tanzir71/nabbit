@@ -184,7 +184,12 @@ try {
           }
           assert.equal(await page.locator("[data-download-cta]").count(), 3);
           for (const cta of await page.locator("[data-download-cta]").all())
-            assert.equal((await cta.textContent()).trim(), "Follow the build");
+            assert.equal((await cta.textContent()).trim(), "Download for Windows");
+          for (const cta of await page.locator("[data-download-cta]").all())
+            assert.equal(
+              await cta.getAttribute("href"),
+              "https://github.com/tanzir71/nabbit/releases/latest",
+            );
           assert.equal(
             await page.locator('meta[name="nabbit-milestone"]').getAttribute("content"),
             expectedMilestone,

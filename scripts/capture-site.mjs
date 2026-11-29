@@ -73,6 +73,15 @@ try {
         const external = [];
         page.on("pageerror", (error) => errors.push(error.message));
         await page.route("**/*", (route) => {
+          if (
+            route.request().url() === "https://github.com/tanzir71/nabbit/releases/latest" &&
+            route.request().isNavigationRequest()
+          )
+            return route.fulfill({
+              status: 200,
+              contentType: "text/html",
+              body: "<!doctype html><title>Release navigation fixture</title>",
+            });
           if (!route.request().url().startsWith(`${origin}/`)) {
             external.push(route.request().url());
             return route.abort();
@@ -87,15 +96,22 @@ try {
           const filename = `${prefix}-${name}-${suffix}.png`;
           await target.screenshot({ path: resolve(output, filename), animations: "disabled" });
           const bytes = (await stat(resolve(output, filename))).size;
-          assert(bytes <= 300 * 1024, `Screenshot exceeds 300 KiB: ${filename}`);
+          assert(bytes <= 300000, `Screenshot exceeds 300,000 bytes: ${filename}`);
           screenshots.push({ filename, bytes });
         }
         await page.goto(base, { waitUntil: "networkidle" });
+        if (width === 390) {
+          const menu = page.locator(".nav-menu");
+          assert.equal(await menu.getAttribute("open"), null);
+          await menu.locator("summary").focus();
+          await page.keyboard.press("Enter");
+          assert.notEqual(await menu.getAttribute("open"), null);
+        }
         const primary = page.locator("[data-download-cta]");
         assert.equal(await primary.count(), 3);
         assert(await primary.first().isVisible(), "Mobile navigation must retain the primary CTA");
         for (const cta of await primary.all())
-          assert.equal((await cta.textContent()).trim(), "Follow the build");
+          assert.equal((await cta.textContent()).trim(), "Download for Windows");
         assert(
           await page.evaluate(
             () => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth,
@@ -111,7 +127,8 @@ try {
         );
         await capture("landing");
         await page.keyboard.press("Enter");
-        await page.waitForURL("**/#progress");
+        await page.waitForURL("https://github.com/tanzir71/nabbit/releases/latest");
+        await page.goto(base, { waitUntil: "networkidle" });
         assert.equal(await page.locator("#progress [data-milestone]").count(), 13);
         for (const icon of await page.locator(".milestones img").all()) {
           assert(

@@ -1,0 +1,17 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Unreviewed overlap: .nav-links > .primary.button[data-download-cta=""]
+    at reviewContrast (file:///D:/claude-upgrade-26/nabbit/scripts/contrast-review.mjs:74:9)
+    at async scan (file:///D:/claude-upgrade-26/nabbit/scripts/verify-site-accessibility.mjs:125:37)
+    at async file:///D:/claude-upgrade-26/nabbit/scripts/verify-site-accessibility.mjs:165:11 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.2

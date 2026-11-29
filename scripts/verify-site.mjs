@@ -108,31 +108,41 @@ for (const [index, row] of milestones.entries()) {
   } else assert(!screenshots, `Unbuilt milestone M${index} must not advertise screenshots`);
 }
 
+const releaseUrl = "https://github.com/tanzir71/nabbit/releases/latest";
+const release = JSON.parse(await readFile(resolve(docs, "assets/windows-release.json"), "utf8"));
+assert.equal(release.version, "2.0.0");
+assert.equal(release.tag, "2.0.0");
+assert.equal(release.latestUrl, releaseUrl);
+assert(Number.isInteger(release.releaseId) && release.releaseId > 0 && release.publishedAt);
+assert.equal(release.unsigned, true);
+assert.equal(release.installers.length, 4);
+assert.deepEqual(
+  new Set(release.installers.map((asset) => asset.architecture)),
+  new Set(["x64", "ARM64"]),
+);
+for (const asset of release.installers) {
+  assert(/^[a-f0-9]{64}$/.test(asset.sha256) && asset.bytes > 1000000);
+  assert(asset.url.startsWith("https://github.com/tanzir71/nabbit/releases/download/2.0.0/"));
+  assert(asset.name.includes("2.0.0") && /\.(?:exe|msi)$/.test(asset.name));
+}
+assert.equal(landing.querySelector('meta[name="nabbit-release"]')?.content, release.version);
 const ctas = [...landing.querySelectorAll("[data-download-cta]")];
 assert.equal(ctas.length, 3, "Nav, hero and final primary CTAs must share the release switch");
-for (const [index, cta] of ctas.entries()) {
-  assert.equal(
-    cta.textContent.trim(),
-    "Follow the build",
-    "No release download CTA before v2 exists",
-  );
-  assert.equal(
-    cta.getAttribute("href"),
-    index < 2 ? "#progress" : "https://github.com/tanzir71/nabbit",
-  );
+for (const cta of ctas) {
+  assert.equal(cta.textContent.trim(), "Download for Windows");
+  assert.equal(cta.getAttribute("href"), releaseUrl);
 }
-assert(
-  landing
-    .querySelector(".eyebrow")
-    ?.textContent.includes("FOR WINDOWS 10 AND 11 · OPEN SOURCE · BUILDING IN PUBLIC"),
+assert.equal(
+  landing.querySelector(".eyebrow")?.textContent.trim(),
+  "FOR WINDOWS 10 AND 11 · OPEN SOURCE",
 );
 assert.equal(
   landing.querySelector(".release-note")?.textContent.trim(),
-  "In development · first v2 release after milestone M12 · No account, no telemetry",
+  "v2.0.0 · x64 and ARM64 · Unsigned installers · No account, no telemetry",
 );
 assert(
-  !landing.querySelector('a[href*="/releases/"]'),
-  "No installer links before a v2 release exists",
+  !landing.body.textContent.includes("Follow the build") &&
+    !landing.body.textContent.includes("In development"),
 );
 assert(
   ![...landing.querySelectorAll("button")].some((button) =>
@@ -195,5 +205,5 @@ if (values.report) {
   );
 }
 globalThis.console.log(
-  `Verified Pages base path, links/assets, 13 milestone states, 3 pre-release CTAs, retired demo and 404 (${bytes} bytes excluding fonts).`,
+  `Verified Pages base path, links/assets, 13 milestone states, 3 released download CTAs, retired demo and 404 (${bytes} bytes excluding fonts).`,
 );

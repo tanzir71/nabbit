@@ -19,7 +19,11 @@ const title = document.title;
 assert.equal(title, "Nabbit — The top of your screen, put to work.");
 const description = content('meta[name="description"]');
 assert(description.length >= 100 && description.length <= 160);
-assert(description.includes("in development") && description.includes("Tack"));
+assert(
+  description.includes("Windows") &&
+    description.includes("Tack") &&
+    !description.includes("in development"),
+);
 assert.equal(content('meta[property="og:title"]'), title);
 assert.equal(content('meta[name="twitter:title"]'), title);
 assert.equal(content('meta[property="og:description"]'), description);
@@ -34,9 +38,7 @@ assert.equal(content('meta[property="og:image:type"]'), "image/png");
 assert.equal(content('meta[property="og:image:width"]'), "1200");
 assert.equal(content('meta[property="og:image:height"]'), "630");
 const alt = content('meta[property="og:image:alt"]');
-assert(
-  alt.includes("Current Nabbit") && alt.includes("fixture data") && alt.includes("development"),
-);
+assert(alt.includes("Current Nabbit") && alt.includes("fixture data") && alt.includes("v2.0.0"));
 assert.equal(content('meta[name="twitter:image:alt"]'), alt);
 
 const image = await readFile(resolve(docs, "assets/og.png"));
@@ -58,8 +60,8 @@ for (const entry of manifest.sources) {
   assert.equal(sha(normalized), entry.sha256, `Regenerate stale OG source: ${entry.file}`);
 }
 const og = new JSDOM(await readFile(resolve(docs, "og.html"), "utf8")).window.document;
-assert(og.body.textContent.includes("V2 IN DEVELOPMENT"));
-assert(og.body.textContent.includes("First v2 release after milestone M12"));
+assert(og.body.textContent.includes("V2.0.0 FOR WINDOWS"));
+assert(og.body.textContent.includes("Download for Windows · x64 and ARM64"));
 assert(og.body.textContent.includes("APP CAPTURES · FIXTURE DATA"));
 assert.equal(og.querySelectorAll("script").length, 0);
 for (const img of og.images) {
@@ -87,12 +89,15 @@ assert(notFound.querySelector('link[href="assets/tokens.css"]'));
 assert(notFound.querySelector('link[href="assets/site.css"]'));
 assert.equal(notFound.querySelectorAll("script").length, 0);
 const llms = await readFile(resolve(docs, "llms.txt"), "utf8");
-assert(llms.includes("There is no v2 release yet") && llms.includes("automated app captures"));
+assert(llms.includes("Nabbit v2.0.0 is available") && llms.includes("automated app captures"));
 assert(
   llms.includes("Local only") && llms.includes("Credential Manager") && llms.includes("per job"),
 );
 assert(!llms.includes("/demo/") && !llms.includes("planned shortcut"));
-assert(!llms.includes("/releases/latest") && !llms.includes("vercel.app"));
+assert(
+  llms.includes("https://github.com/tanzir71/nabbit/releases/latest") &&
+    !llms.includes("vercel.app"),
+);
 for (const match of llms.matchAll(/https:\/\/github\.com\/tanzir71\/nabbit\/blob\/main\/([^\s]+)/g))
   await access(resolve(root, match[1]));
 globalThis.console.log(

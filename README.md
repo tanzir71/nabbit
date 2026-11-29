@@ -5,10 +5,15 @@ screen, a tray interface and sticky notes. Save videos after an explicit action,
 keep searchable clipboard history, file and convert local files, and work with
 notes locally or connect your own Tack server.
 
-V2 is in development. There is no public v2 release yet. Follow the
-[website](https://tanzir71.github.io/nabbit/), the
-[implementation log](PROGRESS.md) and the
-[v2 handoff](NABBIT_V2_HANDOFF.md) for current task and milestone status.
+[Download Nabbit v2.0.0 for Windows](https://github.com/tanzir71/nabbit/releases/latest).
+Choose x64 for Intel/AMD PCs or ARM64 for Windows on ARM. Setup EXE and MSI
+installers are available, with SHA-256 checksums. The installers are unsigned,
+so Windows may show a publisher warning. Automatic updates are not enabled in
+this unsigned release; download future versions manually.
+
+All M0–M12 implementation milestones are complete. See the
+[website](https://tanzir71.github.io/nabbit/), [implementation log](PROGRESS.md)
+and [v2 handoff](NABBIT_V2_HANDOFF.md) for features, evidence and platform limits.
 The website uses automated app captures with fixture data; the obsolete v0.1
 browser demo has been removed.
 

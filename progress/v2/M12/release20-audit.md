@@ -57,3 +57,24 @@ remain explicit in PROGRESS. No real clipboard/cursor/global input, user files,
 browser profile, hosted Tack/account, signing key or OS settings are used.
 
 Publication and the landing switch are pending at this code-preparation checkpoint.
+
+## Published Windows release and landing readiness
+
+Release [2.0.0](https://github.com/tanzir71/nabbit/releases/tag/2.0.0) is public
+and Latest, pinned to `dd4f3469debe092d91547e2d2e7f04d28e8e6302`.
+[Publication proof](release20-published.json) verifies all five uploaded digests
+and all five anonymously downloaded asset bodies. No repository workflow run,
+attempt or timestamp changed after tag/release publication.
+
+[Site readiness](release20-site-readiness.json) and [exact original logs](release20-site-logs.json)
+record three Download for Windows links to Latest, released metadata, OG and
+README copy, eight repeated layout contexts, 24 default axe scans, eight keyboard
+contexts and 24 legacy captures. Transfer size is 405,952/500,000 bytes excluding
+fonts. The first attempt exposed a real 121-pixel nav button overflow; its
+failed check and clipped captures remain. Text-sized CSS passes unchanged
+contrast rules. The old legacy driver also assumed a closed mobile menu was
+visible; its failure/captures remain. The resumed driver opens it with the
+keyboard and asserts the same visible CTA/navigation, with a stricter 300,000-byte
+PNG cap. All new PNGs fully decode below 300,000 bytes. Live Pages proof
+is pending the site commit/push. Application inputs remain identical to the
+published Windows release; the earlier unsigned/platform limits still apply.

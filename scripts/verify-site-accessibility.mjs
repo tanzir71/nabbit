@@ -68,7 +68,10 @@ try {
           await context.route("**/*", (route) => {
             const request = route.request();
             if (
-              request.url() === "https://github.com/tanzir71/nabbit" &&
+              [
+                "https://github.com/tanzir71/nabbit",
+                "https://github.com/tanzir71/nabbit/releases/latest",
+              ].includes(request.url()) &&
               request.isNavigationRequest()
             ) {
               activations.push(request.url());
@@ -165,14 +168,14 @@ try {
           await page.keyboard.press("Enter");
           await page.waitForURL("**/#main");
           await page.keyboard.press("Tab");
-          await focused("Follow the build");
+          await focused("Download for Windows");
           assert(
             await page
               .locator(".hero [data-download-cta]")
               .evaluate((el) => el === globalThis.document.activeElement),
           );
           await page.keyboard.press("Enter");
-          await page.waitForURL("**/#progress");
+          await page.waitForURL("https://github.com/tanzir71/nabbit/releases/latest");
           await open();
           await page.keyboard.press("Tab");
           await page.keyboard.press("Tab");
@@ -198,14 +201,15 @@ try {
             "Privacy",
             "Progress",
             "GitHub",
-            "Follow the build",
+            "Download for Windows",
           ]) {
             await focused(name);
-            if (name !== "Follow the build") await page.keyboard.press("Tab");
+            if (name !== "Download for Windows") await page.keyboard.press("Tab");
           }
           if (width === 1440) await capture("nav-focus");
           await page.keyboard.press("Enter");
-          await page.waitForURL("**/#progress");
+          await page.waitForURL("https://github.com/tanzir71/nabbit/releases/latest");
+          await open();
           if (width === 390) {
             assert.equal(await menu.getAttribute("open"), null);
             const more = page.locator(".progress-more");
@@ -236,11 +240,15 @@ try {
             if (!(await link.isVisible())) continue;
             await link.focus();
             await focused(
-              selector.includes("secondary") ? "View source on GitHub" : "Follow the build",
+              selector.includes("secondary") ? "View source on GitHub" : "Download for Windows",
             );
             const before = activations.length;
             await page.keyboard.press("Enter");
-            await page.waitForURL("https://github.com/tanzir71/nabbit");
+            await page.waitForURL(
+              selector.includes("secondary")
+                ? "https://github.com/tanzir71/nabbit"
+                : "https://github.com/tanzir71/nabbit/releases/latest",
+            );
             assert.equal(activations.length, before + 1);
           }
           // Auxiliary public page has no JavaScript and shares the audited type.
@@ -255,7 +263,7 @@ try {
             scale,
             scans,
             keyboard,
-            externalRepositoryNavigationsInterceptedLocally: activations,
+            externalNavigationsInterceptedLocally: activations,
             errors,
             external,
           });

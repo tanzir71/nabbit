@@ -107,7 +107,7 @@ try {
           await writeFile(resolve(folder, file), png, { flag: "wx" });
           assert.equal(
             await page.locator(".hero [data-download-cta]").textContent(),
-            "Follow the build",
+            "Download for Windows",
           );
           assert.deepEqual(errors, []);
           assert.deepEqual(external, []);
