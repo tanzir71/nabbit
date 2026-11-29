@@ -1,0 +1,125 @@
+{
+  "recordedAtUtc": "2026-11-29T06:05:09.536656+00:00",
+  "milestone": "M12",
+  "milestoneCommit": "45feb3ba6247fc6a40dff8b7cb12e32725bcc54c",
+  "applicationCommit": "a78d90c3660f7308fdf6e4010ff3b4753d269a6a",
+  "checkedAfterLiveProof": true,
+  "liveProof": {
+    "path": "progress/v2/M12/m12-live-check.json",
+    "sha256": "7a36c8bc97b1ba8a84961dafd76835c63df0494983f585dcb60eb4086d46ac7a",
+    "assets": 76,
+    "pngs": 6556,
+    "deployment": {
+      "id": 46231440777,
+      "head_sha": "45feb3ba6247fc6a40dff8b7cb12e32725bcc54c",
+      "path": "dynamic/pages/pages-build-deployment",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/tanzir71/nabbit/actions/runs/46231440777"
+    }
+  },
+  "allNineDoDRequirements": "m12-dod-audit.md with local source/quality/readiness proofs and exact public bodies in m12-live-check.json",
+  "noNewWaivers": true,
+  "repositoryWorkflowsUnchanged": [
+    {
+      "id": 29048534241,
+      "path": ".github/workflows/ci.yml",
+      "event": "push",
+      "head_sha": "b9289a6e568d70edbafd10a54bc32bfcf4b3d73f",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "run_started_at": "2026-07-09T20:37:08Z",
+      "created_at": "2026-07-09T20:37:08Z",
+      "updated_at": "2026-07-09T20:51:20Z"
+    },
+    {
+      "id": 29225324035,
+      "path": ".github/workflows/ci.yml",
+      "event": "push",
+      "head_sha": "59d8ad92f4a44badff3283f8c4fa01c04c23530e",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "run_started_at": "2026-07-13T05:02:15Z",
+      "created_at": "2026-07-13T05:02:15Z",
+      "updated_at": "2026-07-13T05:16:46Z"
+    }
+  ],
+  "originalLogs": [
+    {
+      "canonical": "progress/v2/M12/m12-publication-logs/m12-commit-a.log",
+      "canonicalSha256": "7a66fcc0e7f78ecdd61f686c88fd3f879208fee3b10c57f7809caa39c4f473aa",
+      "originalBytes": 11958,
+      "originalSha256": "ac3ef179b4ad1abaf6d7a6b5f0a59d8c47d66b67dc3904342830b701022201fb",
+      "originalGzip": "progress/v2/M12/m12-publication-logs/m12-commit-a.log.original.gz",
+      "gzipSha256": "f3a036d4788d2308ef9cd04c7a31370e14d704e44d82e73aae319901413ee184"
+    },
+    {
+      "canonical": "progress/v2/M12/m12-publication-logs/m12-fetch-a.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalGzip": "progress/v2/M12/m12-publication-logs/m12-fetch-a.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "canonical": "progress/v2/M12/m12-publication-logs/m12-push-a.log",
+      "canonicalSha256": "cdcb6a57c07241a425e77ac9b299352fd4426703cdaabcbe4e8791864f02d35b",
+      "originalBytes": 78,
+      "originalSha256": "f47941571edffe08ae61a474bbb08c102d50eb25c24b4f895a5938a36b3e3dd9",
+      "originalGzip": "progress/v2/M12/m12-publication-logs/m12-push-a.log.original.gz",
+      "gzipSha256": "d13c275dd9a3ec7bdc6048d6e12f23bc20cc9af4b8bff50d6db0ceff3b2fa1d3"
+    },
+    {
+      "canonical": "progress/v2/M12/m12-publication-logs/m12-live-a.log",
+      "canonicalSha256": "4dd41be8fbe2b5813b0a86d75cce415dab206e9eaa8571aa54e0bc4188eb6091",
+      "originalBytes": 728,
+      "originalSha256": "768939f4e7e9825b48e93a91da663772256614522c538808fdb6f80e494fb5c4",
+      "originalGzip": "progress/v2/M12/m12-publication-logs/m12-live-a.log.original.gz",
+      "gzipSha256": "488238fcef0ca59dc1f5d99f936dbdde949ae0fb7d2fe81861f50ab6947dc047"
+    },
+    {
+      "canonical": "progress/v2/M12/m12-publication-logs/m12-commit-barrier-b.json",
+      "canonicalSha256": "98194b4b1388de47601d2c907a34a3ee7010a59dbbe185f42b3e9ecb012164ef",
+      "originalBytes": 827,
+      "originalSha256": "98194b4b1388de47601d2c907a34a3ee7010a59dbbe185f42b3e9ecb012164ef",
+      "originalGzip": "progress/v2/M12/m12-publication-logs/m12-commit-barrier-b.json.original.gz",
+      "gzipSha256": "5b401baf0528638b53c20b017e0935c3be8d1b8f07b34e51f3accbf2580d6d46"
+    },
+    {
+      "canonical": "progress/v2/M12/m12-publication-logs/m12-secrets-b-staged.json",
+      "canonicalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "originalBytes": 3,
+      "originalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "originalGzip": "progress/v2/M12/m12-publication-logs/m12-secrets-b-staged.json.original.gz",
+      "gzipSha256": "abc129be8d26e8d4afe9ce45f9d5a73c8ed9aa62810ca24ee789fe4581dc4a80"
+    },
+    {
+      "canonical": "progress/v2/M12/m12-publication-logs/m12-secrets-b-staged.log",
+      "canonicalSha256": "fcbef9ddd79ba30c1066a21543dc50aa2de1c03e9fa69da5962a6b9a0057f487",
+      "originalBytes": 83,
+      "originalSha256": "05d03c3ddaccd863d7873151791c4403134e14bf34c6d2d209681aa35d422a7f",
+      "originalGzip": "progress/v2/M12/m12-publication-logs/m12-secrets-b-staged.log.original.gz",
+      "gzipSha256": "bb6a157bd9977f4ef1c28ccdf2ba54a21860c084db92b0333022aed0594f3037"
+    },
+    {
+      "canonical": "progress/v2/M12/m12-publication-logs/m12-secrets-b-archives.json",
+      "canonicalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "originalBytes": 3,
+      "originalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "originalGzip": "progress/v2/M12/m12-publication-logs/m12-secrets-b-archives.json.original.gz",
+      "gzipSha256": "abc129be8d26e8d4afe9ce45f9d5a73c8ed9aa62810ca24ee789fe4581dc4a80"
+    },
+    {
+      "canonical": "progress/v2/M12/m12-publication-logs/m12-secrets-b-archives.log",
+      "canonicalSha256": "1a79a210fb40ec38e1478b4e5108a55f8c398af67dc22f08d8a2d1826a507395",
+      "originalBytes": 87,
+      "originalSha256": "abce1f7e1ee2c2c5ad7cf36a22dd07e3a41ba24baa4a3528ba3e68237431bcac",
+      "originalGzip": "progress/v2/M12/m12-publication-logs/m12-secrets-b-archives.log.original.gz",
+      "gzipSha256": "acd447e20c2f7a345cad0d5d6b122740d7d0fb0a1b1b9069d5e2a2f879c74b4a"
+    }
+  ],
+  "remaining": "Only this append-only verification commit/push and a final read-only clean remote/main/latest-Pages check. Application, site and workflow inputs stay unchanged."
+}

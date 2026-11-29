@@ -1,8 +1,12 @@
-# M12 — v2 complete (publication pending)
+# M12 — v2 complete
 
-M12 functional and quality checks pass locally on application commit `a78d90c`.
-Final index sealing, the milestone push and live proof remain pending; the M12
-checkbox stays unchecked until that proof. No release or tag is created.
+M12 is published from milestone commit `45feb3b` on main; application commit
+`a78d90c` remains unchanged. The [live proof](m12-live-check.json) verifies all 13
+milestones Done, 76 exact public asset bodies, nested custom 404 and all
+6,556 M12 PNG bodies. Built-in Pages run `46231440777` succeeded; repository workflow
+IDs, attempts and timestamps are unchanged. M12 was checked only after this proof.
+No release, tag or PR was created; Follow the build CTAs remain as required.
+The [publication record](m12-publication.json) records this append-only closeout.
 
 The [requirement audit](m12-dod-audit.md), [task/source/package/PNG audit](m12-task-audit.json),
 [readiness report](m12-readiness.json), [original quality logs](m12-quality-logs.json),

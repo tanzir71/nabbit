@@ -821,7 +821,7 @@ Commit after every task (§0.1). Lines marked **MILESTONE** are tasks of their o
 - [x] V7.3 Performance: idle budget re-measured on the release build; popover webview destroyed after idle.
 - [x] V7.4 Packaging: build unsigned local MSI/NSIS for x64 with all three sidecars (`npm run tauri -- build`), and ARM64 too if the `aarch64-pc-windows-msvc` target is already installed or installs without admin rights. Deep-link registration lives in the bundle config. Do not run signed release builds, install the packages, publish releases or create tags.
 - [x] V7.5 Update `README.md`, `PRIVACY.md` (Tack sync is opt-in, cookies-from-browser is per job), landing copy and visuals, replace or remove `docs/demo/`; final DoD (§13).
-- [ ] **MILESTONE M12 — v2 complete.**
+- [x] **MILESTONE M12 — v2 complete.**
 
 ---
 
