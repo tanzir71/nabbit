@@ -1,0 +1,138 @@
+{
+  "recordedAtUtc": "2026-11-29T00:30:07.539064+00:00",
+  "preservation": "Exact original bytes in deterministic gzip (mtime 0, no filename); canonical UTF-8/LF text alongside; ANSI, line-final spaces/tabs and excess final blank lines removed only from canonical presentation.",
+  "records": [
+    {
+      "source": "v74-acceptance-checks-a.log",
+      "exitCode": 1,
+      "role": "First independent evidence verifier stopped on a null cold reclamation bookkeeping value; no passing receipt was written. Original verifier snapshot retained.",
+      "canonical": "progress/v2/M12/v74-final-logs/v74-acceptance-checks-a.log",
+      "canonicalSha256": "d5936543cf2823f3dfde220f3b4ca630ed003f489d6e624021f3d0af740aa0b3",
+      "canonicalBytes": 347,
+      "originalSha256": "432d3ac087402e7d14a978a72e071ac2cba02c7e45cfe29dcce590feb8deaa63",
+      "originalBytes": 352,
+      "originalGzip": "v74-acceptance-checks-a.log.original.gz",
+      "gzipSha256": "20827cebc9be7e1460c470e872d8ac71ae8e9ac35659eeafe12a6a2f0a0e14c2"
+    },
+    {
+      "source": "v74-acceptance-checks-b.log",
+      "exitCode": 0,
+      "role": "Corrected verifier independently recomputes three idle trials, source/package hashes, exact log preservation and all 5834 prior M12 PNG identities.",
+      "canonical": "progress/v2/M12/v74-final-logs/v74-acceptance-checks-b.log",
+      "canonicalSha256": "0f8968fdff8f13e3c5d27b6d603f918b844f5e0e6685adc7a45be06b81955134",
+      "canonicalBytes": 1172,
+      "originalSha256": "62bcc03993ce131e78e1e5fc0aaf17e75791ce829a825749ea734ccc51f91c25",
+      "originalBytes": 1173,
+      "originalGzip": "v74-acceptance-checks-b.log.original.gz",
+      "gzipSha256": "3b86f7d990e40c1b6b73e883bbfc2969ad83e578bb0534606f84eb04a32afa76"
+    },
+    {
+      "source": "v74-record-acceptance-a.log",
+      "exitCode": 0,
+      "role": "Acceptance receipt records 138 exact source/evidence Git blob pins.",
+      "canonical": "progress/v2/M12/v74-final-logs/v74-record-acceptance-a.log",
+      "canonicalSha256": "e6b1baf4e78341a25a6cb226f563c1a76db6f46c10a343cf10afadf9ceb73422",
+      "canonicalBytes": 97,
+      "originalSha256": "8aaae6fef1fc22f6868483e28ae1c9620cbd418e9fcd7759c05659c02b12b683",
+      "originalBytes": 98,
+      "originalGzip": "v74-record-acceptance-a.log.original.gz",
+      "gzipSha256": "d36f4cb2d6eb58828033080388bac8ccc70a4ccd48378b3c38983ef196cab269"
+    },
+    {
+      "source": "v74-stage-a.log",
+      "exitCode": 0,
+      "role": "Declared V7.4 task files staged, including force-added canonical logs.",
+      "canonical": "progress/v2/M12/v74-final-logs/v74-stage-a.log",
+      "canonicalSha256": "c766386bf10ad1011c356d4024fee350f2371f9efdc0e5a0f7b3989a7ee00de8",
+      "canonicalBytes": 8970,
+      "originalSha256": "2718dd5bb7b160073b9281a2b9389bcbbf5f332816436888b3c4a6fece6ba2cb",
+      "originalBytes": 9034,
+      "originalGzip": "v74-stage-a.log.original.gz",
+      "gzipSha256": "1bb9cd3446d9e939101c35b1797719c480b646d6237fe32dbba79a2a5b40034e"
+    },
+    {
+      "source": "v74-staged-diff-check-a.log",
+      "exitCode": 0,
+      "role": "git diff --cached --check; no whitespace findings.",
+      "canonical": "progress/v2/M12/v74-final-logs/v74-staged-diff-check-a.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v74-staged-diff-check-a.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v74-secret-export-a.log",
+      "exitCode": 0,
+      "role": "Exact Git-index exports with every blob read back and verified; previous sealed export used only as an immutable cache.",
+      "canonical": "progress/v2/M12/v74-final-logs/v74-secret-export-a.log",
+      "canonicalSha256": "a11510fd174d5c2f22b93a2e1bfd01dd56eb45df270f935c37ca8cdeafbe4f49",
+      "canonicalBytes": 173,
+      "originalSha256": "7ab6db97c154fe066410f3ae8118983296e6c6241e05c54e1eba599336965ef1",
+      "originalBytes": 174,
+      "originalGzip": "v74-secret-export-a.log.original.gz",
+      "gzipSha256": "27ffbb4d8738bc8518b31202b0f8ac8a04096f932b669d3ab6ec1ebbfa090b68"
+    },
+    {
+      "source": "v74-gitleaks-version.log",
+      "exitCode": 0,
+      "role": "Installed default-rules Gitleaks 8.30.1 version.",
+      "canonical": "progress/v2/M12/v74-final-logs/v74-gitleaks-version.log",
+      "canonicalSha256": "c9fd9ccb6682c54b5fcb0363757b6c6873564e7c067f70b3b5581b611528b9f4",
+      "canonicalBytes": 7,
+      "originalSha256": "9818b2773d8851ce7a6c39a514b68fbf66cad6bf214d70a80bdf67ee0e94ad65",
+      "originalBytes": 8,
+      "originalGzip": "v74-gitleaks-version.log.original.gz",
+      "gzipSha256": "c53699db918f28c944935319bc569dfa1272f42466423fc5bab540dd676b5fe1"
+    },
+    {
+      "source": "v74-secrets-a-staged.log",
+      "exitCode": 0,
+      "role": "Pre-seal staged export scan, archive depth zero, unlimited file size and unchanged historical fixture ignore.",
+      "canonical": "progress/v2/M12/v74-final-logs/v74-secrets-a-staged.log",
+      "canonicalSha256": "0e66285f55b004108f49493d4e7b82bf30edf75db24c269b7df6df92d26635c2",
+      "canonicalBytes": 80,
+      "originalSha256": "06184509457483dc68c8bf2a3ae414b06c3f6957c5e3e37c44a47b2942d917ab",
+      "originalBytes": 82,
+      "originalGzip": "v74-secrets-a-staged.log.original.gz",
+      "gzipSha256": "3896eee03db55af5c4018abf343ff4cb2dfe029ae0f299e9940417d80c0d034a"
+    },
+    {
+      "source": "v74-secrets-a-staged.json",
+      "exitCode": 0,
+      "role": "Pre-seal staged scan report; zero findings.",
+      "canonical": "progress/v2/M12/v74-final-logs/v74-secrets-a-staged.json",
+      "canonicalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "canonicalBytes": 3,
+      "originalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "originalBytes": 3,
+      "originalGzip": "v74-secrets-a-staged.json.original.gz",
+      "gzipSha256": "abc129be8d26e8d4afe9ce45f9d5a73c8ed9aa62810ca24ee789fe4581dc4a80"
+    },
+    {
+      "source": "v74-secrets-a-archives.log",
+      "exitCode": 0,
+      "role": "Pre-seal whole-index export scan with archive depth one, unlimited file size and unchanged historical fixture ignore.",
+      "canonical": "progress/v2/M12/v74-final-logs/v74-secrets-a-archives.log",
+      "canonicalSha256": "a38840bacf03f0dd66cac649e877073da91302038402489ead605a29ca8489b7",
+      "canonicalBytes": 81,
+      "originalSha256": "8bd8e0f72fe1e5239552751a0d5441ebd3f4d9e9f93dfe1b3a7acd127e84527b",
+      "originalBytes": 83,
+      "originalGzip": "v74-secrets-a-archives.log.original.gz",
+      "gzipSha256": "20a84f9e62bc9f1f0caf1ed4880d5e18867281916042fc0f7576b8daf59e2161"
+    },
+    {
+      "source": "v74-secrets-a-archives.json",
+      "exitCode": 0,
+      "role": "Pre-seal whole-index scan report; zero findings.",
+      "canonical": "progress/v2/M12/v74-final-logs/v74-secrets-a-archives.json",
+      "canonicalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "canonicalBytes": 3,
+      "originalSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "originalBytes": 3,
+      "originalGzip": "v74-secrets-a-archives.json.original.gz",
+      "gzipSha256": "abc129be8d26e8d4afe9ce45f9d5a73c8ed9aa62810ca24ee789fe4581dc4a80"
+    }
+  ]
+}

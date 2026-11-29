@@ -1,0 +1,116 @@
+{
+  "recordedAtUtc": "2026-11-29T00:25:55.151769+00:00",
+  "passed": true,
+  "task": "V7.4",
+  "parentCommit": "f138a05a372a71ef916fda95275b1207629dfca7",
+  "branch": "main",
+  "frozenSourceInputsUnchanged": 38,
+  "verifiedSidecars": 6,
+  "packages": [
+    {
+      "report": "v74-x64-audit-c.json",
+      "target": "x86_64-pc-windows-msvc",
+      "msiTemplate": "x64;0",
+      "payloadsPerFormat": 11,
+      "unsignedStatusReads": 4,
+      "installers": {
+        "msi": {
+          "path": "src-tauri/target/release/bundle/msi/Nabbit_0.1.0_x64_en-US.msi",
+          "bytes": 146993152,
+          "sha256": "095cfd92a0e3a7a9be72a745599c7fdedaa42c7f99ed85a564d188616412c11e"
+        },
+        "nsis": {
+          "path": "src-tauri/target/release/bundle/nsis/Nabbit_0.1.0_x64-setup.exe",
+          "bytes": 112610243,
+          "sha256": "17ccdce34db499eddaa1c76234fac1c6b55ee2f1eb8d605e442885121e5c3755"
+        }
+      }
+    },
+    {
+      "report": "v74-arm64-audit-a.json",
+      "target": "aarch64-pc-windows-msvc",
+      "msiTemplate": "Arm64;0",
+      "payloadsPerFormat": 11,
+      "unsignedStatusReads": 4,
+      "installers": {
+        "msi": {
+          "path": "src-tauri/target/aarch64-pc-windows-msvc/release/bundle/msi/Nabbit_0.1.0_arm64_en-US.msi",
+          "bytes": 122351616,
+          "sha256": "e05272ffd795bf8ef62dbc44670678847d77d524353c47b6f464994846f557ce"
+        },
+        "nsis": {
+          "path": "src-tauri/target/aarch64-pc-windows-msvc/release/bundle/nsis/Nabbit_0.1.0_arm64-setup.exe",
+          "bytes": 91730906,
+          "sha256": "2cdc66edb5da6edf203d4f1475b232787044a59dd8c75713b6b136015ce2aebf"
+        }
+      }
+    }
+  ],
+  "payloadInstances": 44,
+  "x64Runtime": {
+    "executable": ".tools/v74-x64-audit-c-316ae048-9026-47ba-8179-168a13718c3a/nsis-payload/nabbit.exe",
+    "sha256": "00cf714639ea6749da609cdc6a4e3a70a532f96e2a52a583a4b1813dc33dd610",
+    "source": "Actual statically extracted NSIS application; MSI differs only by the verified three-byte Tauri bundle tag.",
+    "trials": [
+      {
+        "report": "v74-idle-cold-a.json",
+        "elapsedSeconds": 60.258692599999996,
+        "cpuSeconds": 0.0,
+        "oneCoreCpuPercent": 0.0,
+        "meanWorkingSetBytes": 43904413.957446806,
+        "peakWorkingSetBytes": 43950080,
+        "meanLimitBytes": 45171533.344680846,
+        "peakLimitBytes": 45436518.4,
+        "meanHeadroomBytes": 1267119.3872340396,
+        "actualTrayHwndDestroyed": null
+      },
+      {
+        "report": "v74-idle-warm-a.json",
+        "elapsedSeconds": 60.316272600000005,
+        "cpuSeconds": 0.0,
+        "oneCoreCpuPercent": 0.0,
+        "meanWorkingSetBytes": 45157290.666666664,
+        "peakWorkingSetBytes": 45166592,
+        "meanLimitBytes": 45171533.344680846,
+        "peakLimitBytes": 45436518.4,
+        "meanHeadroomBytes": 14242.678014181554,
+        "actualTrayHwndDestroyed": true
+      },
+      {
+        "report": "v74-idle-warm-b.json",
+        "elapsedSeconds": 60.35919919999999,
+        "cpuSeconds": 0.0,
+        "oneCoreCpuPercent": 0.0,
+        "meanWorkingSetBytes": 45157865.73913044,
+        "peakWorkingSetBytes": 45191168,
+        "meanLimitBytes": 45171533.344680846,
+        "peakLimitBytes": 45436518.4,
+        "meanHeadroomBytes": 13667.605550408363,
+        "actualTrayHwndDestroyed": true
+      }
+    ],
+    "referenceSha256": "0cd650c1ba127be1b8ed87456d8d3c5c447fa4f964a9260a504bdd5cd67aaf84",
+    "method": "Raw samples independently recomputed. Native V0 reference and both 15% mean/peak limits unchanged. No working-set trimming.",
+    "limitation": "Warm memory headroom is narrow on this host. No ARM64 runtime, other-host performance or new frame/motion acceptance is inferred."
+  },
+  "quality": {
+    "frontendExit": 0,
+    "frontendTests": 618,
+    "frontendFiles": 58,
+    "formatExit": 0,
+    "strictDefaultAllTargetsClippyExit": 0,
+    "serialRustExit": 0,
+    "rustTests": 443,
+    "existingOptInIgnored": 8,
+    "packageVerifierTests": 10
+  },
+  "losslessLogRecordsVerified": 37,
+  "unchangedPriorM12Pngs": 5834,
+  "newPngs": 0,
+  "notAutomated": [
+    "ARM64 physical runtime",
+    "Installer execution/installation",
+    "Signed release builds"
+  ],
+  "scope": "One local main task commit with skip-ci; no PR, tag, release, installer execution, registration, elevation, workflow edit/dispatch or task push."
+}

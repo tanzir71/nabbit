@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\claude-upgrade-26\nabbit\scripts\verify-windows-packages.py", line 338, in <module>
+    main()
+    ~~~~^^
+  File "D:\claude-upgrade-26\nabbit\scripts\verify-windows-packages.py", line 317, in main
+    report = inspect(args)
+  File "D:\claude-upgrade-26\nabbit\scripts\verify-windows-packages.py", line 247, in inspect
+    app_normalization = app_variants(msi_file.read_bytes(), nsis_file.read_bytes(), paths['app'].read_bytes())
+  File "D:\claude-upgrade-26\nabbit\scripts\verify-windows-packages.py", line 39, in app_variants
+    assert nsis == source, 'NSIS app differs from the final build output'
+           ^^^^^^^^^^^^^^
+AssertionError: NSIS app differs from the final build output

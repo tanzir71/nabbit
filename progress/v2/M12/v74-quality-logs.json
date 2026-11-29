@@ -1,0 +1,78 @@
+{
+  "recordedAtUtc": "2026-11-29T00:21:41.003479+00:00",
+  "preservation": "Exact original bytes in deterministic gzip (mtime 0, no filename); canonical UTF-8/LF text alongside; ANSI, line-final spaces/tabs and excess final blank lines removed only from canonical presentation.",
+  "records": [
+    {
+      "source": "v74-fmt-a.log",
+      "role": "cargo fmt --check; terminal exit 0.",
+      "exitCode": 0,
+      "canonical": "progress/v2/M12/v74-quality-logs/v74-fmt-a.log",
+      "canonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonicalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "originalGzip": "v74-fmt-a.log.original.gz",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "source": "v74-clippy-a.log",
+      "role": "cargo clippy --all-targets -- -D warnings; default features, terminal exit 0.",
+      "exitCode": 0,
+      "canonical": "progress/v2/M12/v74-quality-logs/v74-clippy-a.log",
+      "canonicalSha256": "9d747d94cc80b6b9e31339c95d499d4349536480a97930cfca621d67204836e6",
+      "canonicalBytes": 73,
+      "originalSha256": "ac8592ccb7d6d8a1c8954b1ebdd5a6b4e641820d7e91024e0cda6ac5896432ff",
+      "originalBytes": 74,
+      "originalGzip": "v74-clippy-a.log.original.gz",
+      "gzipSha256": "b31ad8fec2d3226152659f9db2a0f747057fa69ba67917c2d8c762b2f173c7b3"
+    },
+    {
+      "source": "v74-rust-tests-a.log",
+      "role": "cargo test -- --test-threads=1; 443 passed, 8 existing opt-in ignored; terminal exit 0.",
+      "exitCode": 0,
+      "canonical": "progress/v2/M12/v74-quality-logs/v74-rust-tests-a.log",
+      "canonicalSha256": "dbdcfdfcba2aef5cefc6e09c79db3376864774a5b31c8aede7ecef8d29ee8112",
+      "canonicalBytes": 45190,
+      "originalSha256": "91bf463066ca531b3b5861c14f7b42893df27858f78232106989d9fd0777e001",
+      "originalBytes": 45661,
+      "originalGzip": "v74-rust-tests-a.log.original.gz",
+      "gzipSha256": "c90b4833ddcd52664e67271633480f9ba55069b2d80822dba2fb7ba31746260a"
+    },
+    {
+      "source": "v74-idle-cold-a.log",
+      "role": "Current statically extracted unsigned x64 NSIS app; cold 20-second settle and at least 60-second isolated idle; terminal exit 0.",
+      "exitCode": 0,
+      "canonical": "progress/v2/M12/v74-quality-logs/v74-idle-cold-a.log",
+      "canonicalSha256": "c48881d7c570aa031dcc24c42fe477ef2978f4bcf57ee874a9c9c7b20d75b002",
+      "canonicalBytes": 243,
+      "originalSha256": "514391d5714f304e141f7ee7acccb1d78b55db24224e44619b8f1ab02f9dd456",
+      "originalBytes": 246,
+      "originalGzip": "v74-idle-cold-a.log.original.gz",
+      "gzipSha256": "d3285465d93609c017503ec9958a11032547f8b809552ed681c5288224fcd062"
+    },
+    {
+      "source": "v74-idle-warm-a.log",
+      "role": "Current extracted x64 app; owned tray open/hide/actual destruction, settle 20 and measure at least 60 seconds; terminal exit 0.",
+      "exitCode": 0,
+      "canonical": "progress/v2/M12/v74-quality-logs/v74-idle-warm-a.log",
+      "canonicalSha256": "7f6c279d826f2392e6fd724dcbf0198f0fe17cf1ff5f0409c1ffdc0275502fe2",
+      "canonicalBytes": 387,
+      "originalSha256": "d5127f85e19fbb8f3844d305949f842c169ab30ada2ec49b67f505d629a58af2",
+      "originalBytes": 392,
+      "originalGzip": "v74-idle-warm-a.log.original.gz",
+      "gzipSha256": "f779aad6ac316edfd17db0cba5285b09ddbad399411707737de5ee87c240afa9"
+    },
+    {
+      "source": "v74-idle-warm-b.log",
+      "role": "Independent fresh repeat of warm tray reclamation and unchanged idle budget; terminal exit 0.",
+      "exitCode": 0,
+      "canonical": "progress/v2/M12/v74-quality-logs/v74-idle-warm-b.log",
+      "canonicalSha256": "e72999a3c2d7da1a84023ca90267971f88b2d5e3d9f85555c481363a2cfdc32c",
+      "canonicalBytes": 387,
+      "originalSha256": "8440b9a69f5ec9b07d7604028d0d4410db266c2f4264d0f8a80271e4e2d2e7a6",
+      "originalBytes": 392,
+      "originalGzip": "v74-idle-warm-b.log.original.gz",
+      "gzipSha256": "fcb0f8d4932068a0e8b3ee829f49fbcd65b0302219fb14548fe7ba605f45a329"
+    }
+  ]
+}

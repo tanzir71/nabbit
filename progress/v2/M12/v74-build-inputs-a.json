@@ -1,0 +1,321 @@
+{
+  "recordedAtUtc": "2026-11-28T23:26:57.265154+00:00",
+  "sourceCommit": "f138a05a372a71ef916fda95275b1207629dfca7",
+  "purpose": "Before unsigned package compilation. Application source and runtime inputs are unchanged from V7.3; archive pins were verified for all six target-specific sidecars.",
+  "applicationSources": [
+    {
+      "path": "scripts/windows-island-idle-acceptance.ps1",
+      "workingSha256": "9cd1d8a83600f17826e49db1df0c6315ef0456287188eaf904fc365e23472a2d",
+      "workingBytes": 17283,
+      "gitBlob": "1ce9b81d71d71792a6d31ce1beafbb4d05cfdd98"
+    },
+    {
+      "path": "scripts/windows-popover-idle-smoke.ps1",
+      "workingSha256": "9bdf48eaaf151f6f30ef45791da41dc595c47e9e3ad61b9512bf9e60f8e48492",
+      "workingBytes": 6288,
+      "gitBlob": "80257e1775e1f7381fb514a1b1bf6be9c44623af"
+    },
+    {
+      "path": "scripts/verify-popover-idle-native.mjs",
+      "workingSha256": "47eb467892f94ead97aaf230b2b555fff9dac70f662ca5d8b768b24d00699b27",
+      "workingBytes": 6291,
+      "gitBlob": "65e0cbedf7d5381a4da00fe4c76297694b65bec2"
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "workingSha256": "d7bd92c004580cce65b76be2cc947c8442f9df45f3f7e3f37fc64b26b0f48da7",
+      "workingBytes": 39792,
+      "gitBlob": "193e543785810dbff5edd6541a242576e60ba6a4"
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "workingSha256": "a3bea49cd7d4d19014d43ba697f460b8808a5fe98bea461ea5073d6d9ba14426",
+      "workingBytes": 110,
+      "gitBlob": "b8c4c8be476c0182fcbff4c85d82ccb0de45188c"
+    },
+    {
+      "path": "src-tauri/src/commands/settings.rs",
+      "workingSha256": "6f3e70876bb75f546fc82a3a861668e52ddd24d2a799a21ac7fc54a192c6d8cb",
+      "workingBytes": 5442,
+      "gitBlob": "a21b8d70ddb8c2c4378b4fef3c46e6d10f1c19ba"
+    },
+    {
+      "path": "src-tauri/src/popover.rs",
+      "workingSha256": "8e5ff4e91b0339c97e228f4d41b4cc49e8d1a7989a78f6963b32ae603f691916",
+      "workingBytes": 12100,
+      "gitBlob": "a5594cf58da6751e871b8dddaba635bbe82dd0a2"
+    },
+    {
+      "path": "src/App.tsx",
+      "workingSha256": "66981b7d3f11a631b53a11b4d6bb272dd2f9328ab9fa437a64c01aec4c669671",
+      "workingBytes": 2708,
+      "gitBlob": "39e3a5324d07eda272b4060ae7ebfc3416f5cf78"
+    },
+    {
+      "path": "src/lib/trayIdle.ts",
+      "workingSha256": "2760b4d823492b96467d0487f6d4489c2a930445125004b924a2da0e523354e6",
+      "workingBytes": 1125,
+      "gitBlob": "424d1f788da1d2437803d7e01cbcfe1040e63438"
+    },
+    {
+      "path": "src/lib/trayIdle.test.ts",
+      "workingSha256": "9b316d34618a712638159286c4bd93358df0cb81e261189339c4821a5097b991",
+      "workingBytes": 1451,
+      "gitBlob": "e8559704d3bfb6b78327a8dc66ac363d70a2424d"
+    },
+    {
+      "path": "src/lib/useTrayIdle.ts",
+      "workingSha256": "d169dd1b4ab2c6841fcc6f605af3b9e508eeca2f2f5cb07629fb670636697c28",
+      "workingBytes": 1028,
+      "gitBlob": "2d0d52c432e3cf45c080b6786929f22683962fe4"
+    },
+    {
+      "path": "src-tauri/src/shell.rs",
+      "workingSha256": "c78657f7103f2317e81bf9bf167a33c6f5727fe59cc737b423bf8c09879c57c7",
+      "workingBytes": 10299,
+      "gitBlob": "c4397f828b5a78a7796478690de94acba0c1c573"
+    },
+    {
+      "path": "src-tauri/src/files/drop.rs",
+      "workingSha256": "39797974b34442238c77d5e9b0efa66396b32d7576b2c6928f66c1eb19cb15c5",
+      "workingBytes": 24034,
+      "gitBlob": "d11cc945eaf15445a0b698e30cb32f91b31ad3f1"
+    },
+    {
+      "path": "src-tauri/src/context/fallback.rs",
+      "workingSha256": "b363cf6304c3680dcacfded16a1ec7df32bc92111149ce83f681c61982c5e139",
+      "workingBytes": 8038,
+      "gitBlob": "4cd8b78c564cf7e78b285a6786f73f8123c0fd46"
+    },
+    {
+      "path": "scripts/windows-island-memory-profile.ps1",
+      "workingSha256": "3650eeab14f2f8c5a46e28fbb153fb37b3f6491aed1513bcdd1f3714f59e8018",
+      "workingBytes": 8579,
+      "gitBlob": "c6dd0113e0db68faa08b8c7b12f3df56f3f26b92"
+    },
+    {
+      "path": "src-tauri/src/island/input.rs",
+      "workingSha256": "dbc199adc23d718db046f14040e3980dced6c9017237531bf28e5c9cba6043d0",
+      "workingBytes": 14480,
+      "gitBlob": "5e0f5dd3ac4d2b1a5ddacad6c09481f11189f575"
+    },
+    {
+      "path": "src-tauri/src/island/input_watcher.rs",
+      "workingSha256": "25c7c957d89f72ac899dfa241a4349b94cb074b177217141f683c971f6a9ee3a",
+      "workingBytes": 11522,
+      "gitBlob": "913c0e301a142606519621148e68d77529c3d341"
+    },
+    {
+      "path": "src-tauri/src/island/native.rs",
+      "workingSha256": "1837abf7f5c4883d9ae7deca1d5144bfc2e98040c22d159e13104a0f08324676",
+      "workingBytes": 72200,
+      "gitBlob": "50ff7d0f6794bf3660a4ccf0b23296b0c510120e"
+    },
+    {
+      "path": "src-tauri/src/retention.rs",
+      "workingSha256": "9dfe4a244faaa03f619b2af393b4a113bf6c496b5811268c574b6285aeb1f2f3",
+      "workingBytes": 3304,
+      "gitBlob": "ff72804282b3dc83fd7de4416be9ff19fbf5455e"
+    },
+    {
+      "path": "package.json",
+      "workingSha256": "972db69a1dcb069bbc4ddc75dcbfedd34b1e627cffd93e72fbc01096f1151e1d",
+      "workingBytes": 3033,
+      "gitBlob": "0b5ca7c2da82ca8fb811fcc430fff4227d07838b"
+    },
+    {
+      "path": "package-lock.json",
+      "workingSha256": "f4e99931b485a40fe865eda8a274d49f821b3553b993272c66fcedf2eddc95a3",
+      "workingBytes": 213169,
+      "gitBlob": "cac38a856e7bad1f99604f38d2aa01999b384ede"
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "workingSha256": "2413e73b064ee43ca46bb28be72b59a9cc7ff62dc9d17f7f0653fb85f5a6eec0",
+      "workingBytes": 4532,
+      "gitBlob": "13a74cb9117c14e677dc09c431795916f3fea47b"
+    },
+    {
+      "path": "src-tauri/Cargo.lock",
+      "workingSha256": "4e3dbfd1e7a2ca9f336b9546cbd1547261273dadfa36aee9acb2a030acf4e1c9",
+      "workingBytes": 199152,
+      "gitBlob": "f55710a62056e185b9abe3753ac48e76f069f1a5"
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "workingSha256": "2cd3161fa433ecd39eafe0dac4486c720952ec971009a041166b363934c141ec",
+      "workingBytes": 1509,
+      "gitBlob": "62d18198bc788e32dada71d67ee5acf04d1cb1bd"
+    },
+    {
+      "path": "src-tauri/build.rs",
+      "workingSha256": "3c9e322f27a26eca929107ff1db2899b5c835741f5677f2b3f038310b979f575",
+      "workingBytes": 227,
+      "gitBlob": "710ef789382a085eb5adc31d35335a5dcd808910"
+    },
+    {
+      "path": "src-tauri/app.manifest",
+      "workingSha256": "438c3bc3df75f460465e55602804febfc74758c1a4a7c1401f052688463f36b7",
+      "workingBytes": 561,
+      "gitBlob": "40c827fbda4ce2fa20f012d306d002608912aae9"
+    },
+    {
+      "path": "src-tauri/windows/hooks.nsh",
+      "workingSha256": "a44288fbb80faeb2736882e0d0ed4b3b53101c5d86a7c572174d0dc103264ff9",
+      "workingBytes": 620,
+      "gitBlob": "54c3dc5aadef723c2519bb17bd9069ab3a89cd5d"
+    },
+    {
+      "path": "src-tauri/windows/context-cleanup.wxs",
+      "workingSha256": "c97154998174624118354cc629029f7c3924a34e1c07484ab73f367bad2e9c89",
+      "workingBytes": 673,
+      "gitBlob": "62c93446db3915f3d54a67f8f081531bdd53b3b5"
+    },
+    {
+      "path": "scripts/engine-pins.json",
+      "workingSha256": "36fbe403f03195a17e828c60585180c9e2e2be74dd6c73a7c60aa20afaf4bf6b",
+      "workingBytes": 4294,
+      "gitBlob": "dcee474e56a070e104601134b9f5839fc8123d88"
+    },
+    {
+      "path": "scripts/fetch-engines.mjs",
+      "workingSha256": "1717d436dc22436d4314775f7931a711eb8eac2b88991ca6077d705c8b9c3547",
+      "workingBytes": 4730,
+      "gitBlob": "abe4e9861eb2ebe928fbe7f4bd839026cd5de96c"
+    },
+    {
+      "path": "scripts/fetch-binaries.ps1",
+      "workingSha256": "e852a4cfc8b386b1114200af12f315ebb191da770968e05135aa203dab551509",
+      "workingBytes": 307,
+      "gitBlob": "e4aea5e65d3e179280fdde198d9e6fe9cac74143"
+    },
+    {
+      "path": "PRIVACY.md",
+      "workingSha256": "9b957d79e046a1e906364810e53d247e7f59a4b63af74b2b64cbeba6a8fa5c74",
+      "workingBytes": 11166,
+      "gitBlob": "ee2ac2afce9400e5170f454b6fc1dde620988fa0"
+    },
+    {
+      "path": "src/assets/fonts/OFL.txt",
+      "workingSha256": "021caa749f89fecd7c2e40a50499de29e84d2bc19251659b47d499c2fbfffc17",
+      "workingBytes": 4384,
+      "gitBlob": "999fa2373263f4ce66077075c9ede594c6a49510"
+    },
+    {
+      "path": "third-party/notices.json",
+      "workingSha256": "cb9db51366536903fe2aba2513dff27b634052078111193806cb120be1140f95",
+      "workingBytes": 7711757,
+      "gitBlob": "1986b642aa9e97aa1df179250797309476a0f7a0"
+    },
+    {
+      "path": "third-party/ffmpeg/aarch64-pc-windows-msvc-LICENSE.txt",
+      "workingSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "workingBytes": 35147,
+      "gitBlob": "94a9ed024d3859793618152ea559a168bbcbb5e2"
+    },
+    {
+      "path": "third-party/ffmpeg/builds.json",
+      "workingSha256": "dbfe03e76b874efd5d6a9b4fa47d98df314ffd0a115a65f9fc9c7f40ad61a2f1",
+      "workingBytes": 4570,
+      "gitBlob": "7858034b1a096e167f8586c3fb36819fde90ed64"
+    },
+    {
+      "path": "third-party/ffmpeg/SOURCE-OFFER.txt",
+      "workingSha256": "a2812fd7bccb08e2659c90aa619da7505ef293bf500e3b350ae1719dc2dd3c4c",
+      "workingBytes": 1957,
+      "gitBlob": "d3b504c80abafc4dfd9bb78b05c4373e7d0e9e4b"
+    },
+    {
+      "path": "third-party/ffmpeg/x86_64-pc-windows-msvc-LICENSE.txt",
+      "workingSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "workingBytes": 35147,
+      "gitBlob": "94a9ed024d3859793618152ea559a168bbcbb5e2"
+    }
+  ],
+  "sidecars": [
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "name": "yt-dlp",
+      "path": "src-tauri/binaries/yt-dlp-x86_64-pc-windows-msvc.exe",
+      "bytes": 23627865,
+      "sha256": "622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c",
+      "machine": 34404,
+      "pinnedArchive": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp.exe",
+      "pinnedArchiveSha256": "622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c",
+      "verifiedFetchLog": "v74-fetch-x64-a.log"
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "name": "ffmpeg",
+      "path": "src-tauri/binaries/ffmpeg-x86_64-pc-windows-msvc.exe",
+      "bytes": 172603392,
+      "sha256": "25c833bc58179d1086584a8e88fdff261cde6d4a321fdb00ab5306d75dd445c4",
+      "machine": 34404,
+      "pinnedArchive": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-27-12-42/ffmpeg-N-129333-g7fdb4c2341-win64-gpl.zip",
+      "pinnedArchiveSha256": "202a55effd3295df24341b242ebe427762d5aca924aa761dbc9885bf06038ede",
+      "verifiedFetchLog": "v74-fetch-x64-a.log"
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "name": "deno",
+      "path": "src-tauri/binaries/deno-x86_64-pc-windows-msvc.exe",
+      "bytes": 98081568,
+      "sha256": "924397800533d3eb0ed0c889b20ad70e18b970d93acd8135bc043f425e528266",
+      "machine": 34404,
+      "pinnedArchive": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-pc-windows-msvc.zip",
+      "pinnedArchiveSha256": "cba84b26e0df5ae7f74fc66b86a95b866872a86292ebd84fa1e959927edd93bf",
+      "verifiedFetchLog": "v74-fetch-x64-a.log"
+    },
+    {
+      "target": "aarch64-pc-windows-msvc",
+      "name": "yt-dlp",
+      "path": "src-tauri/binaries/yt-dlp-aarch64-pc-windows-msvc.exe",
+      "bytes": 22824772,
+      "sha256": "9bb324203d02970b70dab6c9f6a48bd5ff185db7859d562cdacd1dc655ccb72a",
+      "machine": 43620,
+      "pinnedArchive": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_arm64.exe",
+      "pinnedArchiveSha256": "9bb324203d02970b70dab6c9f6a48bd5ff185db7859d562cdacd1dc655ccb72a",
+      "verifiedFetchLog": "v74-fetch-arm64-a.log"
+    },
+    {
+      "target": "aarch64-pc-windows-msvc",
+      "name": "ffmpeg",
+      "path": "src-tauri/binaries/ffmpeg-aarch64-pc-windows-msvc.exe",
+      "bytes": 100523520,
+      "sha256": "438b60aa090c98b421586d595747c50d25ab9d503ec5c4b713437949ae73e55a",
+      "machine": 43620,
+      "pinnedArchive": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-27-12-42/ffmpeg-N-129333-g7fdb4c2341-winarm64-gpl.zip",
+      "pinnedArchiveSha256": "b2f2fae67387f4fa45af2b366df283b226acf0c318168f728ecbe984eb057c2a",
+      "verifiedFetchLog": "v74-fetch-arm64-a.log"
+    },
+    {
+      "target": "aarch64-pc-windows-msvc",
+      "name": "deno",
+      "path": "src-tauri/binaries/deno-aarch64-pc-windows-msvc.exe",
+      "bytes": 89512224,
+      "sha256": "40d161bc35657cc7432a2e3832290922939cd63fddd29f66db2261d291e42478",
+      "machine": 43620,
+      "pinnedArchive": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-pc-windows-msvc.zip",
+      "pinnedArchiveSha256": "b413b92b735b50c198e8fe3b85af1aa50e29d5f72e229aab701d132286e14cef",
+      "verifiedFetchLog": "v74-fetch-arm64-a.log"
+    }
+  ],
+  "frontendManifestSha256": "a9271c07f59c4d6df219ffea122f5502641688dd86f3e81586347bafdb6ac7bf",
+  "arm64InitiallyInstalled": false,
+  "arm64TargetAddExitCode": 0,
+  "installedRustTargets": [
+    "aarch64-apple-darwin",
+    "aarch64-pc-windows-msvc",
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu"
+  ],
+  "arm64MsvcAndSdkPresent": true,
+  "signingConfigurationAbsent": true,
+  "createUpdaterArtifacts": false,
+  "deepLinkScheme": "nabbit",
+  "packageTargets": [
+    "msi",
+    "nsis"
+  ],
+  "scope": "Build and static inspection only. No installer execution, signing, registration, elevation, publishing, tag, PR or workflow operation."
+}

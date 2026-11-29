@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+  File "C:\Python313\Lib\tarfile.py", line 1983, in open
+    t = cls(name, filemode, stream, **kwargs)
+  File "C:\Python313\Lib\tarfile.py", line 1859, in __init__
+    self.firstmember = self.next()
+                       ~~~~~~~~~^^
+  File "C:\Python313\Lib\tarfile.py", line 2888, in next
+    raise e
+  File "C:\Python313\Lib\tarfile.py", line 2861, in next
+    tarinfo = self.tarinfo.fromtarfile(self)
+  File "C:\Python313\Lib\tarfile.py", line 1394, in fromtarfile
+    return cls._fromtarfile(tarfile)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Python313\Lib\tarfile.py", line 1401, in _fromtarfile
+    buf = tarfile.fileobj.read(BLOCKSIZE)
+  File "C:\Python313\Lib\tarfile.py", line 555, in read
+    buf = self._read(size)
+  File "C:\Python313\Lib\tarfile.py", line 563, in _read
+    return self.__read(size)
+           ~~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\tarfile.py", line 593, in __read
+    buf = self.fileobj.read(self.bufsize)
+zstandard.backend_c.ZstdError: zstd decompress error: Frame requires too much memory for decoding

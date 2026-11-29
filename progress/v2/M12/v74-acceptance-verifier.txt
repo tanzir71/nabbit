@@ -1,0 +1,162 @@
+import datetime
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+
+root = Path.cwd().resolve()
+folder = root/'progress/v2/M12'
+sha = lambda raw: hashlib.sha256(raw).hexdigest()
+read = lambda name: json.loads((folder/name).read_text(encoding='utf-8-sig'))
+git = lambda *args: subprocess.check_output(['git', *args])
+parent = git('rev-parse', 'HEAD').decode().strip()
+assert parent == 'f138a05a372a71ef916fda95275b1207629dfca7'
+assert git('branch', '--show-current').decode().strip() == 'main'
+
+inputs = read('v74-build-inputs-a.json')
+assert inputs['sourceCommit'] == parent
+for item in inputs['applicationSources']:
+    raw = (root/item['path']).read_bytes()
+    assert sha(raw) == item['workingSha256'], item['path']
+    assert git('rev-parse', 'HEAD:'+item['path']).decode().strip() == item['gitBlob']
+for item in inputs['sidecars']:
+    raw = (root/item['path']).read_bytes()
+    assert len(raw) == item['bytes'] and sha(raw) == item['sha256'], item['path']
+
+packages = []
+for name, machine in [('v74-x64-audit-c.json', 0x8664), ('v74-arm64-audit-a.json', 0xAA64)]:
+    report = read(name)
+    assert report['passed'] and report['machine'] == machine
+    assert report['verifierSha256'] == sha((root/'scripts/verify-windows-packages.py').read_bytes())
+    assert not report['installerOrPayloadExecuted'] and not report['installationOrRegistrationPerformed']
+    assert not report['elevationRequested']
+    assert report['appVariantNormalization']['allOtherBytesIdentical']
+    assert report['appVariantNormalization']['bytesReplaced'] == 3
+    registry = report['deepLink']['msiRegistry']
+    protocol = [row for row in registry if row['Name'] == 'URL Protocol']
+    command = [row for row in registry if row['Key'].lower() == r'Software\Classes\nabbit\shell\open\command'.lower()]
+    assert len(protocol) == len(command) == 1
+    assert protocol[0]['Root'] == command[0]['Root'] == '2'
+    assert protocol[0]['Key'].lower() == r'Software\Classes\nabbit'.lower() and protocol[0]['Value'] == ''
+    assert command[0]['Name'] == '' and command[0]['Value'] in ['"[#Path]" "%1"', '"[!Path]" "%1"']
+    assert len(report['payloads']) == 11
+    assert len(report['signatures']) == 4
+    assert all(item['status'] == 'NotSigned' and not item['signerCertificatePresent'] for item in report['signatures'])
+    for item in report['artifacts'].values():
+        raw = (root/item['path']).read_bytes()
+        assert len(raw) == item['bytes'] and sha(raw) == item['sha256'], item['path']
+    for item in report['payloads']:
+        if item['name'] != 'nabbit.exe':
+            assert item['msiSha256'] == item['nsisSha256'] == item['sourceSha256']
+        if item['machine'] is not None:
+            assert item['machine'] == machine
+    packages.append({'report': name, 'target': report['target'], 'msiTemplate': report['msiTemplate'],
+                     'payloadsPerFormat': 11, 'unsignedStatusReads': 4,
+                     'installers': {key: report['artifacts'][key] for key in ['msi', 'nsis']}})
+
+runtime = read('v74-runtime-inputs-a.json')
+exe = root/runtime['executable']
+executable_sha = sha(exe.read_bytes())
+assert executable_sha == read('v74-x64-audit-c.json')['payloads'][0]['nsisSha256']
+reference_path = root/'progress/v2/M1/v04-native-performance.json'
+reference = json.loads(reference_path.read_text(encoding='utf-8-sig'))
+reference_sha = sha(reference_path.read_bytes())
+baseline = reference['island']['workingSetBytes']
+trials = []
+for name in ['v74-idle-cold-a.json', 'v74-idle-warm-a.json', 'v74-idle-warm-b.json']:
+    report = read(name)
+    assert report['executableSha256'] == executable_sha and report['sourceCommit'] == parent
+    samples = report['samples']
+    assert len(samples) >= 2
+    elapsed = (samples[-1]['elapsedMs']-samples[0]['elapsedMs'])/1000
+    cpu = samples[-1]['totalCpuSeconds']-samples[0]['totalCpuSeconds']
+    assert elapsed >= 60 and math.isclose(elapsed, report['elapsedSeconds'], abs_tol=1e-8)
+    assert cpu == report['cpuSeconds'] == 0
+    percent = 100*cpu/elapsed
+    assert percent == report['oneCoreCpuPercent'] == report['oneCoreCpuPercentOneDecimal'] == 0
+    values = []
+    initial = {item['id']: item['cpuSeconds'] for item in samples[0]['processes']}
+    for sample in samples:
+        assert sample['workingSetBytes'] == sum(item['workingSetBytes'] for item in sample['processes'] if item['present'])
+        assert sample['totalCpuSeconds'] == sum(item['cpuSeconds']-initial.get(item['id'], 0) for item in sample['processes'])
+        values.append(sample['workingSetBytes'])
+    mean, peak = sum(values)/len(values), max(values)
+    assert math.isclose(mean, report['workingSetBytes']['mean'], abs_tol=1e-7)
+    assert peak == report['workingSetBytes']['peak']
+    assert mean <= baseline['mean']*1.15 and peak <= baseline['peak']*1.15
+    assert report['workingSetBudget']['referenceSha256'] == reference_sha
+    assert report['idleBudgetPass'] and report['workingSetBudget']['pass']
+    assert report['observedWebviewCount'] == 0 and report['observedProcessCount'] == 1
+    assert report['noAppOrDescendantActivation'] and not report['foregroundChanges']
+    assert report['warmupSeconds'] == 20 and all(report['isolation'].values())
+    if 'warm' in name:
+        reclamation = report['trayReclamation']
+        assert reclamation['secondInstanceExitCode'] == 0
+        assert reclamation['elapsedSeconds'] >= 60
+        assert all(reclamation[key] for key in ['hiddenBeforeDestruction', 'actualHwndDestroyed', 'noOwnedForegroundObserved'])
+    trials.append({'report': name, 'elapsedSeconds': elapsed, 'cpuSeconds': cpu,
+                   'oneCoreCpuPercent': percent, 'meanWorkingSetBytes': mean, 'peakWorkingSetBytes': peak,
+                   'meanLimitBytes': baseline['mean']*1.15, 'peakLimitBytes': baseline['peak']*1.15,
+                   'meanHeadroomBytes': baseline['mean']*1.15-mean,
+                   'actualTrayHwndDestroyed': (report.get('trayReclamation') or {}).get('actualHwndDestroyed')})
+
+preserved_records = 0
+for name in ['v74-initial-logs.json', 'v74-inspection-logs.json', 'v74-quality-logs.json']:
+    manifest = read(name)
+    for item in manifest['records']:
+        canonical = (root/item['canonical']).read_bytes()
+        zipped = (root/item['canonical']).parent/item['originalGzip']
+        compressed = zipped.read_bytes()
+        original = gzip.decompress(compressed)
+        assert sha(compressed) == item['gzipSha256']
+        assert len(original) == item['originalBytes'] and sha(original) == item['originalSha256']
+        assert len(canonical) == item['canonicalBytes'] and sha(canonical) == item['canonicalSha256']
+        assert compressed[4:8] == b'\0\0\0\0'
+        text = original.decode('utf-8-sig').replace('\r\n', '\n')
+        text = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', text)
+        if text:
+            text = '\n'.join(line.rstrip(' \t') for line in text.split('\n')).rstrip('\n')+'\n'
+        assert text.encode('utf-8') == canonical
+        preserved_records += 1
+
+# These are the exact PNGs already decoded and accepted in V7.3. No UI change
+# or new capture occurs in this packaging task; compare every current Git blob.
+prior_pngs = {}
+for row in git('ls-tree', '-r', '-z', 'HEAD', '--', 'progress/v2/M12').split(b'\0'):
+    if row:
+        info, path = row.split(b'\t', 1)
+        if path.endswith(b'.png'):
+            mode, kind, oid = info.decode().split()
+            raw = (root/path.decode()).read_bytes()
+            assert len(raw) <= 300000
+            assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest() == oid
+            prior_pngs[path.decode()] = oid
+assert len(prior_pngs) == 5834
+assert set(prior_pngs) == {path.relative_to(root).as_posix() for path in folder.rglob('*.png')}
+
+quality = (root/'.tools/v74-rust-tests-a.log').read_text(encoding='utf-8-sig')
+assert '443 passed; 0 failed; 8 ignored' in quality
+assert (root/'.tools/v74-fmt-a.log').read_bytes() == b''
+assert 'Finished' in (root/'.tools/v74-clippy-a.log').read_text(encoding='utf-8-sig')
+report = {'recordedAtUtc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'passed': True,
+          'task': 'V7.4', 'parentCommit': parent, 'branch': 'main', 'frozenSourceInputsUnchanged': len(inputs['applicationSources']),
+          'verifiedSidecars': len(inputs['sidecars']), 'packages': packages, 'payloadInstances': 44,
+          'x64Runtime': {'executable': runtime['executable'], 'sha256': executable_sha,
+                         'source': 'Actual statically extracted NSIS application; MSI differs only by the verified three-byte Tauri bundle tag.',
+                         'trials': trials, 'referenceSha256': reference_sha,
+                         'method': 'Raw samples independently recomputed. Native V0 reference and both 15% mean/peak limits unchanged. No working-set trimming.',
+                         'limitation': 'Warm memory headroom is narrow on this host. No ARM64 runtime, other-host performance or new frame/motion acceptance is inferred.'},
+          'quality': {'frontendExit': 0, 'frontendTests': 618, 'frontendFiles': 58,
+                      'formatExit': 0, 'strictDefaultAllTargetsClippyExit': 0, 'serialRustExit': 0,
+                      'rustTests': 443, 'existingOptInIgnored': 8, 'packageVerifierTests': 10},
+          'losslessLogRecordsVerified': preserved_records, 'unchangedPriorM12Pngs': len(prior_pngs), 'newPngs': 0,
+          'notAutomated': ['ARM64 physical runtime', 'Installer execution/installation', 'Signed release builds'],
+          'scope': 'One local main task commit with skip-ci; no PR, tag, release, installer execution, registration, elevation, workflow edit/dispatch or task push.'}
+with (folder/'v74-acceptance-checks.json').open('x', encoding='utf-8', newline='\n') as output:
+    json.dump(report, output, indent=2); output.write('\n')
+print(json.dumps({'passed': True, 'packages': 4, 'payloadInstances': 44, 'freshIdleTrials': trials,
+                  'frozenSources': len(inputs['applicationSources']), 'priorM12PngsUnchanged': len(prior_pngs),
+                  'losslessLogRecordsVerified': preserved_records}))

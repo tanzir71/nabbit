@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\claude-upgrade-26\nabbit\scripts\verify-windows-packages.py", line 340, in <module>
+    main()
+    ~~~~^^
+  File "D:\claude-upgrade-26\nabbit\scripts\verify-windows-packages.py", line 319, in main
+    report = inspect(args)
+  File "D:\claude-upgrade-26\nabbit\scripts\verify-windows-packages.py", line 268, in inspect
+    assert f'[#{app_id}]' in commands[0]['Value'] and '"%1"' in commands[0]['Value'], commands
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'Registry': 'reg5E345439DA90C44E518C23A88005C673', 'Root': '2', 'Key': 'Software\\Classes\\nabbit\\shell\\open\\command', 'Name': '', 'Value': '"[!Path]" "%1"', 'Component_': 'RegistryEntries'}]
